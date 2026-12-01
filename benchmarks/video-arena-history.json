@@ -1,0 +1,202 @@
+[
+  {
+    "observed_on": "2026-12-01",
+    "timezone": "Asia/Shanghai",
+    "version": "AA-Video-I2V v2.1",
+    "view": "with_audio",
+    "category": "overall",
+    "source_id": "source:aa-video-i2v-leaderboard",
+    "rows": [
+      {
+        "rank": 1,
+        "rank_range": "1-2",
+        "model": "MAGI-2",
+        "elo": 1163,
+        "ci_low": 1149,
+        "ci_high": 1177,
+        "samples": 6060
+      },
+      {
+        "rank": 2,
+        "rank_range": "1-3",
+        "model": "Dreamina Seedance 2.5",
+        "elo": 1158,
+        "ci_low": 1145,
+        "ci_high": 1171,
+        "samples": 7524
+      },
+      {
+        "rank": 3,
+        "rank_range": "2-6",
+        "model": "Utopai X",
+        "elo": 1147,
+        "ci_low": 1134,
+        "ci_high": 1160,
+        "samples": 7900
+      },
+      {
+        "rank": 4,
+        "rank_range": "3-8",
+        "model": "Boreal-H3",
+        "elo": 1142,
+        "ci_low": 1126,
+        "ci_high": 1158,
+        "samples": 3755
+      },
+      {
+        "rank": 5,
+        "rank_range": "3-8",
+        "model": "Dreamina Seedance 2.0",
+        "elo": 1141,
+        "ci_low": 1128,
+        "ci_high": 1154,
+        "samples": 7591
+      },
+      {
+        "rank": 6,
+        "rank_range": "3-10",
+        "model": "Kling 4.0",
+        "elo": 1136,
+        "ci_low": 1120,
+        "ci_high": 1152,
+        "samples": 3788
+      },
+      {
+        "rank": 7,
+        "rank_range": "4-9",
+        "model": "MiniMax H3 (768p)",
+        "elo": 1134,
+        "ci_low": 1121,
+        "ci_high": 1147,
+        "samples": 7485
+      },
+      {
+        "rank": 8,
+        "rank_range": "4-12",
+        "model": "Dreamina Seedance 2.5 Flash (720p)",
+        "elo": 1132,
+        "ci_low": 1116,
+        "ci_high": 1148,
+        "samples": 3518
+      },
+      {
+        "rank": 9,
+        "rank_range": "7-14",
+        "model": "SkyReels V4",
+        "elo": 1123,
+        "ci_low": 1109,
+        "ci_high": 1137,
+        "samples": 5969
+      },
+      {
+        "rank": 10,
+        "rank_range": "7-14",
+        "model": "HeyGen Video 1",
+        "elo": 1123,
+        "ci_low": 1110,
+        "ci_high": 1136,
+        "samples": 7463
+      }
+    ]
+  },
+  {
+    "observed_on": "2026-11-27",
+    "timezone": "Asia/Shanghai",
+    "version": "AA-Video-I2V v2.1",
+    "view": "with_audio",
+    "category": "overall",
+    "source_id": "source:aa-video-i2v-leaderboard",
+    "rows": [
+      {
+        "rank": 1,
+        "rank_range": "1-3",
+        "model": "MAGI-2",
+        "elo": 1163,
+        "ci_low": 1149,
+        "ci_high": 1177,
+        "samples": 5943
+      },
+      {
+        "rank": 2,
+        "rank_range": "1-3",
+        "model": "Dreamina Seedance 2.5",
+        "elo": 1158,
+        "ci_low": 1144,
+        "ci_high": 1172,
+        "samples": 7384
+      },
+      {
+        "rank": 3,
+        "rank_range": "2-6",
+        "model": "Utopai X",
+        "elo": 1148,
+        "ci_low": 1135,
+        "ci_high": 1161,
+        "samples": 7777
+      },
+      {
+        "rank": 4,
+        "rank_range": "2-8",
+        "model": "Boreal-H3",
+        "elo": 1145,
+        "ci_low": 1129,
+        "ci_high": 1161,
+        "samples": 3628
+      },
+      {
+        "rank": 5,
+        "rank_range": "3-8",
+        "model": "Dreamina Seedance 2.0",
+        "elo": 1140,
+        "ci_low": 1127,
+        "ci_high": 1153,
+        "samples": 7464
+      },
+      {
+        "rank": 6,
+        "rank_range": "3-9",
+        "model": "Kling 4.0",
+        "elo": 1139,
+        "ci_low": 1123,
+        "ci_high": 1155,
+        "samples": 3681
+      },
+      {
+        "rank": 7,
+        "rank_range": "4-9",
+        "model": "MiniMax H3 (768p)",
+        "elo": 1135,
+        "ci_low": 1122,
+        "ci_high": 1148,
+        "samples": 7354
+      },
+      {
+        "rank": 8,
+        "rank_range": "3-10",
+        "model": "Dreamina Seedance 2.5 Flash (720p)",
+        "elo": 1135,
+        "ci_low": 1119,
+        "ci_high": 1151,
+        "samples": 3396
+      },
+      {
+        "rank": 9,
+        "rank_range": "7-14",
+        "model": "SkyReels V4",
+        "elo": 1123,
+        "ci_low": 1109,
+        "ci_high": 1137,
+        "samples": 5873
+      },
+      {
+        "rank": 10,
+        "rank_range": "8-14",
+        "model": "HeyGen Video 1",
+        "elo": 1123,
+        "ci_low": 1110,
+        "ci_high": 1136,
+        "samples": 7343
+      }
+    ]
+  }
+]
