@@ -29,6 +29,9 @@ export const ZH_CONTENT = Object.freeze({
   // always added as a search alias by the reader; `aliases` are extra
   // Chinese search terms.
   articles: {
+    "model:omnihuman": {"en":"OmniHuman","zh":"OmniHuman 数字人","aliases":["数字人","音频驱动","口播","OmniHuman 1.5","OmniHuman 2.0"]},
+    "model:magi-2": {"en":"MAGI-2","zh":"MAGI-2","aliases":["原生音视频","视频生成","Sand.ai","Magi 2"]},
+    "model:seed-tts-3-0": {"en":"Seed TTS 3.0","zh":"豆包语音合成 Seed TTS 3.0","aliases":["豆包语音合成","文字转语音","配音","TTS3.0","TTS 3.0","MiniMax Speech"]},
     "tool:dsh-superagent": {"en":"dsh-superagent (research prototype)","zh":"dsh-superagent（研究原型）","aliases":["dsh-superagent","dsh-superagent-prototype","DeepSeek SuperAgent","深度求索超级智能体"]},
     "model:seed-audio-1-5": {"en":"Seed Audio 1.5","zh":"Seed Audio 1.5","aliases":["多模态音频生成","视频配声","语音合成","音乐生成","MiniMax Speech","MiniMax Music","Suno","TTS"]},
     'concept:agent-collaboration-architectures': { en: 'Agent Collaboration Architectures', zh: 'Agent 协作架构', aliases: ['智能体协作架构', '执行图', '通信图', '反馈循环'] },
@@ -63,6 +66,13 @@ export const ZH_CONTENT = Object.freeze({
   },
 
   headings: [
+    ["From a portrait and a recording to a performance","用人物图和录音生成表演"],
+    ["Try a short presenter clip","用一句口播检查动作"],
+    ["Generating a shot with sound","生成带声音的镜头"],
+    ["Plan a shot around one action","围绕一个动作安排镜头"],
+    ["Directing a spoken line","让同一句台词读出不同的语气"],
+    ["Compare narration on the same script","用同一段文稿比较旁白"],
+    ["One scene, four production tasks","同一段短片，四种制作任务"],
     ["What it handles","处理哪些工作"],
     ["How one repository fix moves through a ticket","一项仓库修复如何从接单走到审阅"],
     ["Follow a parser fix","跟着一项解析器修复走一遍"],
@@ -76,6 +86,16 @@ export const ZH_CONTENT = Object.freeze({
 
   // Summaries, paragraphs and claim statements (exact English → Chinese).
   prose: [
+    ["ByteDance’s OmniHuman takes a character image and a recording and generates a performance video. In the 1.5 research demos, the rhythm and meaning of the speech guide the character’s mouth movements, expressions and gestures. A text prompt can guide the performance further.","字节跳动的 OmniHuman 根据一张角色图片和一段录音生成表演视频。1.5 研究版的演示展示了人物怎样跟随语音的节奏和含义改变口型、表情和手势。还可以用文字提示描述希望人物怎样表演。"],
+    ["Volcengine documents OmniHuman 2.0 as an audio-driven service that accepts an image, audio and an optional prompt. Its published limit is five minutes of 720p video per generation. This limit refers to the 2.0 service.","火山引擎的 OmniHuman 2.0 服务接受一张图片、一段音频和可选的提示词。其产品文档给出的单次生成上限为 5 分钟，分辨率为 720p。这组规格对应 2.0 服务。"],
+    ["Start with a portrait and a sentence with a deliberate pause. Watch the lips as the voice stops, then check whether the gesture at the end fits the meaning of the line. To start from a written script, synthesize or record the voice first.","选一张人物图，录一句中间有停顿的台词。看停顿时人物的嘴有没有跟着停，再看句末的手势是否符合台词的意思。如果手头只有文稿，先录音或做语音合成，就有了驱动人物的声音。"],
+    ["MAGI-2 is Sand.ai’s model for generating video with sound. A creator can describe a scene and supply image, video or audio references to guide the result. The model supports timeline control and editing an existing video.","MAGI-2 是 Sand.ai 的音视频生成模型。创作者可以描述场景，用图片、视频或音频作为参考，还可以控制事件在时间线上的位置，或编辑已有视频。"],
+    ["Sand.ai’s November 2026 release specifies up to 30 seconds of 1080p video at 25 frames per second with native audio. The team identifies the August research preview as an earlier model.","Sand.ai 在 2026 年 11 月发布的正式版支持单次生成最长 30 秒、1080p、每秒 25 帧的原生音视频。团队在 8 月发布过单独的研究预览版。"],
+    ["For a short scene of a presenter entering a room, describe the doorway, the camera position and the moment the latch clicks. Review whether the presenter stays recognizable across the cut and whether the sound coincides with the visible action.","例如要生成“主持人推门进屋”的短片，可以描述门的位置、镜头从哪里拍，以及什么时候响起门锁声。回看时检查两个细节：切换镜头后是否仍是同一个人，门锁声是否落在把手转动的瞬间。"],
+    ["Seed TTS 3.0 is ByteDance’s text-to-speech model. It reads a script aloud in a selected voice and interprets tone in context. Inline tags can change how part of a sentence is delivered or insert a sound such as a laugh or sigh.","Seed TTS 3.0 是字节跳动的文本转语音模型。它用选定的音色朗读文稿，结合上下文处理语气。可以在原文中插入标签，改变某一小段的说话方式，也可以在指定位置加入笑声或叹息。"],
+    ["For example, the documented tag [whispering] changes the delivery of the following words. The supported tag set depends on the streaming interface, so check the list for the interface you use.","例如，官方文档中的 [whispering] 标签可以让后面的台词用耳语说出。单向和双向流式接口支持的标签范围不同，使用时可按所选接口核对标签表。"],
+    ["To compare Seed TTS 3.0 with MiniMax Speech, give both the same welcome message with a name, a date and a pause. Listen for the pronunciation and the placement of the pause before judging the voice. The resulting audio can also drive an avatar performance.","要和 MiniMax Speech 比配音，可以让两个系统朗读同一段欢迎词，里面放一个人名、一个日期和一处停顿。先比较发音和停顿是否准确，再听语气是否合适。生成的人声也可以用于驱动数字人口播。"],
+    ["Imagine a presenter opening a door and welcoming the audience. Use Seed TTS 3.0 to voice the script. Give that recording and a portrait to OmniHuman for a presenter clip. MAGI-2 can generate the room, camera shot and sound together. If the picture is already edited, Seed Audio 1.5 can use it as a reference to place footsteps, the latch, dialogue and music against the action.","设想做一段“主持人推门进屋，说欢迎词”的短片。只有台词稿时，可以用 Seed TTS 3.0 生成欢迎词录音。有了主持人的照片和录音，可以用 OmniHuman 做口播视频。如果房间、人物动作和镜头都要生成，可以用 MAGI-2 连同声音一起制作。如果画面已经剪好，可以用 Seed Audio 1.5 参考画面，为脚步、门锁、对白和配乐安排出现的时机。"],
     ["The team describes dsh-superagent as a coding agent for one GitHub repository. It watches GitHub and can also receive requests in Feishu. An authorized request or a team rule can start work. The agent replies in the originating conversation and can return a pull request.","团队将 dsh-superagent 定位为面向单个 GitHub 仓库的编程智能体。它监听 GitHub，也可接入飞书。有权限的成员提出请求，或事件符合团队规则时，它可以开始工作，并在原对话中回复，例如给出拉取请求。"],
     ["The public repository packages dsh-superagent as a DeepSeek Harness bundle. Its package manifest declares the bundle and names its configuration file.","公开仓库将 dsh-superagent 打包为 DeepSeek Harness 扩展，软件包清单列出了这个扩展及其配置文件。"],
     ["For a potential task inferred from activity, the main session assesses the candidate. The engine checks an inferred acceptance against the current policy. Accepting work creates a ticket, its mandate and an initial assignment.","对于从仓库活动中发现的潜在任务，主会话先评估是否接手。引擎按当前规则复核这类接单决定。接单时会创建工单、记录授权范围，并分派首次任务。"],

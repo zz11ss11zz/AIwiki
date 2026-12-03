@@ -1397,7 +1397,7 @@
         "video dubbing"
       ],
       "status": "published",
-      "revision_id": "revision:seed-audio-1-5-r1",
+      "revision_id": "revision:seed-audio-1-5-r2",
       "sections": [
         {
           "id": "sound-for-picture",
@@ -1446,9 +1446,176 @@
               ]
             }
           ]
+        },
+        {
+          "id": "production-tasks",
+          "heading": "One scene, four production tasks",
+          "paragraphs": [
+            {
+              "text": "Imagine a presenter opening a door and welcoming the audience. Use Seed TTS 3.0 to voice the script. Give that recording and a portrait to OmniHuman for a presenter clip. MAGI-2 can generate the room, camera shot and sound together. If the picture is already edited, Seed Audio 1.5 can use it as a reference to place footsteps, the latch, dialogue and music against the action.",
+              "claim_ids": [
+                "claim:seed-audio-1-5-workflow"
+              ]
+            }
+          ]
         }
       ],
-      "summary": "Seed Audio 1.5 generates audio for a scene. A creator can supply a script or visual and audio references, then specify when dialogue, music, ambience and sound effects should enter. Multimodal reference describes the inputs. The model produces audio."
+      "summary": "Seed Audio 1.5 generates audio for a scene. A creator can supply a script or visual and audio references, then specify when dialogue, music, ambience and sound effects should enter. Multimodal reference describes the inputs. The model produces audio.",
+      "related_article_ids": [
+        "model:seed-tts-3-0",
+        "model:omnihuman",
+        "model:magi-2"
+      ]
+    },
+    {
+      "id": "model:omnihuman",
+      "field_id": "field:video-generation",
+      "locale": "en",
+      "title": "OmniHuman",
+      "aliases": [
+        "OmniHuman 1.5",
+        "OmniHuman 2.0",
+        "audio-driven avatar"
+      ],
+      "status": "published",
+      "revision_id": "revision:omnihuman-r1",
+      "sections": [
+        {
+          "id": "performance",
+          "heading": "From a portrait and a recording to a performance",
+          "paragraphs": [
+            {
+              "text": "ByteDance’s OmniHuman takes a character image and a recording and generates a performance video. In the 1.5 research demos, the rhythm and meaning of the speech guide the character’s mouth movements, expressions and gestures. A text prompt can guide the performance further.",
+              "claim_ids": [
+                "claim:omnihuman-motion"
+              ]
+            },
+            {
+              "text": "Volcengine documents OmniHuman 2.0 as an audio-driven service that accepts an image, audio and an optional prompt. Its published limit is five minutes of 720p video per generation. This limit refers to the 2.0 service.",
+              "claim_ids": [
+                "claim:omnihuman-version"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "presenter",
+          "heading": "Try a short presenter clip",
+          "paragraphs": [
+            {
+              "text": "Start with a portrait and a sentence with a deliberate pause. Watch the lips as the voice stops, then check whether the gesture at the end fits the meaning of the line. To start from a written script, synthesize or record the voice first.",
+              "claim_ids": [
+                "claim:omnihuman-exercise"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": "ByteDance’s OmniHuman takes a character image and a recording and generates a performance video. In the 1.5 research demos, the rhythm and meaning of the speech guide the character’s mouth movements, expressions and gestures. A text prompt can guide the performance further.",
+      "related_article_ids": [
+        "model:seed-audio-1-5",
+        "model:seed-tts-3-0"
+      ]
+    },
+    {
+      "id": "model:magi-2",
+      "field_id": "field:video-generation",
+      "locale": "en",
+      "title": "MAGI-2",
+      "aliases": [
+        "Magi 2",
+        "Sand.ai",
+        "audio-video generation"
+      ],
+      "status": "published",
+      "revision_id": "revision:magi-2-r1",
+      "sections": [
+        {
+          "id": "shots",
+          "heading": "Generating a shot with sound",
+          "paragraphs": [
+            {
+              "text": "MAGI-2 is Sand.ai’s model for generating video with sound. A creator can describe a scene and supply image, video or audio references to guide the result. The model supports timeline control and editing an existing video.",
+              "claim_ids": [
+                "claim:magi-2-av"
+              ]
+            },
+            {
+              "text": "Sand.ai’s November 2026 release specifies up to 30 seconds of 1080p video at 25 frames per second with native audio. The team identifies the August research preview as an earlier model.",
+              "claim_ids": [
+                "claim:magi-2-version"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scene",
+          "heading": "Plan a shot around one action",
+          "paragraphs": [
+            {
+              "text": "For a short scene of a presenter entering a room, describe the doorway, the camera position and the moment the latch clicks. Review whether the presenter stays recognizable across the cut and whether the sound coincides with the visible action.",
+              "claim_ids": [
+                "claim:magi-2-exercise"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": "MAGI-2 is Sand.ai’s model for generating video with sound. A creator can describe a scene and supply image, video or audio references to guide the result. The model supports timeline control and editing an existing video.",
+      "related_article_ids": [
+        "model:seed-audio-1-5"
+      ]
+    },
+    {
+      "id": "model:seed-tts-3-0",
+      "field_id": "field:models",
+      "locale": "en",
+      "title": "Seed TTS 3.0",
+      "aliases": [
+        "Doubao-Seed-TTS 3.0",
+        "TTS 3.0",
+        "text to speech",
+        "MiniMax Speech"
+      ],
+      "status": "published",
+      "revision_id": "revision:seed-tts-3-0-r1",
+      "sections": [
+        {
+          "id": "delivery",
+          "heading": "Directing a spoken line",
+          "paragraphs": [
+            {
+              "text": "Seed TTS 3.0 is ByteDance’s text-to-speech model. It reads a script aloud in a selected voice and interprets tone in context. Inline tags can change how part of a sentence is delivered or insert a sound such as a laugh or sigh.",
+              "claim_ids": [
+                "claim:seed-tts-3-0-speech"
+              ]
+            },
+            {
+              "text": "For example, the documented tag [whispering] changes the delivery of the following words. The supported tag set depends on the streaming interface, so check the list for the interface you use.",
+              "claim_ids": [
+                "claim:seed-tts-3-0-tag"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "listen",
+          "heading": "Compare narration on the same script",
+          "paragraphs": [
+            {
+              "text": "To compare Seed TTS 3.0 with MiniMax Speech, give both the same welcome message with a name, a date and a pause. Listen for the pronunciation and the placement of the pause before judging the voice. The resulting audio can also drive an avatar performance.",
+              "claim_ids": [
+                "claim:seed-tts-3-0-exercise"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": "Seed TTS 3.0 is ByteDance’s text-to-speech model. It reads a script aloud in a selected voice and interprets tone in context. Inline tags can change how part of a sentence is delivered or insert a sound such as a laugh or sigh.",
+      "related_article_ids": [
+        "model:seed-audio-1-5",
+        "model:omnihuman"
+      ]
     }
   ],
   "claims": [
@@ -2802,6 +2969,171 @@
           "locator": "Music generation request example: prompt and lyrics"
         }
       ]
+    },
+    {
+      "id": "claim:omnihuman-motion",
+      "statement": "ByteDance’s OmniHuman takes a character image and a recording and generates a performance video. In the 1.5 research demos, the rhythm and meaning of the speech guide the character’s mouth movements, expressions and gestures. A text prompt can guide the performance further.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:omni15",
+          "url": "https://omnihuman-lab.github.io/v1_5/",
+          "locator": "Introducing Dual-System Avatars"
+        }
+      ]
+    },
+    {
+      "id": "claim:omnihuman-version",
+      "statement": "Volcengine documents OmniHuman 2.0 as an audio-driven service that accepts an image, audio and an optional prompt. Its published limit is five minutes of 720p video per generation. This limit refers to the 2.0 service.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:omni20",
+          "url": "https://docs.volcengine.com/docs/jimeng-ai/omni-human20-body-detection-interface-documentation?lang=zh",
+          "locator": "1.2 产品介绍"
+        }
+      ]
+    },
+    {
+      "id": "claim:omnihuman-exercise",
+      "statement": "Start with a portrait and a sentence with a deliberate pause. Watch the lips as the voice stops, then check whether the gesture at the end fits the meaning of the line. To start from a written script, synthesize or record the voice first.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:omni15",
+          "url": "https://omnihuman-lab.github.io/v1_5/",
+          "locator": "Introducing Dual-System Avatars"
+        },
+        {
+          "source_id": "source:omni20",
+          "url": "https://docs.volcengine.com/docs/jimeng-ai/omni-human20-body-detection-interface-documentation?lang=zh",
+          "locator": "1.2 产品介绍"
+        }
+      ]
+    },
+    {
+      "id": "claim:magi-2-av",
+      "statement": "MAGI-2 is Sand.ai’s model for generating video with sound. A creator can describe a scene and supply image, video or audio references to guide the result. The model supports timeline control and editing an existing video.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:magi2",
+          "url": "https://sand.ai/blog/magi-2/",
+          "locator": "Opening summary and From Research Preview to 480B × 4T Flagship"
+        }
+      ]
+    },
+    {
+      "id": "claim:magi-2-version",
+      "statement": "Sand.ai’s November 2026 release specifies up to 30 seconds of 1080p video at 25 frames per second with native audio. The team identifies the August research preview as an earlier model.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:magi2",
+          "url": "https://sand.ai/blog/magi-2/",
+          "locator": "Opening summary and From Research Preview to 480B × 4T Flagship"
+        }
+      ]
+    },
+    {
+      "id": "claim:magi-2-exercise",
+      "statement": "For a short scene of a presenter entering a room, describe the doorway, the camera position and the moment the latch clicks. Review whether the presenter stays recognizable across the cut and whether the sound coincides with the visible action.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:magi2",
+          "url": "https://sand.ai/blog/magi-2/",
+          "locator": "Opening summary and From Research Preview to 480B × 4T Flagship"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-tts-3-0-speech",
+      "statement": "Seed TTS 3.0 is ByteDance’s text-to-speech model. It reads a script aloud in a selected voice and interprets tone in context. Inline tags can change how part of a sentence is delivered or insert a sound such as a laugh or sigh.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:tts3",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh",
+          "locator": "语音合成 · 基本介绍"
+        },
+        {
+          "source_id": "source:ttstags",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices?lang=en",
+          "locator": "标签控制 and 接口支持的标签范围"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-tts-3-0-tag",
+      "statement": "For example, the documented tag [whispering] changes the delivery of the following words. The supported tag set depends on the streaming interface, so check the list for the interface you use.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:ttstags",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices?lang=en",
+          "locator": "标签控制 and 接口支持的标签范围"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-tts-3-0-exercise",
+      "statement": "To compare Seed TTS 3.0 with MiniMax Speech, give both the same welcome message with a name, a date and a pause. Listen for the pronunciation and the placement of the pause before judging the voice. The resulting audio can also drive an avatar performance.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:tts3",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh",
+          "locator": "语音合成 · 基本介绍"
+        },
+        {
+          "source_id": "source:minimax-speech-t2a",
+          "url": "https://platform.minimax.io/docs/api-reference/speech-t2a-websocket",
+          "locator": "Task start and task continue events"
+        },
+        {
+          "source_id": "source:omni20",
+          "url": "https://docs.volcengine.com/docs/jimeng-ai/omni-human20-body-detection-interface-documentation?lang=zh",
+          "locator": "1.2 产品介绍"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-audio-1-5-workflow",
+      "statement": "Imagine a presenter opening a door and welcoming the audience. Use Seed TTS 3.0 to voice the script. Give that recording and a portrait to OmniHuman for a presenter clip. MAGI-2 can generate the room, camera shot and sound together. If the picture is already edited, Seed Audio 1.5 can use it as a reference to place footsteps, the latch, dialogue and music against the action.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:tts3",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh",
+          "locator": "语音合成 · 基本介绍"
+        },
+        {
+          "source_id": "source:omni20",
+          "url": "https://docs.volcengine.com/docs/jimeng-ai/omni-human20-body-detection-interface-documentation?lang=zh",
+          "locator": "1.2 产品介绍"
+        },
+        {
+          "source_id": "source:magi2",
+          "url": "https://sand.ai/blog/magi-2/",
+          "locator": "Opening summary and From Research Preview to 480B × 4T Flagship"
+        },
+        {
+          "source_id": "source:seed-audio-release",
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "locator": "Multimodal reference and audio tracks"
+        }
+      ]
     }
   ],
   "sources": [
@@ -3140,6 +3472,36 @@
       "title": "Music Generation",
       "publisher": "MiniMax",
       "url": "https://platform.minimax.io/docs/api-reference/music-generation"
+    },
+    {
+      "id": "source:omni15",
+      "title": "OmniHuman-1.5: Instilling an Active Mind in Avatars via Cognitive Simulation",
+      "publisher": "ByteDance Intelligent Creation",
+      "url": "https://omnihuman-lab.github.io/v1_5/"
+    },
+    {
+      "id": "source:omni20",
+      "title": "OmniHuman 2.0 product overview",
+      "publisher": "Volcengine",
+      "url": "https://docs.volcengine.com/docs/jimeng-ai/omni-human20-body-detection-interface-documentation?lang=zh"
+    },
+    {
+      "id": "source:magi2",
+      "title": "MAGI-2: A 480B Frontier Video Generation Model",
+      "publisher": "Sand.ai",
+      "url": "https://sand.ai/blog/magi-2/"
+    },
+    {
+      "id": "source:tts3",
+      "title": "Doubao voice product overview",
+      "publisher": "Volcengine",
+      "url": "https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh"
+    },
+    {
+      "id": "source:ttstags",
+      "title": "Inline audio tags for speech synthesis",
+      "publisher": "Volcengine",
+      "url": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices?lang=en"
     }
   ],
   "edges": [

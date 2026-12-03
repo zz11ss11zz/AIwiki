@@ -454,6 +454,14 @@ export function articleExtras(ds, currentId, locale = 'en', titleHtml = article 
       `${compare}<ul class="related">${peers}</ul>`));
   }
   const currentArticle = ds.articles.get(currentId);
+  const relatedArticles = (currentArticle?.related_article_ids ?? [])
+    .map(id => ds.articles.get(id)).filter(Boolean);
+  if (relatedArticles.length) {
+    const links = relatedArticles.map(article =>
+      `<li><a href="${articleHref(article.id)}">${titleHtml(article)}</a></li>`
+    ).join('');
+    extras.push(section('related-reading', zh ? '延伸阅读' : 'Related reading', `<ul class="related">${links}</ul>`));
+  }
   const relatedTools = currentArticle?.related_tool_ids ?? [];
   if (currentId === 'concept:agent-collaboration-architectures' && relatedTools.length) {
     extras.push(renderArchitectureDiagram(currentId, locale, cite), renderArchitectureComparison(ds, currentArticle, locale, titleHtml, cite));
