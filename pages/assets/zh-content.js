@@ -29,6 +29,8 @@ export const ZH_CONTENT = Object.freeze({
   // always added as a search alias by the reader; `aliases` are extra
   // Chinese search terms.
   articles: {
+    "tool:dsh-superagent": {"en":"dsh-superagent (research prototype)","zh":"dsh-superagent（研究原型）","aliases":["dsh-superagent","dsh-superagent-prototype","DeepSeek SuperAgent","深度求索超级智能体"]},
+    "model:seed-audio-1-5": {"en":"Seed Audio 1.5","zh":"Seed Audio 1.5","aliases":["多模态音频生成","视频配声","语音合成","音乐生成","MiniMax Speech","MiniMax Music","Suno","TTS"]},
     'concept:agent-collaboration-architectures': { en: 'Agent Collaboration Architectures', zh: 'Agent 协作架构', aliases: ['智能体协作架构', '执行图', '通信图', '反馈循环'] },
     'model:wan-3-0': { en: 'Wan 3.0', zh: '通义万相 3.0（Wan 3.0）', aliases: ['Wan3.0', '万相3.0', '视频生成'] },
     'architecture:transformer': { en: 'Transformer', zh: 'Transformer', aliases: [] },
@@ -61,12 +63,34 @@ export const ZH_CONTENT = Object.freeze({
   },
 
   headings: [
+    ["What it handles","处理哪些工作"],
+    ["How one repository fix moves through a ticket","一项仓库修复如何从接单走到审阅"],
+    ["Follow a parser fix","跟着一项解析器修复走一遍"],
+    ["Scope of the public release","公开版本的范围"],
+    ["Sound for picture","为画面配声"],
+    ["Narration with MiniMax Speech","旁白：与 MiniMax Speech 怎么比"],
+    ["Songwriting with Suno","歌曲：与 Suno 怎么比"],
     ['Overview', '概述'],
     ['Reading prompt', '阅读思考'],
   ],
 
   // Summaries, paragraphs and claim statements (exact English → Chinese).
   prose: [
+    ["The team describes dsh-superagent as a coding agent for one GitHub repository. It watches GitHub and can also receive requests in Feishu. An authorized request or a team rule can start work. The agent replies in the originating conversation and can return a pull request.","团队将 dsh-superagent 定位为面向单个 GitHub 仓库的编程智能体。它监听 GitHub，也可接入飞书。有权限的成员提出请求，或事件符合团队规则时，它可以开始工作，并在原对话中回复，例如给出拉取请求。"],
+    ["The public repository packages dsh-superagent as a DeepSeek Harness bundle. Its package manifest declares the bundle and names its configuration file.","公开仓库将 dsh-superagent 打包为 DeepSeek Harness 扩展，软件包清单列出了这个扩展及其配置文件。"],
+    ["For a potential task inferred from activity, the main session assesses the candidate. The engine checks an inferred acceptance against the current policy. Accepting work creates a ticket, its mandate and an initial assignment.","对于从仓库活动中发现的潜在任务，主会话先评估是否接手。引擎按当前规则复核这类接单决定。接单时会创建工单、记录授权范围，并分派首次任务。"],
+    ["Each accepted ticket has a worker session keyed to its ID and a directory named for that ticket. When starting an assignment, the executor opens or retrieves that session with the assigned directory. The ticket gives later messages a destination even when several fixes are in progress.","每张已受理的工单都有自己的执行会话和工作目录。执行器用工单编号找到会话，启动任务时把工单对应的目录交给它。同时处理几项修复时，后续输入可以按工单送回负责该项工作的会话。"],
+    ["A worker’s question is relayed promptly to the main session. Routine progress stays on the ticket. The web panel highlights work that needs a person.","执行会话遇到问题时，会及时转给主会话。普通进度留在工单里，网页面板会显示哪些工作需要人介入。"],
+    ["The team calls this a research prototype adapted for public release. It distinguishes this code from its internal implementation and says some designs in its essay remain future work.","团队将公开代码称为整理后发布的研究原型，说明它与内部实现有差异，设计文章中的部分设想仍待实现。"],
+    ["Before the first assignment, the operator can configure a preparation step to create a separate Git checkout for the fix. If the directory is missing and no preparation step is configured, the worker starts in an empty directory.","首次执行前，可以配置准备步骤，为这项修复创建单独的 Git 工作树。若目录还不存在，也没有配置准备步骤，执行会话会从空目录开始。"],
+    ["A follow-up in the ticket’s own thread goes back to its executor. It handles requests within the original scope and hands other requests back for assessment. If someone retries a blocked or failed ticket, the executor starts a new assignment in the same session and directory, retaining the branch and any pull request.","有人在工单自己的讨论串里补充要求时，原执行会话接手。属于原任务的就继续处理，超出范围的交回评估。如果工单受阻或执行失败，人工点击重试会开启一次新的执行，沿用原会话、目录、分支和已有的拉取请求。"],
+    ["A ready report can finish work that has no pull request. For a fix delivered through a pull request, ready means the change is waiting for review. The ticket tracks the relevant requests through closure and also accounts for unfinished follow-up work.","没有拉取请求时，执行会话报告就绪即可完成工单。修复如果通过拉取请求交付，就绪表示等待审阅。工单还要跟踪相关拉取请求是否关闭，以及后续工作是否办完。"],
+    ["Suppose a parser drops the last column of a CSV file. An authorized maintainer requests a fix in the issue. If the maintainer then adds a failing input in that thread, the ticket’s worker can use it in the same task. After a pull request is opened, the maintainer can inspect the change while the ticket tracks the review. This is a reading example based on the documented lifecycle.","假设一个 CSV 解析器漏掉了末列，维护者在问题讨论里请求修复，随后又在同一串对话里贴出能复现问题的输入。执行会话可以拿着这个样例继续原工单。提交拉取请求后，维护者可以查看具体改动，工单则继续跟踪审阅。这是按文档推演的阅读示例。"],
+    ["Seed Audio 1.5 generates audio for a scene. A creator can supply a script or visual and audio references, then specify when dialogue, music, ambience and sound effects should enter. Multimodal reference describes the inputs. The model produces audio.","Seed Audio 1.5 可以为一段场景生成声音。创作者可以提供脚本、画面或参考音频，再指定对白、配乐、环境声和音效分别在什么时候出现。“全模态参考”指可使用的输入素材，模型交付的是音频。"],
+    ["Imagine a shot of someone opening a door and speaking. Ask for the latch to click as the handle turns and the music to soften before the first line. Request the dialogue track separately to check its timing against the picture. This is a suggested exercise.","例如，短片里有人开门进屋说话。可以要求把门锁声对准把手转动的一刻，在第一句对白前压低配乐，再单独生成对白轨，对照画面听开口时机。这是一个可尝试的制作练习。"],
+    ["MiniMax Speech turns a supplied script into spoken audio and offers voice and speed controls. For a narration comparison, give both systems the same passage. Listen for names and numbers, pauses at clause boundaries and a consistent voice through the final sentence.","MiniMax Speech 把给定文稿合成为口语音频，并提供音色和语速设置。比较旁白时，让两个系统朗读同一段稿子，听人名和数字有没有读对、长句在哪里停顿，以及读到最后一句时音色是否一致。"],
+    ["Suno accepts lyrics and a style description in Custom mode and also supports instrumental pieces. For a song comparison, keep the lyrics and style brief fixed. Listen for how the melody fits the words, how the chorus differs from the verse and whether the arrangement follows the brief.","Suno 的自定义创作模式接受歌词和风格描述，也可生成纯音乐。比较歌曲时，固定歌词和风格要求，听旋律是否贴合字句、主歌与副歌是否有层次、编曲是否符合预期。"],
+    ["MiniMax also offers a separate music generator with lyrics and style prompts. MiniMax Music is another comparison point for songs. These comparisons describe listening tasks; no controlled listening results are reported here.","MiniMax 另有接受歌词和风格提示的音乐生成模型。比较歌曲时，还可以把 MiniMax Music 纳入同一组试听。这里给出了试听方法，尚无同条件试听结果。"],
     ["SkillHQ is a marketplace for Claude Code skill packages built around SKILL.md. Its seller guide describes publishing a package from the command line, and its marketplace describes automated checks for structure, content and security.",
       "SkillHQ 面向 Claude Code 技能包，以 SKILL.md 为核心。卖家指南介绍了如何用命令行发布，市场页也说明它会上架前检查结构、内容和安全。"],
     ["SkillHQ says it fingerprints downloads to help trace redistributed copies, checks for similar text using SimHash, and accepts takedown requests. These are tracing and enforcement measures. Their effectiveness against copying has not been established by the cited material.",

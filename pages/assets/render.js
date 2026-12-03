@@ -1,3 +1,4 @@
+import { coordinationRows } from './coordination-patterns.js';
 // Pure HTML renderers. Every dataset string goes through esc(); URLs through safeUrl().
 import {
   articlesInField, relatedTopics, citationOrder, search,
@@ -45,7 +46,7 @@ export function syntheticBanner(ds) {
 
 const TOOL_GROUPS = [
   ['agent-collaboration', 'Agent collaboration and orchestration', 'Agent 协作与编排',
-    ['aionui', 'antigravity-swarm', 'codeg', 'multica', 'pigbun-partner']],
+    ['aionui', 'antigravity-swarm', 'codeg', 'dsh-superagent', 'multica', 'pigbun-partner']],
   ['development-workspaces', 'Development workspaces and clients', '开发工作台与客户端',
     ['cindy', 'google-antigravity', 'herdr', 'orca', 't3-code']],
   ['agent-skills', 'Agent skills and instructions', 'Agent 技能与工作规范', ['andrej-karpathy-skills']],
@@ -140,13 +141,33 @@ function renderSkillComparison(ds, locale, titleHtml) {
 </div><p>${esc(evidenceNote)}</p>`;
 }
 
+function renderCoordinationPatterns(ds, locale, titleHtml) {
+  const zh = locale === 'zh';
+  const language = zh ? 1 : 0;
+  const id = 'coordination-patterns';
+  const title = zh ? '六种方案如何协作与编排' : 'How these six systems coordinate work';
+  const headers = zh ? ['工具与协作方式', '工作怎样开始', '上下文与消息交给谁', '结果或问题如何交回']
+    : ['Tool and pattern', 'How work starts', 'Where context and messages go', 'How results or problems come back'];
+  const rows = coordinationRows.filter(row => ds.articles.has(row.id)).map(row => {
+    const article = ds.articles.get(row.id);
+    const links = row.evidence.map((url, i) => `<a href="${esc(url)}" aria-label="${esc(article.title)} ${zh ? '来源' : 'source'} ${i + 1}">[${i + 1}]</a>`).join(' ');
+    const cells = row.cells.map(cell => `<td>${esc(cell[language])}</td>`).join('');
+    return `<tr><th scope="row"><a href="${articleHref(row.id)}">${titleHtml(article)}</a><br>${esc(row.pattern[language])}<br>${links}</th>${cells}</tr>`;
+  });
+  if (!rows.length) return '';
+  return `<h3 id="${id}">${title}</h3><div class="tool-comparison-scroll" role="region" aria-labelledby="${id}" tabindex="0">
+<table class="tool-comparison" aria-labelledby="${id}"><thead><tr>${headers.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+
 export function renderToolGroups(articles, locale, renderItem, ds, titleHtml = article => esc(article.title)) {
   const overview = ds?.articles.get('concept:agent-collaboration-architectures');
   return toolGroups(articles, locale).map(group => {
     const entries = group.id === 'agent-collaboration' && overview
       ? [overview, ...group.articles]
       : group.articles;
-    const comparison = group.id === 'skill-monetization' ? renderSkillComparison(ds, locale, titleHtml) : '';
+    let comparison = '';
+    if (group.id === 'agent-collaboration') comparison = renderCoordinationPatterns(ds, locale, titleHtml);
+    if (group.id === 'skill-monetization') comparison = renderSkillComparison(ds, locale, titleHtml);
     return section(group.id, group.title, `${comparison}<ul class="result-list">${entries.map(renderItem).join('')}</ul>`).html;
   }).join('');
 }
