@@ -819,7 +819,8 @@
         "tool:pigbun-partner",
         "tool:orca",
         "tool:herdr",
-        "tool:magpie"
+        "tool:magpie",
+        "tool:dsh-superagent"
       ],
       "sections": [
         {
@@ -1279,6 +1280,341 @@
             }
           ]
         }
+      ]
+    },
+    {
+      "id": "tool:dsh-superagent",
+      "locale": "en",
+      "title": "dsh-superagent (research prototype)",
+      "aliases": [
+        "dsh-superagent",
+        "dsh-superagent-prototype",
+        "DeepSeek SuperAgent",
+        "DeepSeek Super-agent"
+      ],
+      "field_id": "field:tools",
+      "revision_id": "revision:dsh-superagent-r2",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": "What it handles",
+          "paragraphs": [
+            {
+              "text": "The team describes dsh-superagent as a coding agent for one GitHub repository. It watches GitHub and can also receive requests in Feishu. An authorized request or a team rule can start work. The agent replies in the originating conversation and can return a pull request.",
+              "claim_ids": [
+                "claim:dsh-superagent-scope"
+              ]
+            },
+            {
+              "text": "The public repository packages dsh-superagent as a DeepSeek Harness bundle. Its package manifest declares the bundle and names its configuration file.",
+              "claim_ids": [
+                "claim:dsh-superagent-harness"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "one-ticket",
+          "heading": "How one repository fix moves through a ticket",
+          "paragraphs": [
+            {
+              "text": "For a potential task inferred from activity, the main session assesses the candidate. The engine checks an inferred acceptance against the current policy. Accepting work creates a ticket, its mandate and an initial assignment.",
+              "claim_ids": [
+                "claim:dsh-superagent-routing"
+              ]
+            },
+            {
+              "text": "Each accepted ticket has a worker session keyed to its ID and a directory named for that ticket. When starting an assignment, the executor opens or retrieves that session with the assigned directory. The ticket gives later messages a destination even when several fixes are in progress.",
+              "claim_ids": [
+                "claim:dsh-superagent-workspace"
+              ]
+            },
+            {
+              "text": "Before the first assignment, the operator can configure a preparation step to create a separate Git checkout for the fix. If the directory is missing and no preparation step is configured, the worker starts in an empty directory.",
+              "claim_ids": [
+                "claim:dsh-superagent-prepare-directory"
+              ]
+            },
+            {
+              "text": "A worker’s question is relayed promptly to the main session. Routine progress stays on the ticket. The web panel highlights work that needs a person.",
+              "claim_ids": [
+                "claim:dsh-superagent-attention"
+              ]
+            },
+            {
+              "text": "A follow-up in the ticket’s own thread goes back to its executor. It handles requests within the original scope and hands other requests back for assessment. If someone retries a blocked or failed ticket, the executor starts a new assignment in the same session and directory, retaining the branch and any pull request.",
+              "claim_ids": [
+                "claim:dsh-superagent-follow-up-and-retry"
+              ]
+            },
+            {
+              "text": "A ready report can finish work that has no pull request. For a fix delivered through a pull request, ready means the change is waiting for review. The ticket tracks the relevant requests through closure and also accounts for unfinished follow-up work.",
+              "claim_ids": [
+                "claim:dsh-superagent-review-and-close"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "worked-example",
+          "heading": "Follow a parser fix",
+          "paragraphs": [
+            {
+              "text": "Suppose a parser drops the last column of a CSV file. An authorized maintainer requests a fix in the issue. If the maintainer then adds a failing input in that thread, the ticket’s worker can use it in the same task. After a pull request is opened, the maintainer can inspect the change while the ticket tracks the review. This is a reading example based on the documented lifecycle.",
+              "claim_ids": [
+                "claim:dsh-superagent-worked-example"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scope",
+          "heading": "Scope of the public release",
+          "paragraphs": [
+            {
+              "text": "The team calls this a research prototype adapted for public release. It distinguishes this code from its internal implementation and says some designs in its essay remain future work.",
+              "claim_ids": [
+                "claim:dsh-superagent-release"
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "published",
+      "summary": "The team describes dsh-superagent as a coding agent for one GitHub repository. It watches GitHub and can also receive requests in Feishu. An authorized request or a team rule can start work. The agent replies in the originating conversation and can return a pull request."
+    },
+    {
+      "id": "model:seed-audio-1-5",
+      "field_id": "field:models",
+      "locale": "en",
+      "title": "Seed Audio 1.5",
+      "aliases": [
+        "SeedAudio 1.5",
+        "MiniMax Speech",
+        "MiniMax Music",
+        "Suno",
+        "TTS",
+        "video dubbing"
+      ],
+      "status": "published",
+      "revision_id": "revision:seed-audio-1-5-r2",
+      "sections": [
+        {
+          "id": "sound-for-picture",
+          "heading": "Sound for picture",
+          "paragraphs": [
+            {
+              "text": "Seed Audio 1.5 generates audio for a scene. A creator can supply a script or visual and audio references, then specify when dialogue, music, ambience and sound effects should enter. Multimodal reference describes the inputs. The model produces audio.",
+              "claim_ids": [
+                "claim:seed-audio-reference"
+              ]
+            },
+            {
+              "text": "Imagine a shot of someone opening a door and speaking. Ask for the latch to click as the handle turns and the music to soften before the first line. Request the dialogue track separately to check its timing against the picture. This is a suggested exercise.",
+              "claim_ids": [
+                "claim:seed-audio-door"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "narration",
+          "heading": "Narration with MiniMax Speech",
+          "paragraphs": [
+            {
+              "text": "MiniMax Speech turns a supplied script into spoken audio and offers voice and speed controls. For a narration comparison, give both systems the same passage. Listen for names and numbers, pauses at clause boundaries and a consistent voice through the final sentence.",
+              "claim_ids": [
+                "claim:seed-audio-speech"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "songs",
+          "heading": "Songwriting with Suno",
+          "paragraphs": [
+            {
+              "text": "Suno accepts lyrics and a style description in Custom mode and also supports instrumental pieces. For a song comparison, keep the lyrics and style brief fixed. Listen for how the melody fits the words, how the chorus differs from the verse and whether the arrangement follows the brief.",
+              "claim_ids": [
+                "claim:seed-audio-songs"
+              ]
+            },
+            {
+              "text": "MiniMax also offers a separate music generator with lyrics and style prompts. MiniMax Music is another comparison point for songs. These comparisons describe listening tasks; no controlled listening results are reported here.",
+              "claim_ids": [
+                "claim:seed-audio-minimax-music"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "production-tasks",
+          "heading": "One scene, four production tasks",
+          "paragraphs": [
+            {
+              "text": "Imagine a presenter opening a door and welcoming the audience. Use Seed TTS 3.0 to voice the script. Give that recording and a portrait to OmniHuman for a presenter clip. MAGI-2 can generate the room, camera shot and sound together. If the picture is already edited, Seed Audio 1.5 can use it as a reference to place footsteps, the latch, dialogue and music against the action.",
+              "claim_ids": [
+                "claim:seed-audio-1-5-workflow"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": "Seed Audio 1.5 generates audio for a scene. A creator can supply a script or visual and audio references, then specify when dialogue, music, ambience and sound effects should enter. Multimodal reference describes the inputs. The model produces audio.",
+      "related_article_ids": [
+        "model:seed-tts-3-0",
+        "model:omnihuman",
+        "model:magi-2"
+      ]
+    },
+    {
+      "id": "model:omnihuman",
+      "field_id": "field:video-generation",
+      "locale": "en",
+      "title": "OmniHuman",
+      "aliases": [
+        "OmniHuman 1.5",
+        "OmniHuman 2.0",
+        "audio-driven avatar"
+      ],
+      "status": "published",
+      "revision_id": "revision:omnihuman-r1",
+      "sections": [
+        {
+          "id": "performance",
+          "heading": "From a portrait and a recording to a performance",
+          "paragraphs": [
+            {
+              "text": "ByteDance’s OmniHuman takes a character image and a recording and generates a performance video. In the 1.5 research demos, the rhythm and meaning of the speech guide the character’s mouth movements, expressions and gestures. A text prompt can guide the performance further.",
+              "claim_ids": [
+                "claim:omnihuman-motion"
+              ]
+            },
+            {
+              "text": "Volcengine documents OmniHuman 2.0 as an audio-driven service that accepts an image, audio and an optional prompt. Its published limit is five minutes of 720p video per generation. This limit refers to the 2.0 service.",
+              "claim_ids": [
+                "claim:omnihuman-version"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "presenter",
+          "heading": "Try a short presenter clip",
+          "paragraphs": [
+            {
+              "text": "Start with a portrait and a sentence with a deliberate pause. Watch the lips as the voice stops, then check whether the gesture at the end fits the meaning of the line. To start from a written script, synthesize or record the voice first.",
+              "claim_ids": [
+                "claim:omnihuman-exercise"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": "ByteDance’s OmniHuman takes a character image and a recording and generates a performance video. In the 1.5 research demos, the rhythm and meaning of the speech guide the character’s mouth movements, expressions and gestures. A text prompt can guide the performance further.",
+      "related_article_ids": [
+        "model:seed-audio-1-5",
+        "model:seed-tts-3-0"
+      ]
+    },
+    {
+      "id": "model:magi-2",
+      "field_id": "field:video-generation",
+      "locale": "en",
+      "title": "MAGI-2",
+      "aliases": [
+        "Magi 2",
+        "Sand.ai",
+        "audio-video generation"
+      ],
+      "status": "published",
+      "revision_id": "revision:magi-2-r1",
+      "sections": [
+        {
+          "id": "shots",
+          "heading": "Generating a shot with sound",
+          "paragraphs": [
+            {
+              "text": "MAGI-2 is Sand.ai’s model for generating video with sound. A creator can describe a scene and supply image, video or audio references to guide the result. The model supports timeline control and editing an existing video.",
+              "claim_ids": [
+                "claim:magi-2-av"
+              ]
+            },
+            {
+              "text": "Sand.ai’s November 2026 release specifies up to 30 seconds of 1080p video at 25 frames per second with native audio. The team identifies the August research preview as an earlier model.",
+              "claim_ids": [
+                "claim:magi-2-version"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scene",
+          "heading": "Plan a shot around one action",
+          "paragraphs": [
+            {
+              "text": "For a short scene of a presenter entering a room, describe the doorway, the camera position and the moment the latch clicks. Review whether the presenter stays recognizable across the cut and whether the sound coincides with the visible action.",
+              "claim_ids": [
+                "claim:magi-2-exercise"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": "MAGI-2 is Sand.ai’s model for generating video with sound. A creator can describe a scene and supply image, video or audio references to guide the result. The model supports timeline control and editing an existing video.",
+      "related_article_ids": [
+        "model:seed-audio-1-5"
+      ]
+    },
+    {
+      "id": "model:seed-tts-3-0",
+      "field_id": "field:models",
+      "locale": "en",
+      "title": "Seed TTS 3.0",
+      "aliases": [
+        "Doubao-Seed-TTS 3.0",
+        "TTS 3.0",
+        "text to speech",
+        "MiniMax Speech"
+      ],
+      "status": "published",
+      "revision_id": "revision:seed-tts-3-0-r1",
+      "sections": [
+        {
+          "id": "delivery",
+          "heading": "Directing a spoken line",
+          "paragraphs": [
+            {
+              "text": "Seed TTS 3.0 is ByteDance’s text-to-speech model. It reads a script aloud in a selected voice and interprets tone in context. Inline tags can change how part of a sentence is delivered or insert a sound such as a laugh or sigh.",
+              "claim_ids": [
+                "claim:seed-tts-3-0-speech"
+              ]
+            },
+            {
+              "text": "For example, the documented tag [whispering] changes the delivery of the following words. The supported tag set depends on the streaming interface, so check the list for the interface you use.",
+              "claim_ids": [
+                "claim:seed-tts-3-0-tag"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "listen",
+          "heading": "Compare narration on the same script",
+          "paragraphs": [
+            {
+              "text": "To compare Seed TTS 3.0 with MiniMax Speech, give both the same welcome message with a name, a date and a pause. Listen for the pronunciation and the placement of the pause before judging the voice. The resulting audio can also drive an avatar performance.",
+              "claim_ids": [
+                "claim:seed-tts-3-0-exercise"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": "Seed TTS 3.0 is ByteDance’s text-to-speech model. It reads a script aloud in a selected voice and interprets tone in context. Inline tags can change how part of a sentence is delivered or insert a sound such as a laugh or sigh.",
+      "related_article_ids": [
+        "model:seed-audio-1-5",
+        "model:omnihuman"
       ]
     }
   ],
@@ -2373,6 +2709,431 @@
           "locator": "How do I sell an ebook online?"
         }
       ]
+    },
+    {
+      "id": "claim:dsh-superagent-scope",
+      "statement": "The team describes dsh-superagent as a coding agent for one GitHub repository. It watches GitHub and can also receive requests in Feishu. An authorized request or a team rule can start work. The agent replies in the originating conversation and can return a pull request.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md#L7-L9",
+          "locator": "README.md L7–9"
+        }
+      ]
+    },
+    {
+      "id": "claim:dsh-superagent-harness",
+      "statement": "The public repository packages dsh-superagent as a DeepSeek Harness bundle. Its package manifest declares the bundle and names its configuration file.",
+      "kind": "observed_fact",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md#L7-L9",
+          "locator": "README.md L7–9"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/package.json#L30-L33",
+          "locator": "package.json L30–33"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/package.json#L2-L7",
+          "locator": "package.json L2–7"
+        }
+      ]
+    },
+    {
+      "id": "claim:dsh-superagent-routing",
+      "statement": "For a potential task inferred from activity, the main session assesses the candidate. The engine checks an inferred acceptance against the current policy. Accepting work creates a ticket, its mandate and an initial assignment.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/007-architecture.md#L209-L215",
+          "locator": "docs/007-architecture.md L209–215"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/007-architecture.md#L69-L73",
+          "locator": "docs/007-architecture.md L69–73"
+        }
+      ]
+    },
+    {
+      "id": "claim:dsh-superagent-workspace",
+      "statement": "Each accepted ticket has a worker session keyed to its ID and a directory named for that ticket. When starting an assignment, the executor opens or retrieves that session with the assigned directory. The ticket gives later messages a destination even when several fixes are in progress.",
+      "kind": "observed_fact",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/007-architecture.md#L197-L201",
+          "locator": "docs/007-architecture.md L197–201"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/executor/dsh.ts#L96-L110",
+          "locator": "src/executor/dsh.ts L96–110"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/executor/dsh.ts#L440-L441",
+          "locator": "src/executor/dsh.ts L440–441"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L108-L114",
+          "locator": "docs/003-execution.md L108–114"
+        }
+      ]
+    },
+    {
+      "id": "claim:dsh-superagent-attention",
+      "statement": "A worker’s question is relayed promptly to the main session. Routine progress stays on the ticket. The web panel highlights work that needs a person.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/007-architecture.md#L40-L42",
+          "locator": "docs/007-architecture.md L40–42"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md#L7-L9",
+          "locator": "README.md L7–9"
+        }
+      ]
+    },
+    {
+      "id": "claim:dsh-superagent-release",
+      "statement": "The team calls this a research prototype adapted for public release. It distinguishes this code from its internal implementation and says some designs in its essay remain future work.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md#L3-L5",
+          "locator": "README.md L3–5"
+        }
+      ]
+    },
+    {
+      "id": "claim:dsh-superagent-prepare-directory",
+      "statement": "Before the first assignment, the operator can configure a preparation step to create a separate Git checkout for the fix. If the directory is missing and no preparation step is configured, the worker starts in an empty directory.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L49-L53",
+          "locator": "docs/003-execution.md L49–53"
+        }
+      ]
+    },
+    {
+      "id": "claim:dsh-superagent-follow-up-and-retry",
+      "statement": "A follow-up in the ticket’s own thread goes back to its executor. It handles requests within the original scope and hands other requests back for assessment. If someone retries a blocked or failed ticket, the executor starts a new assignment in the same session and directory, retaining the branch and any pull request.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L108-L114",
+          "locator": "docs/003-execution.md L108–114"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L120-L133",
+          "locator": "docs/003-execution.md L120–133"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L135-L143",
+          "locator": "docs/003-execution.md L135–143"
+        }
+      ]
+    },
+    {
+      "id": "claim:dsh-superagent-review-and-close",
+      "statement": "A ready report can finish work that has no pull request. For a fix delivered through a pull request, ready means the change is waiting for review. The ticket tracks the relevant requests through closure and also accounts for unfinished follow-up work.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L92-L106",
+          "locator": "docs/003-execution.md L92–106"
+        }
+      ]
+    },
+    {
+      "id": "claim:dsh-superagent-worked-example",
+      "statement": "Suppose a parser drops the last column of a CSV file. An authorized maintainer requests a fix in the issue. If the maintainer then adds a failing input in that thread, the ticket’s worker can use it in the same task. After a pull request is opened, the maintainer can inspect the change while the ticket tracks the review. This is a reading example based on the documented lifecycle.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md#L7-L9",
+          "locator": "README.md L7–9"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L108-L114",
+          "locator": "docs/003-execution.md L108–114"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/007-architecture.md#L197-L201",
+          "locator": "docs/007-architecture.md L197–201"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L92-L106",
+          "locator": "docs/003-execution.md L92–106"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-audio-reference",
+      "statement": "Seed Audio 1.5 generates audio for a scene. A creator can supply a script or visual and audio references, then specify when dialogue, music, ambience and sound effects should enter. Multimodal reference describes the inputs. The model produces audio.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:seed-audio-release",
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "locator": "Full-modal reference, audio tracks and timestamp control"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-audio-door",
+      "statement": "Imagine a shot of someone opening a door and speaking. Ask for the latch to click as the handle turns and the music to soften before the first line. Request the dialogue track separately to check its timing against the picture. This is a suggested exercise.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:seed-audio-release",
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "locator": "Full-modal reference, audio tracks and timestamp control"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-audio-speech",
+      "statement": "MiniMax Speech turns a supplied script into spoken audio and offers voice and speed controls. For a narration comparison, give both systems the same passage. Listen for names and numbers, pauses at clause boundaries and a consistent voice through the final sentence.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:minimax-speech-t2a",
+          "url": "https://platform.minimax.io/docs/api-reference/speech-t2a-websocket",
+          "locator": "Task start and task continue events"
+        },
+        {
+          "source_id": "source:seed-audio-release",
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "locator": "Full-modal reference, audio tracks and timestamp control"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-audio-songs",
+      "statement": "Suno accepts lyrics and a style description in Custom mode and also supports instrumental pieces. For a song comparison, keep the lyrics and style brief fixed. Listen for how the melody fits the words, how the chorus differs from the verse and whether the arrangement follows the brief.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:suno-custom",
+          "url": "https://help.suno.com/en/articles/3726721",
+          "locator": "Custom mode, steps 3–4"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-audio-minimax-music",
+      "statement": "MiniMax also offers a separate music generator with lyrics and style prompts. MiniMax Music is another comparison point for songs. These comparisons describe listening tasks; no controlled listening results are reported here.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:minimax-music",
+          "url": "https://platform.minimax.io/docs/api-reference/music-generation",
+          "locator": "Music generation request example: prompt and lyrics"
+        }
+      ]
+    },
+    {
+      "id": "claim:omnihuman-motion",
+      "statement": "ByteDance’s OmniHuman takes a character image and a recording and generates a performance video. In the 1.5 research demos, the rhythm and meaning of the speech guide the character’s mouth movements, expressions and gestures. A text prompt can guide the performance further.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:omni15",
+          "url": "https://omnihuman-lab.github.io/v1_5/",
+          "locator": "Introducing Dual-System Avatars"
+        }
+      ]
+    },
+    {
+      "id": "claim:omnihuman-version",
+      "statement": "Volcengine documents OmniHuman 2.0 as an audio-driven service that accepts an image, audio and an optional prompt. Its published limit is five minutes of 720p video per generation. This limit refers to the 2.0 service.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:omni20",
+          "url": "https://docs.volcengine.com/docs/jimeng-ai/omni-human20-body-detection-interface-documentation?lang=zh",
+          "locator": "1.2 产品介绍"
+        }
+      ]
+    },
+    {
+      "id": "claim:omnihuman-exercise",
+      "statement": "Start with a portrait and a sentence with a deliberate pause. Watch the lips as the voice stops, then check whether the gesture at the end fits the meaning of the line. To start from a written script, synthesize or record the voice first.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:omni15",
+          "url": "https://omnihuman-lab.github.io/v1_5/",
+          "locator": "Introducing Dual-System Avatars"
+        },
+        {
+          "source_id": "source:omni20",
+          "url": "https://docs.volcengine.com/docs/jimeng-ai/omni-human20-body-detection-interface-documentation?lang=zh",
+          "locator": "1.2 产品介绍"
+        }
+      ]
+    },
+    {
+      "id": "claim:magi-2-av",
+      "statement": "MAGI-2 is Sand.ai’s model for generating video with sound. A creator can describe a scene and supply image, video or audio references to guide the result. The model supports timeline control and editing an existing video.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:magi2",
+          "url": "https://sand.ai/blog/magi-2/",
+          "locator": "Opening summary and From Research Preview to 480B × 4T Flagship"
+        }
+      ]
+    },
+    {
+      "id": "claim:magi-2-version",
+      "statement": "Sand.ai’s November 2026 release specifies up to 30 seconds of 1080p video at 25 frames per second with native audio. The team identifies the August research preview as an earlier model.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:magi2",
+          "url": "https://sand.ai/blog/magi-2/",
+          "locator": "Opening summary and From Research Preview to 480B × 4T Flagship"
+        }
+      ]
+    },
+    {
+      "id": "claim:magi-2-exercise",
+      "statement": "For a short scene of a presenter entering a room, describe the doorway, the camera position and the moment the latch clicks. Review whether the presenter stays recognizable across the cut and whether the sound coincides with the visible action.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:magi2",
+          "url": "https://sand.ai/blog/magi-2/",
+          "locator": "Opening summary and From Research Preview to 480B × 4T Flagship"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-tts-3-0-speech",
+      "statement": "Seed TTS 3.0 is ByteDance’s text-to-speech model. It reads a script aloud in a selected voice and interprets tone in context. Inline tags can change how part of a sentence is delivered or insert a sound such as a laugh or sigh.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:tts3",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh",
+          "locator": "语音合成 · 基本介绍"
+        },
+        {
+          "source_id": "source:ttstags",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices?lang=en",
+          "locator": "标签控制 and 接口支持的标签范围"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-tts-3-0-tag",
+      "statement": "For example, the documented tag [whispering] changes the delivery of the following words. The supported tag set depends on the streaming interface, so check the list for the interface you use.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:ttstags",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices?lang=en",
+          "locator": "标签控制 and 接口支持的标签范围"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-tts-3-0-exercise",
+      "statement": "To compare Seed TTS 3.0 with MiniMax Speech, give both the same welcome message with a name, a date and a pause. Listen for the pronunciation and the placement of the pause before judging the voice. The resulting audio can also drive an avatar performance.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:tts3",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh",
+          "locator": "语音合成 · 基本介绍"
+        },
+        {
+          "source_id": "source:minimax-speech-t2a",
+          "url": "https://platform.minimax.io/docs/api-reference/speech-t2a-websocket",
+          "locator": "Task start and task continue events"
+        },
+        {
+          "source_id": "source:omni20",
+          "url": "https://docs.volcengine.com/docs/jimeng-ai/omni-human20-body-detection-interface-documentation?lang=zh",
+          "locator": "1.2 产品介绍"
+        }
+      ]
+    },
+    {
+      "id": "claim:seed-audio-1-5-workflow",
+      "statement": "Imagine a presenter opening a door and welcoming the audience. Use Seed TTS 3.0 to voice the script. Give that recording and a portrait to OmniHuman for a presenter clip. MAGI-2 can generate the room, camera shot and sound together. If the picture is already edited, Seed Audio 1.5 can use it as a reference to place footsteps, the latch, dialogue and music against the action.",
+      "kind": "editorial_advice",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:tts3",
+          "url": "https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh",
+          "locator": "语音合成 · 基本介绍"
+        },
+        {
+          "source_id": "source:omni20",
+          "url": "https://docs.volcengine.com/docs/jimeng-ai/omni-human20-body-detection-interface-documentation?lang=zh",
+          "locator": "1.2 产品介绍"
+        },
+        {
+          "source_id": "source:magi2",
+          "url": "https://sand.ai/blog/magi-2/",
+          "locator": "Opening summary and From Research Preview to 480B × 4T Flagship"
+        },
+        {
+          "source_id": "source:seed-audio-release",
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "locator": "Multimodal reference and audio tracks"
+        }
+      ]
     }
   ],
   "sources": [
@@ -2681,6 +3442,66 @@
       "title": "Gumroad MCP",
       "publisher": "Gumroad · Connector overview",
       "url": "https://gumroad.com/mcp"
+    },
+    {
+      "id": "source:deepseek-dsh-superagent-prototype",
+      "title": "dsh-superagent research prototype",
+      "publisher": "DeepSeek",
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype"
+    },
+    {
+      "id": "source:seed-audio-release",
+      "title": "Seed Audio 1.5 for professional production",
+      "publisher": "ByteDance Seed",
+      "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+    },
+    {
+      "id": "source:minimax-speech-t2a",
+      "title": "Text to Speech over WebSocket",
+      "publisher": "MiniMax",
+      "url": "https://platform.minimax.io/docs/api-reference/speech-t2a-websocket"
+    },
+    {
+      "id": "source:suno-custom",
+      "title": "Create in Custom Mode",
+      "publisher": "Suno",
+      "url": "https://help.suno.com/en/articles/3726721"
+    },
+    {
+      "id": "source:minimax-music",
+      "title": "Music Generation",
+      "publisher": "MiniMax",
+      "url": "https://platform.minimax.io/docs/api-reference/music-generation"
+    },
+    {
+      "id": "source:omni15",
+      "title": "OmniHuman-1.5: Instilling an Active Mind in Avatars via Cognitive Simulation",
+      "publisher": "ByteDance Intelligent Creation",
+      "url": "https://omnihuman-lab.github.io/v1_5/"
+    },
+    {
+      "id": "source:omni20",
+      "title": "OmniHuman 2.0 product overview",
+      "publisher": "Volcengine",
+      "url": "https://docs.volcengine.com/docs/jimeng-ai/omni-human20-body-detection-interface-documentation?lang=zh"
+    },
+    {
+      "id": "source:magi2",
+      "title": "MAGI-2: A 480B Frontier Video Generation Model",
+      "publisher": "Sand.ai",
+      "url": "https://sand.ai/blog/magi-2/"
+    },
+    {
+      "id": "source:tts3",
+      "title": "Doubao voice product overview",
+      "publisher": "Volcengine",
+      "url": "https://docs.volcengine.com/docs/doubao-voice/product-overview-13?lang=zh"
+    },
+    {
+      "id": "source:ttstags",
+      "title": "Inline audio tags for speech synthesis",
+      "publisher": "Volcengine",
+      "url": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices?lang=en"
     }
   ],
   "edges": [
