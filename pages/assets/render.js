@@ -333,6 +333,9 @@ function renderBrowserMediaGuide(locale) {
 }
 
 const ARCHITECTURE_COMPARISON = [
+  [["dsh-superagent"], "dsh-superagent",
+    ["DeepSeek’s prototype opens a ticket for accepted work. Each ticket has an executor session and directory; worker slots limit concurrent launches.","The executor handles follow-ups in the ticket’s own thread. It hands out-of-scope requests back for assessment by the main session.","A ready report with an open PR puts the ticket into review. Retrying a blocked or failed ticket starts a new assignment in the same session, directory and branch, retaining any PR."],
+    ["DeepSeek 的公开原型为接下的任务建立工单。每张工单有独立的执行会话和目录，同时能启动多少个执行者受并发名额限制。","工单所属讨论串里的追问先交给执行者。范围内由它处理，超出范围的请求交回主会话评估。","执行者报告就绪且 PR 仍开放时，工单进入待审。对阻塞或失败的工单发起重试，会在原会话、目录和分支中建立新指派，沿用已有 PR。"]],
   [["multica"], "multica-execution",
     ["Issue blockers hold downstream work until the upstream issues finish. Cycles are rejected.","A status handoff passes the issue and instructions to the next handler. The timeline records the handoff.","The reviewer can send a rejected issue to a configured earlier step. The handler updates its status."],
     ["上游工单未完成时，下游等待。系统拒绝循环依赖。","状态交接把工单和说明交给下一位处理者，交接记录可在时间线查看。","审核人可将驳回的工单送回预设步骤，由处理者更新状态。"]],
