@@ -808,7 +808,7 @@
       "title": "Agent Collaboration Architectures",
       "summary": "An execution graph represents steps and the rules that determine what can run next. A communication graph represents who exchanges messages. A feedback loop uses the result of a check to decide whether to revise, repeat, or stop.",
       "status": "published",
-      "revision_id": "revision:agent-collaboration-012",
+      "revision_id": "revision:agent-collaboration-source-check-20261205",
       "related_tool_ids": [
         "tool:multica",
         "tool:antigravity-swarm",
@@ -840,37 +840,37 @@
               ]
             },
             {
-              "text": "In Multica, an issue assigned to an agent or squad waits while its blockers are unfinished. Once they clear, eligible work starts automatically. Multica rejects cycles in these issue dependencies. Its project workflows can separately send rejected work back to an earlier step, creating a review and rework loop.",
+              "text": "Issue blockers hold downstream work until the upstream issues finish. Cycles are rejected. A status handoff passes the issue and instructions to the next handler. The timeline records the handoff. The reviewer can send a rejected issue to a configured earlier step. The handler updates its status.",
               "claim_ids": [
                 "claim:collaboration-multica-execution"
               ]
             },
             {
-              "text": "Antigravity Swarm gives its coordinator parallel workers and a shared message board. Its Graph tab shows who mentioned whom, with arrows weighted by post count. The verifier can report a problem to the worker that made the change so the worker can fix it. The mention arrows describe communication, and the response to a verification result is the feedback loop.",
+              "text": "The coordinator splits independent work among parallel workers. Workers coordinate on a shared board. Arrows in the Graph tab count mentions between participants. A dedicated verifier checks the diff and tests, then directs findings to the responsible worker.",
               "claim_ids": [
                 "claim:collaboration-swarm-communication"
               ]
             },
             {
-              "text": "AionUi Team Mode uses a leader to delegate and collect work. Its task board displays explicit blocker links. These links establish that the board represents dependencies. The reviewed evidence leaves open whether the scheduler enforces those links before starting work.",
+              "text": "AionCore checks that the blocker list is empty before notifying and waking an eligible task owner. Completing an upstream task clears its downstream blocker. The leader delegates through Team MCP. Teammates exchange results through a mailbox and update the shared board. The leader collects results. The cited wake-up and mailbox paths do not establish a mandatory review-and-retry cycle.",
               "claim_ids": [
                 "claim:collaboration-aionui-dependencies"
               ]
             },
             {
-              "text": "Codeg starts fresh worker sessions and returns their results to the lead. Cindy's collaboration mode uses independent worker sessions that a lead can assign and review. T3 Code shows delegated work in its Agents view and can open a child thread beside its parent. These features expose who delegates to whom.",
+              "text": "Codeg — The lead can fan out independent tasks or relay one result into the next assignment. Each worker gets a fresh session and returns one result. The lead carries context between stages. The lead can request a second-opinion review. A follow-up assignment starts a fresh worker session. Cindy — The lead assigns parallel or sequential work to persistent worker sessions. Each worker has its own context and history. The dispatcher delivers or queues inter-agent messages. The lead accepts and summarizes worker results. The design assigns review responsibility to the lead. T3 Code — Delegated subagents appear under the parent thread. Follow work in the conversation card or Agents view. For provider-internal read-only subagents, message the parent. Stopping the parent stops its delegated subagents. The sidebar guide documents lifecycle controls; it gives no automatic rejection rule.",
               "claim_ids": [
                 "claim:collaboration-delegation"
               ]
             },
             {
-              "text": "PigBun Partner documents a long-running workstream that retains context and asks the user to step in for decisions or approvals. The public documentation explains this interaction. Its private runtime leaves the internal scheduling model unconfirmed.",
+              "text": "A user goal opens a workstream that continues outside the chat. The internal scheduling algorithm is undisclosed in the public guide. Context, tools and activity history stay with the workstream. The guide does not identify message routes between internal agents. The workstream calls the user back for decisions, permission or real-world access.",
               "claim_ids": [
                 "claim:collaboration-pigbun-workstreams"
               ]
             },
             {
-              "text": "Stably AI's Orca guide shows independent attempts in separate Git worktrees for a person to compare. Herdr manages terminal sessions and shows whether agents are working or waiting. Magpie routes model requests to the selected provider. These tools illustrate three parts of the environment in which an agent team can run.",
+              "text": "Orca — Independent attempts run in separate Git worktrees. A person can attach inline comments to a diff and send them to the chosen agent. The reviewer compares attempts, picks one and sends back comments for revision. Herdr — Herdr runs and manages terminal sessions and panes. The agent list shows session status across connected machines. Users can reattach to a session and resume supported agents. This documents session recovery. Magpie — Routing rules select a model or provider for a request. The Routing tab shows the matching rule and destination for each turn. Failover can change the provider handling a request. It operates at the model-request level.",
               "claim_ids": [
                 "claim:collaboration-tooling"
               ]
@@ -2209,9 +2209,9 @@
     },
     {
       "id": "claim:collaboration-multica-execution",
-      "statement": "In Multica, an issue assigned to an agent or squad waits while its blockers are unfinished. Once they clear, eligible work starts automatically. Multica rejects cycles in these issue dependencies. Its project workflows can separately send rejected work back to an earlier step, creating a review and rework loop.",
+      "statement": "Issue blockers hold downstream work until the upstream issues finish. Cycles are rejected. A status handoff passes the issue and instructions to the next handler. The timeline records the handoff. The reviewer can send a rejected issue to a configured earlier step. The handler updates its status.",
       "kind": "author_claim",
-      "status": "candidate",
+      "status": "verified",
       "evidence": [
         {
           "source_id": "source:multica-issues",
@@ -2223,13 +2223,16 @@
           "url": "https://multica.ai/docs/workflows#create-a-workflow",
           "locator": "Create a workflow"
         }
-      ]
+      ],
+      "verified_at": "2026-12-05",
+      "reviewer": "Codex (official documentation and source review)",
+      "revision_id": "revision:agent-collaboration-source-check-20261205"
     },
     {
       "id": "claim:collaboration-swarm-communication",
-      "statement": "Antigravity Swarm gives its coordinator parallel workers and a shared message board. Its Graph tab shows who mentioned whom, with arrows weighted by post count. The verifier can report a problem to the worker that made the change so the worker can fix it. The mention arrows describe communication, and the response to a verification result is the feedback loop.",
+      "statement": "The coordinator splits independent work among parallel workers. Workers coordinate on a shared board. Arrows in the Graph tab count mentions between participants. A dedicated verifier checks the diff and tests, then directs findings to the responsible worker.",
       "kind": "author_claim",
-      "status": "candidate",
+      "status": "verified",
       "evidence": [
         {
           "source_id": "source:google-antigravity-swarm",
@@ -2241,13 +2244,16 @@
           "url": "https://antigravity.google/docs/swarm#monitor-a-swarm",
           "locator": "Monitor a swarm"
         }
-      ]
+      ],
+      "verified_at": "2026-12-05",
+      "reviewer": "Codex (official documentation and source review)",
+      "revision_id": "revision:agent-collaboration-source-check-20261205"
     },
     {
       "id": "claim:collaboration-aionui-dependencies",
-      "statement": "AionUi Team Mode uses a leader to delegate and collect work. Its task board displays explicit blocker links. These links establish that the board represents dependencies. The reviewed evidence leaves open whether the scheduler enforces those links before starting work.",
+      "statement": "AionCore checks that the blocker list is empty before notifying and waking an eligible task owner. Completing an upstream task clears its downstream blocker. The leader delegates through Team MCP. Teammates exchange results through a mailbox and update the shared board. The leader collects results. The cited wake-up and mailbox paths do not establish a mandatory review-and-retry cycle.",
       "kind": "inference",
-      "status": "candidate",
+      "status": "verified",
       "evidence": [
         {
           "source_id": "source:aionui-readme",
@@ -2258,14 +2264,27 @@
           "source_id": "source:aionui-task-card",
           "url": "https://raw.githubusercontent.com/iOfficeAI/AionUi/e108b6b56b1a6eb99a00904878d0582f657b2908/packages/desktop/src/renderer/pages/team/activity/TaskCard.tsx",
           "locator": "TaskCard, blocked_by dependency labels"
+        },
+        {
+          "source_id": "source:core-wake",
+          "url": "https://github.com/iOfficeAI/AionCore/blob/503a87199eb978790ca77675b39c84b241535bf3/crates/aionui-team/src/mcp/server.rs#L1096-L1124",
+          "locator": "Eligibility and notification of a task owner"
+        },
+        {
+          "source_id": "source:core-unblock",
+          "url": "https://github.com/iOfficeAI/AionCore/blob/503a87199eb978790ca77675b39c84b241535bf3/crates/aionui-team/src/task_board.rs#L141-L165",
+          "locator": "Clearing a completed dependency"
         }
-      ]
+      ],
+      "verified_at": "2026-12-05",
+      "reviewer": "Codex (official documentation and source review)",
+      "revision_id": "revision:agent-collaboration-source-check-20261205"
     },
     {
       "id": "claim:collaboration-delegation",
-      "statement": "Codeg starts fresh worker sessions and returns their results to the lead. Cindy's collaboration mode uses independent worker sessions that a lead can assign and review. T3 Code shows delegated work in its Agents view and can open a child thread beside its parent. These features expose who delegates to whom.",
+      "statement": "Codeg — The lead can fan out independent tasks or relay one result into the next assignment. Each worker gets a fresh session and returns one result. The lead carries context between stages. The lead can request a second-opinion review. A follow-up assignment starts a fresh worker session. Cindy — The lead assigns parallel or sequential work to persistent worker sessions. Each worker has its own context and history. The dispatcher delivers or queues inter-agent messages. The lead accepts and summarizes worker results. The design assigns review responsibility to the lead. T3 Code — Delegated subagents appear under the parent thread. Follow work in the conversation card or Agents view. For provider-internal read-only subagents, message the parent. Stopping the parent stops its delegated subagents. The sidebar guide documents lifecycle controls; it gives no automatic rejection rule.",
       "kind": "author_claim",
-      "status": "candidate",
+      "status": "verified",
       "evidence": [
         {
           "source_id": "source:codeg-multi-agent",
@@ -2282,26 +2301,32 @@
           "url": "https://raw.githubusercontent.com/pingdotgg/t3code/main/docs/user/thread-sidebar.md",
           "locator": "Usage limits, subagents, and thread details"
         }
-      ]
+      ],
+      "verified_at": "2026-12-05",
+      "reviewer": "Codex (official documentation and source review)",
+      "revision_id": "revision:agent-collaboration-source-check-20261205"
     },
     {
       "id": "claim:collaboration-pigbun-workstreams",
-      "statement": "PigBun Partner documents a long-running workstream that retains context and asks the user to step in for decisions or approvals. The public documentation explains this interaction. Its private runtime leaves the internal scheduling model unconfirmed.",
+      "statement": "A user goal opens a workstream that continues outside the chat. The internal scheduling algorithm is undisclosed in the public guide. Context, tools and activity history stay with the workstream. The guide does not identify message routes between internal agents. The workstream calls the user back for decisions, permission or real-world access.",
       "kind": "inference",
-      "status": "candidate",
+      "status": "verified",
       "evidence": [
         {
           "source_id": "source:pigbun-partner-readme",
           "url": "https://github.com/PigBun-AI/pigbun-partner-community#how-pigbun-works",
           "locator": "How PigBun Works"
         }
-      ]
+      ],
+      "verified_at": "2026-12-05",
+      "reviewer": "Codex (official documentation and source review)",
+      "revision_id": "revision:agent-collaboration-source-check-20261205"
     },
     {
       "id": "claim:collaboration-tooling",
-      "statement": "Stably AI's Orca guide shows independent attempts in separate Git worktrees for a person to compare. Herdr manages terminal sessions and shows whether agents are working or waiting. Magpie routes model requests to the selected provider. These tools illustrate three parts of the environment in which an agent team can run.",
+      "statement": "Orca — Independent attempts run in separate Git worktrees. A person can attach inline comments to a diff and send them to the chosen agent. The reviewer compares attempts, picks one and sends back comments for revision. Herdr — Herdr runs and manages terminal sessions and panes. The agent list shows session status across connected machines. Users can reattach to a session and resume supported agents. This documents session recovery. Magpie — Routing rules select a model or provider for a request. The Routing tab shows the matching rule and destination for each turn. Failover can change the provider handling a request. It operates at the model-request level.",
       "kind": "author_claim",
-      "status": "candidate",
+      "status": "verified",
       "evidence": [
         {
           "source_id": "source:orca-first-session",
@@ -2317,8 +2342,16 @@
           "source_id": "source:magpie-start",
           "url": "https://usemagpie.ai/docs/start",
           "locator": "Gateway"
+        },
+        {
+          "source_id": "source:herdr-docs",
+          "url": "https://herdr.dev/tui/docs/",
+          "locator": "Agents and Session state"
         }
-      ]
+      ],
+      "verified_at": "2026-12-05",
+      "reviewer": "Codex (official documentation and source review)",
+      "revision_id": "revision:agent-collaboration-source-check-20261205"
     },
     {
       "id": "claim:skillpay-name",
@@ -3502,6 +3535,24 @@
       "title": "Inline audio tags for speech synthesis",
       "publisher": "Volcengine",
       "url": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices?lang=en"
+    },
+    {
+      "id": "source:core-wake",
+      "title": "AionCore task-owner wake checks",
+      "url": "https://github.com/iOfficeAI/AionCore/blob/503a87199eb978790ca77675b39c84b241535bf3/crates/aionui-team/src/mcp/server.rs#L1096-L1124",
+      "publisher": "iOfficeAI"
+    },
+    {
+      "id": "source:core-unblock",
+      "title": "AionCore downstream dependency updates",
+      "url": "https://github.com/iOfficeAI/AionCore/blob/503a87199eb978790ca77675b39c84b241535bf3/crates/aionui-team/src/task_board.rs#L141-L165",
+      "publisher": "iOfficeAI"
+    },
+    {
+      "id": "source:herdr-docs",
+      "title": "Herdr terminal workspace guides",
+      "url": "https://herdr.dev/tui/docs/",
+      "publisher": "Herdr"
     }
   ],
   "edges": [
