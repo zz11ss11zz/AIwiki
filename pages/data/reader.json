@@ -808,7 +808,7 @@
       "title": "Agent Collaboration Architectures",
       "summary": "An execution graph represents steps and the rules that determine what can run next. A communication graph represents who exchanges messages. A feedback loop uses the result of a check to decide whether to revise, repeat, or stop.",
       "status": "published",
-      "revision_id": "revision:agent-collaboration-source-check-20261205",
+      "revision_id": "revision:agent-collaboration-superagent-20261205",
       "related_tool_ids": [
         "tool:multica",
         "tool:antigravity-swarm",
@@ -873,6 +873,12 @@
               "text": "Orca — Independent attempts run in separate Git worktrees. A person can attach inline comments to a diff and send them to the chosen agent. The reviewer compares attempts, picks one and sends back comments for revision. Herdr — Herdr runs and manages terminal sessions and panes. The agent list shows session status across connected machines. Users can reattach to a session and resume supported agents. This documents session recovery. Magpie — Routing rules select a model or provider for a request. The Routing tab shows the matching rule and destination for each turn. Failover can change the provider handling a request. It operates at the model-request level.",
               "claim_ids": [
                 "claim:collaboration-tooling"
+              ]
+            },
+            {
+              "text": "DeepSeek’s prototype opens a ticket for accepted work. Each ticket has an executor session and directory; worker slots limit concurrent launches. The executor handles follow-ups in the ticket’s own thread. It hands out-of-scope requests back for assessment by the main session. A ready report with an open PR puts the ticket into review. Retrying a blocked or failed ticket starts a new assignment in the same session, directory and branch, retaining any PR.",
+              "claim_ids": [
+                "claim:collaboration-dsh-superagent"
               ]
             }
           ]
@@ -3165,6 +3171,47 @@
           "source_id": "source:seed-audio-release",
           "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
           "locator": "Multimodal reference and audio tracks"
+        }
+      ]
+    },
+    {
+      "id": "claim:collaboration-dsh-superagent",
+      "statement": "DeepSeek’s prototype opens a ticket for accepted work. Each ticket has an executor session and directory; worker slots limit concurrent launches. The executor handles follow-ups in the ticket’s own thread. It hands out-of-scope requests back for assessment by the main session. A ready report with an open PR puts the ticket into review. Retrying a blocked or failed ticket starts a new assignment in the same session, directory and branch, retaining any PR.",
+      "kind": "observed_fact",
+      "status": "verified",
+      "verified_at": "2026-12-05",
+      "revision_id": "revision:agent-collaboration-superagent-20261205",
+      "reviewer": "Codex (public prototype documentation and source review)",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/007-architecture.md#L197-L205",
+          "locator": "docs/007-architecture.md#L197-L205"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L108-L114",
+          "locator": "docs/003-execution.md#L108-L114"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L92-L106",
+          "locator": "docs/003-execution.md#L92-L106"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md#L135-L143",
+          "locator": "docs/003-execution.md#L135-L143"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/core/engine.ts#L166",
+          "locator": "src/core/engine.ts#L166"
+        },
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/http.ts#L193",
+          "locator": "src/app/http.ts#L193"
         }
       ]
     }
