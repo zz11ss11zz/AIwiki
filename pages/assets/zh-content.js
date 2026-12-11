@@ -29,6 +29,7 @@ export const ZH_CONTENT = Object.freeze({
   // always added as a search alias by the reader; `aliases` are extra
   // Chinese search terms.
   articles: {
+    "tool:n8n": { en: "n8n", zh: "n8n", aliases: ["n8n 工作流"] },
     "tool:atoms": {"en":"Atoms","zh":"Atoms","aliases":[]},
     "tool:metagpt": {"en":"MetaGPT","zh":"MetaGPT","aliases":[]},
     "tool:openmanus": {"en":"OpenManus","zh":"OpenManus","aliases":["通用智能体开发框架"]},
@@ -71,6 +72,10 @@ export const ZH_CONTENT = Object.freeze({
   },
 
   headings: [
+    ["Direct connections","可直接调用的接口"],
+    ["Connections through a runner or event channel","通过执行服务或事件渠道接入"],
+    ["Patterns to reproduce in n8n","可在 n8n 中复现的协作方式"],
+    ["Worked example","应用示例"],
     ["From framework to product","从开源框架到商业产品"],
     ["How the projects differ","两个项目的区别"],
     ["From a portrait and a recording to a performance","用人物图和录音生成表演"],
@@ -93,6 +98,18 @@ export const ZH_CONTENT = Object.freeze({
 
   // Summaries, paragraphs and claim statements (exact English → Chinese).
   prose: [
+    ["n8n is a workflow automation platform for connecting applications, APIs and AI agents on a visual canvas. A trigger starts a run; subsequent nodes transform data, call services or decide which step comes next.","n8n 是用可视化画布连接应用、API 和 AI 智能体的工作流自动化平台。触发器启动一次执行，后续节点转换数据、调用服务，或决定下一步走向。"],
+    ["Connected nodes define the steps. Under the default v1 execution order, one branch finishes before the next begins. The parent passes data to a sub-workflow; when it waits for completion, it receives the output of the last node. Wait can resume on a form submission or webhook. Route the review result to acceptance or revision and set a stopping condition.","节点连线定义步骤。默认的 v1 执行顺序是走完一条分支，再走下一条。父流程把数据交给子流程；若选择等待完成，父流程会收到子流程末端节点的输出。Wait 节点可在收到表单或 Webhook 后恢复。流程作者决定审核通过后如何结束、驳回后退回哪一步，以及何时停止返工。"],
+    ["Direct access here means an existing n8n HTTP or MCP node can speak the documented interface. Each route still needs a reachable endpoint and the appropriate credentials. These are documentation-based mappings; no live integrations were tested.","这里的“直接接入”指 n8n 现有的 HTTP 或 MCP 节点能调用对方公开的接口。实际使用仍需地址可达、凭据有效。以下对应关系依据文档核对，尚未做跨产品联调。"],
+    ["Multica’s client creates issues with POST /api/issues; n8n can use the same HTTP interface with a workspace token. OpenMausBot accepts messages once the target bot’s Bot API is enabled. Save the thread ID from its reply to continue that conversation.","Multica 客户端通过 POST /api/issues 创建工单，n8n 可以携带有相应权限的令牌调用同一接口。OpenMausBot 则需先为目标机器人开启 Bot API；保存回复中的线程 ID，下次即可继续该对话。"],
+    ["Magpie accepts model requests through a compatible HTTP gateway. Mira also exposes a local model gateway. In both cases the caller reaches a model; to send work to a specific Mira assistant session, use the session controls described below.","Magpie 可通过兼容的 HTTP 网关接收模型请求，Mira 也提供本地模型网关。两种调用的目标都是模型。若要把任务发到 Mira 的指定助手会话，需要使用下文的会话控制入口。"],
+    ["T3 Code exposes an OAuth-protected MCP endpoint for launching and messaging threads. Connect n8n’s MCP Client to the environment’s /mcp URL. Cindy offers another, narrower route: an HTTP request can trigger a configured webhook automation. Its internal worker dispatcher is a separate mechanism.","T3 Code 提供带 OAuth 授权的 MCP 端点，可启动线程并向线程发消息；n8n 的 MCP Client 可连接对应环境的 /mcp 地址。Cindy 的接入范围较窄：HTTP 请求可以触发预先配置的 Webhook 自动化，内部 Worker 的消息调度另由 Cindy 负责。"],
+    ["A runner on the tool’s host can invoke Codeg’s CLI and return JSON, use Orca’s CLI to orchestrate worktrees, or use Herdr’s CLI to inspect and control terminal panes. For Mira, the ui-cli can prompt an agent and return session information. Keep the tool’s session or workspace ID with each task.","可在工具所在主机上配置执行服务：通过 Codeg CLI 运行任务并取回 JSON，通过 Orca CLI 编排工作树，或通过 Herdr CLI 查看和控制终端窗格。Mira 的 ui-cli 可向智能体发出请求并返回会话信息。每项任务应保存对应工具的会话或工作区 ID。"],
+    ["AionUi’s desktop adapter calls HTTP routes for conversations and teams. These are implementation-level routes: verify the installed version, authentication and network access before wiring them into n8n. Its internal team mailbox does not by itself expose an external MCP server.","AionUi 桌面客户端通过 HTTP 路由操作会话和团队。这些接口来自客户端实现，接入前应核对安装版本、认证和网络可达性；团队内部使用邮箱传递结果，不能据此推定存在对外 MCP 服务。"],
+    ["DeepSeek’s SuperAgent prototype listens to GitHub. An n8n GitHub node can submit a request through that channel if the configured repository and sender are authorized. The prototype owns ticket creation, executor sessions and retries.","DeepSeek 的 SuperAgent 原型监听 GitHub。仓库和发送者满足原型的授权规则时，n8n 可通过 GitHub 节点在该渠道提交请求。工单创建、执行会话和重试仍由原型管理。"],
+    ["MetaGPT can run inside a Python service that n8n calls. OpenManus also needs a compatible runner or bridge: its cited MCP server entry point accepts stdio. A remote MCP URL for the whole agent does not follow from that entry point.","MetaGPT 可以在 Python 服务中运行，由 n8n 调用该服务。OpenManus 也需要合适的执行服务或协议桥接：所引 MCP 服务入口接受 stdio，不能直接把它当成运行整个智能体的远程 MCP 地址。"],
+    ["For Antigravity Swarm, reproduce the coordinator, workers and verifier with sub-workflows and explicit review routing. The Antigravity CLI documents headless tasks; that alone does not establish external control of Swarm’s board or verifier. For PigBun Partner, model the workstream as a task record and pause for human decisions. For Atoms, pass a research brief to a product role and then an engineering role. The cited guides describe these patterns without documenting an external call that drives those specific teams or workstreams.","Antigravity Swarm 的协调者、Worker 和验证者可用子流程和明确的审核分支复现。Antigravity CLI 支持无界面执行任务，但这不足以证明能从外部控制 Swarm 的共享看板或验证者。PigBun Partner 可借鉴的是持续推进的任务记录和人工决策点；Atoms 可借鉴的是把调研简报依次交给产品和工程角色。所引指南描述了这些协作方式，尚未给出从外部驱动这些特定团队或工作流的调用方法。"],
+    ["For a wiki intake workflow, give source checking and duplicate checking the same submission ID. Review after both results arrive. If a date lacks evidence, return only that claim to the source checker, keep the duplicate check, and stop for a human decision after a configured number of revisions.","以百科收录为例，给来源核验和查重任务分配同一个投稿 ID。两份结果都返回后再审核；若只有日期缺证据，只把该断言退回核验，保留查重结果。返工达到设定次数时，转交人工决定。"],
     ["MetaGPT is an open-source Python framework for organizing AI agents into a software team. Developers define roles and the work each role passes to the next.","MetaGPT 是一个开源 Python 框架。开发者可以用它组织软件开发团队，为智能体设定角色，并规定每个角色向下一个角色交付什么。"],
     ["Given a brief such as “build a 2048 game,” a product manager can turn the request into requirements, an architect can design data structures and interfaces, and engineers can implement the design. The documents and code connect the steps in the workflow.","以“做一个 2048 游戏”为例，产品经理可以把想法整理为需求，架构师据此设计数据结构和接口，工程师再按设计编写代码。各角色通过交付文档和代码衔接工作。"],
     ["The team traces the open-source framework to 2023 and the start of work on MetaGPT X to 2024. On February 19, 2025, it announced MetaGPT X (MGX), a product that let users direct an AI development team in natural language.","据团队回顾，MetaGPT 开源框架始于 2023 年，MetaGPT X 于 2024 年开始开发。2025 年 2 月 19 日，团队正式推出 MetaGPT X（简称 MGX），用户可以用自然语言向 AI 开发团队布置任务。"],
