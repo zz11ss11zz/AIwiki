@@ -47,6 +47,8 @@ export function syntheticBanner(ds) {
 const TOOL_GROUPS = [
   ['multi-agent-desktop', 'Multi-agent desktop applications', '多智能体桌面应用', ['openmausbot']],
   ['agent-frameworks', 'General-purpose agent development frameworks', '通用智能体开发框架', ['openmanus']],
+  ['multi-agent-frameworks', 'Multi-agent development frameworks', '多智能体开发框架', ['metagpt']],
+  ['app-building-platforms', 'AI application development platforms', 'AI 应用开发平台', ['atoms']],
   ['agent-collaboration', 'Agent collaboration and orchestration', 'Agent 协作与编排',
     ['aionui', 'antigravity-swarm', 'codeg', 'dsh-superagent', 'multica', 'pigbun-partner']],
   ['development-workspaces', 'Development workspaces and clients', '开发工作台与客户端',

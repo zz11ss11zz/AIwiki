@@ -29,6 +29,8 @@ export const ZH_CONTENT = Object.freeze({
   // always added as a search alias by the reader; `aliases` are extra
   // Chinese search terms.
   articles: {
+    "tool:atoms": {"en":"Atoms","zh":"Atoms","aliases":[]},
+    "tool:metagpt": {"en":"MetaGPT","zh":"MetaGPT","aliases":[]},
     "tool:openmanus": {"en":"OpenManus","zh":"OpenManus","aliases":["通用智能体开发框架"]},
     "tool:openmausbot": {"en":"OpenMausBot","zh":"OpenMausBot","aliases":["多智能体桌面应用","MausBot","OpenGrokBot"]},
     "tool:mira-workspace": { en: "Mira Agent Workspace", zh: "Mira 智能体工作台", aliases: ["Mira", "Mira Bot", "多智能体工作台"] },
@@ -69,6 +71,7 @@ export const ZH_CONTENT = Object.freeze({
   },
 
   headings: [
+    ["From framework to product","从开源框架到商业产品"],
     ["How the projects differ","两个项目的区别"],
     ["From a portrait and a recording to a performance","用人物图和录音生成表演"],
     ["Try a short presenter clip","用一句口播检查动作"],
@@ -90,6 +93,12 @@ export const ZH_CONTENT = Object.freeze({
 
   // Summaries, paragraphs and claim statements (exact English → Chinese).
   prose: [
+    ["MetaGPT is an open-source Python framework for organizing AI agents into a software team. Developers define roles and the work each role passes to the next.","MetaGPT 是一个开源 Python 框架。开发者可以用它组织软件开发团队，为智能体设定角色，并规定每个角色向下一个角色交付什么。"],
+    ["Given a brief such as “build a 2048 game,” a product manager can turn the request into requirements, an architect can design data structures and interfaces, and engineers can implement the design. The documents and code connect the steps in the workflow.","以“做一个 2048 游戏”为例，产品经理可以把想法整理为需求，架构师据此设计数据结构和接口，工程师再按设计编写代码。各角色通过交付文档和代码衔接工作。"],
+    ["The team traces the open-source framework to 2023 and the start of work on MetaGPT X to 2024. On February 19, 2025, it announced MetaGPT X (MGX), a product that let users direct an AI development team in natural language.","据团队回顾，MetaGPT 开源框架始于 2023 年，MetaGPT X 于 2024 年开始开发。2025 年 2 月 19 日，团队正式推出 MetaGPT X（简称 MGX），用户可以用自然语言向 AI 开发团队布置任务。"],
+    ["By January 2026 the commercial platform launched as MetaGPT X (MGX) was operating under the name Atoms. The new brand extended its focus from software development to market research, launch and customer acquisition. MetaGPT remains the name of the open-source framework.","到 2026 年 1 月，以 MetaGPT X（MGX）之名推出的商业平台已更名为 Atoms，产品范围从软件开发扩展到市场调研、上线和获客。MetaGPT 仍是开源框架的名称。"],
+    ["Atoms is a commercial platform for building and launching applications with a team of AI agents. It offers free and paid plans. Users describe a product they want to build, and the platform provides the agent roles and development environment.","Atoms 是用多个智能体开发和上线应用的商业平台，提供免费和付费方案。用户描述想做的产品，平台提供分工所需的智能体和开发环境。"],
+    ["For example, Iris can investigate demand, Emma can turn the findings into a product specification, and Alex can build the application. After launch, Sarah can help with search visibility and Adrian with Google Ads campaigns.","例如，Iris 可以调研用户需求，Emma 把调研结果整理成产品规格，Alex 据此开发应用。上线后，Sarah 可以优化搜索引擎曝光，Adrian 可以管理 Google Ads 广告。"],
     ["OpenMausBot is a multi-agent desktop application. Its sidebar lists bots like contacts. Each can have its own role, model and connected apps.","OpenMausBot 是一款多智能体桌面应用。侧栏像通讯录一样列出各个助手，每个助手可以有自己的角色、模型和接入的应用。"],
     ["A bot can run Claude or Codex locally. Open a conversation to assign a task, follow its progress and approve actions that need your decision. The project previously used the name OpenGrokBot.","助手可以在本机运行 Claude 或 Codex。用户打开对应会话即可布置任务、查看进展，并批准需要自己决定的操作。项目曾用名 OpenGrokBot。"],
     ["OpenMausBot gives a person a chat interface for directing several agents. OpenManus gives a developer Python components for building an agent and choosing which tools it can use.","在 OpenMausBot 中，用户通过聊天给不同助手派任务、查看进展。在 OpenManus 中，开发者用 Python 构建智能体，并决定它可以调用哪些工具。"],
