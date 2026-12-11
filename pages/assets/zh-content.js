@@ -29,6 +29,7 @@ export const ZH_CONTENT = Object.freeze({
   // always added as a search alias by the reader; `aliases` are extra
   // Chinese search terms.
   articles: {
+    "tool:mira-workspace": { en: "Mira Agent Workspace", zh: "Mira 智能体工作台", aliases: ["Mira", "Mira Bot", "多智能体工作台"] },
     "model:omnihuman": {"en":"OmniHuman","zh":"OmniHuman 数字人","aliases":["数字人","音频驱动","口播","OmniHuman 1.5","OmniHuman 2.0"]},
     "model:magi-2": {"en":"MAGI-2","zh":"MAGI-2","aliases":["原生音视频","视频生成","Sand.ai","Magi 2"]},
     "model:seed-tts-3-0": {"en":"Seed TTS 3.0","zh":"豆包语音合成 Seed TTS 3.0","aliases":["豆包语音合成","文字转语音","配音","TTS3.0","TTS 3.0","MiniMax Speech"]},
@@ -86,6 +87,9 @@ export const ZH_CONTENT = Object.freeze({
 
   // Summaries, paragraphs and claim statements (exact English → Chinese).
   prose: [
+    ["Mira Agent Workspace brings coding agents such as Claude Code, Codex and OpenCode into one workspace. Each session has its own agent process, conversation history and queue.","Mira Agent Workspace 可以在同一工作空间里运行 Claude Code、Codex、OpenCode 等编程智能体。每个会话有独立的智能体进程、对话记录和队列。"],
+    ["Mira Bot splits a request among assistants. Each runs in its own session; a configured concurrency limit queues excess sessions. Mentioning a session enables messaging between the two sessions. Each task also has a discussion thread where its results appear. A reply in the task thread goes to that task’s session. A person can compare two versions and ask the chosen assistant for a revision.","Mira Bot 把请求拆给不同助手，各自在独立会话中执行。设有并发上限时，多出的会话排队等候。在指令中点名另一个会话可启用两者之间的消息互通。每项任务也有自己的讨论话题，结果会回到那里。在任务话题里回复，意见会送回对应会话。用户可以并排比较两版结果，再让选中的助手修改。"],
+    ["Give Claude Code and Codex the same settings-page brief in separate sessions. Compare how each version explains an invalid entry, then reply in the preferred version’s thread with one specific change. This is a suggested exercise.","例如，把同一份设置页需求交给 Claude Code 和 Codex 各做一版。并排检查用户填错时，两版分别怎样解释错误，再到更合适的那版话题中提出一条具体修改意见。这是可尝试的练习。"],
     ["DeepSeek’s prototype opens a ticket for accepted work. Each ticket has an executor session and directory; worker slots limit concurrent launches. The executor handles follow-ups in the ticket’s own thread. It hands out-of-scope requests back for assessment by the main session. A ready report with an open PR puts the ticket into review. Retrying a blocked or failed ticket starts a new assignment in the same session, directory and branch, retaining any PR.","DeepSeek 的公开原型为接下的任务建立工单。每张工单有独立的执行会话和目录，同时能启动多少个执行者受并发名额限制。 工单所属讨论串里的追问先交给执行者。范围内由它处理，超出范围的请求交回主会话评估。 执行者报告就绪且 PR 仍开放时，工单进入待审。对阻塞或失败的工单发起重试，会在原会话、目录和分支中建立新指派，沿用已有 PR。"],
     ["Issue blockers hold downstream work until the upstream issues finish. Cycles are rejected. A status handoff passes the issue and instructions to the next handler. The timeline records the handoff. The reviewer can send a rejected issue to a configured earlier step. The handler updates its status.","上游工单未完成时，下游等待。系统拒绝循环依赖。 状态交接把工单和说明交给下一位处理者，交接记录可在时间线查看。 审核人可将驳回的工单送回预设步骤，由处理者更新状态。"],
     ["The coordinator splits independent work among parallel workers. Workers coordinate on a shared board. Arrows in the Graph tab count mentions between participants. A dedicated verifier checks the diff and tests, then directs findings to the responsible worker.","协调者拆分独立任务，分给多个 Worker 并行执行。 团队通过共享消息板协调。Graph 页的箭头表示谁提及了谁，权重按帖子计数。 专职 Verifier 审查差异、运行测试，把问题交给负责修改的 Worker。"],
