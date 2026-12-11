@@ -45,6 +45,7 @@ export function syntheticBanner(ds) {
 }
 
 const TOOL_GROUPS = [
+  ['workflow-automation', 'Workflow automation', '工作流自动化', ['n8n']],
   ['multi-agent-desktop', 'Multi-agent desktop applications', '多智能体桌面应用', ['openmausbot']],
   ['agent-frameworks', 'General-purpose agent development frameworks', '通用智能体开发框架', ['openmanus']],
   ['multi-agent-frameworks', 'Multi-agent development frameworks', '多智能体开发框架', ['metagpt']],
@@ -337,6 +338,9 @@ function renderBrowserMediaGuide(locale) {
 }
 
 const ARCHITECTURE_COMPARISON = [
+  [["n8n"], "n8n",
+    ["Connected nodes define the steps. Under the default v1 execution order, one branch finishes before the next begins.","The parent passes data to a sub-workflow; when it waits for completion, it receives the output of the last node.","Wait can resume on a form submission or webhook. Route the review result to acceptance or revision and set a stopping condition."],
+    ["节点连线定义步骤。默认的 v1 执行顺序是走完一条分支，再走下一条。","父流程把数据交给子流程；若选择等待完成，父流程会收到子流程末端节点的输出。","Wait 节点可在收到表单或 Webhook 后恢复。流程作者决定审核通过后如何结束、驳回后退回哪一步，以及何时停止返工。"]],
   [["mira-workspace"], "mira-workspace",
     ["Mira Bot splits a request among assistants. Each runs in its own session; a configured concurrency limit queues excess sessions.","Mentioning a session enables messaging between the two sessions. Each task also has a discussion thread where its results appear.","A reply in the task thread goes to that task’s session. A person can compare two versions and ask the chosen assistant for a revision."],
     ["Mira Bot 把请求拆给不同助手，各自在独立会话中执行。设有并发上限时，多出的会话排队等候。","在指令中点名另一个会话可启用两者之间的消息互通。每项任务也有自己的讨论话题，结果会回到那里。","在任务话题里回复，意见会送回对应会话。用户可以并排比较两版结果，再让选中的助手修改。"]],

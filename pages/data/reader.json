@@ -808,7 +808,7 @@
       "title": "Agent Collaboration Architectures",
       "summary": "An execution graph represents steps and the rules that determine what can run next. A communication graph represents who exchanges messages. A feedback loop uses the result of a check to decide whether to revise, repeat, or stop.",
       "status": "published",
-      "revision_id": "revision:agent-collaboration-mira-20261211",
+      "revision_id": "revision:agent-collaboration-n8n-20261211",
       "related_tool_ids": [
         "tool:multica",
         "tool:antigravity-swarm",
@@ -821,7 +821,8 @@
         "tool:herdr",
         "tool:magpie",
         "tool:dsh-superagent",
-        "tool:mira-workspace"
+        "tool:mira-workspace",
+        "tool:n8n"
       ],
       "sections": [
         {
@@ -886,6 +887,12 @@
               "text": "Mira Bot splits a request among assistants. Each runs in its own session; a configured concurrency limit queues excess sessions. Mentioning a session enables messaging between the two sessions. Each task also has a discussion thread where its results appear. A reply in the task thread goes to that task’s session. A person can compare two versions and ask the chosen assistant for a revision.",
               "claim_ids": [
                 "claim:collaboration-mira-workspace"
+              ]
+            },
+            {
+              "text": "Connected nodes define the steps. Under the default v1 execution order, one branch finishes before the next begins. The parent passes data to a sub-workflow; when it waits for completion, it receives the output of the last node. Wait can resume on a form submission or webhook. Route the review result to acceptance or revision and set a stopping condition.",
+              "claim_ids": [
+                "claim:collaboration-n8n"
               ]
             }
           ]
@@ -1874,6 +1881,141 @@
       ],
       "related_article_ids": [
         "tool:metagpt"
+      ]
+    },
+    {
+      "id": "tool:n8n",
+      "title": "n8n",
+      "field_id": "field:tools",
+      "locale": "en",
+      "status": "published",
+      "revision_id": "revision:n8n-20261211",
+      "aliases": [
+        "n8n workflows"
+      ],
+      "summary": "n8n is a workflow automation platform for connecting applications, APIs and AI agents on a visual canvas. A trigger starts a run; subsequent nodes transform data, call services or decide which step comes next.",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": "Overview",
+          "paragraphs": [
+            {
+              "text": "n8n is a workflow automation platform for connecting applications, APIs and AI agents on a visual canvas. A trigger starts a run; subsequent nodes transform data, call services or decide which step comes next.",
+              "claim_ids": [
+                "claim:n8n-overview"
+              ]
+            },
+            {
+              "text": "Connected nodes define the steps. Under the default v1 execution order, one branch finishes before the next begins. The parent passes data to a sub-workflow; when it waits for completion, it receives the output of the last node. Wait can resume on a form submission or webhook. Route the review result to acceptance or revision and set a stopping condition.",
+              "claim_ids": [
+                "claim:collaboration-n8n"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direct",
+          "heading": "Direct connections",
+          "paragraphs": [
+            {
+              "text": "Direct access here means an existing n8n HTTP or MCP node can speak the documented interface. Each route still needs a reachable endpoint and the appropriate credentials. These are documentation-based mappings; no live integrations were tested.",
+              "claim_ids": [
+                "claim:n8n-definition"
+              ]
+            },
+            {
+              "text": "Multica’s client creates issues with POST /api/issues; n8n can use the same HTTP interface with a workspace token. OpenMausBot accepts messages once the target bot’s Bot API is enabled. Save the thread ID from its reply to continue that conversation.",
+              "claim_ids": [
+                "claim:n8n-issues"
+              ]
+            },
+            {
+              "text": "Magpie accepts model requests through a compatible HTTP gateway. Mira also exposes a local model gateway. In both cases the caller reaches a model; to send work to a specific Mira assistant session, use the session controls described below.",
+              "claim_ids": [
+                "claim:n8n-routing"
+              ]
+            },
+            {
+              "text": "T3 Code exposes an OAuth-protected MCP endpoint for launching and messaging threads. Connect n8n’s MCP Client to the environment’s /mcp URL. Cindy offers another, narrower route: an HTTP request can trigger a configured webhook automation. Its internal worker dispatcher is a separate mechanism.",
+              "claim_ids": [
+                "claim:n8n-threads"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "adapt",
+          "heading": "Connections through a runner or event channel",
+          "paragraphs": [
+            {
+              "text": "A runner on the tool’s host can invoke Codeg’s CLI and return JSON, use Orca’s CLI to orchestrate worktrees, or use Herdr’s CLI to inspect and control terminal panes. For Mira, the ui-cli can prompt an agent and return session information. Keep the tool’s session or workspace ID with each task.",
+              "claim_ids": [
+                "claim:n8n-cli"
+              ]
+            },
+            {
+              "text": "AionUi’s desktop adapter calls HTTP routes for conversations and teams. These are implementation-level routes: verify the installed version, authentication and network access before wiring them into n8n. Its internal team mailbox does not by itself expose an external MCP server.",
+              "claim_ids": [
+                "claim:n8n-aion"
+              ]
+            },
+            {
+              "text": "DeepSeek’s SuperAgent prototype listens to GitHub. An n8n GitHub node can submit a request through that channel if the configured repository and sender are authorized. The prototype owns ticket creation, executor sessions and retries.",
+              "claim_ids": [
+                "claim:n8n-github"
+              ]
+            },
+            {
+              "text": "MetaGPT can run inside a Python service that n8n calls. OpenManus also needs a compatible runner or bridge: its cited MCP server entry point accepts stdio. A remote MCP URL for the whole agent does not follow from that entry point.",
+              "claim_ids": [
+                "claim:n8n-frameworks"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "patterns",
+          "heading": "Patterns to reproduce in n8n",
+          "paragraphs": [
+            {
+              "text": "For Antigravity Swarm, reproduce the coordinator, workers and verifier with sub-workflows and explicit review routing. The Antigravity CLI documents headless tasks; that alone does not establish external control of Swarm’s board or verifier. For PigBun Partner, model the workstream as a task record and pause for human decisions. For Atoms, pass a research brief to a product role and then an engineering role. The cited guides describe these patterns without documenting an external call that drives those specific teams or workstreams.",
+              "claim_ids": [
+                "claim:n8n-patterns"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "example",
+          "heading": "Worked example",
+          "paragraphs": [
+            {
+              "text": "For a wiki intake workflow, give source checking and duplicate checking the same submission ID. Review after both results arrive. If a date lacks evidence, return only that claim to the source checker, keep the duplicate check, and stop for a human decision after a configured number of revisions.",
+              "claim_ids": [
+                "claim:n8n-example"
+              ]
+            }
+          ]
+        }
+      ],
+      "related_article_ids": [
+        "concept:agent-collaboration-architectures",
+        "tool:multica",
+        "tool:antigravity-swarm",
+        "tool:aionui",
+        "tool:codeg",
+        "tool:cindy",
+        "tool:t3-code",
+        "tool:pigbun-partner",
+        "tool:orca",
+        "tool:herdr",
+        "tool:magpie",
+        "tool:dsh-superagent",
+        "tool:mira-workspace",
+        "tool:openmausbot",
+        "tool:openmanus",
+        "tool:metagpt",
+        "tool:atoms"
       ]
     }
   ],
@@ -3762,6 +3904,293 @@
           "locator": "Meet the Atoms agents"
         }
       ]
+    },
+    {
+      "id": "claim:n8n-overview",
+      "statement": "n8n is a workflow automation platform for connecting applications, APIs and AI agents on a visual canvas. A trigger starts a run; subsequent nodes transform data, call services or decide which step comes next.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:n8n",
+          "url": "https://github.com/n8n-io/n8n",
+          "locator": "n8n"
+        }
+      ]
+    },
+    {
+      "id": "claim:collaboration-n8n",
+      "statement": "Connected nodes define the steps. Under the default v1 execution order, one branch finishes before the next begins. The parent passes data to a sub-workflow; when it waits for completion, it receives the output of the last node. Wait can resume on a form submission or webhook. Route the review result to acceptance or revision and set a stopping condition.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:n8n-order",
+          "url": "https://docs.n8n.io/flow-logic/execution-order/",
+          "locator": "Execution order"
+        },
+        {
+          "source_id": "source:n8n-sub",
+          "url": "https://docs.n8n.io/flow-logic/subworkflows/",
+          "locator": "Sub-workflows"
+        },
+        {
+          "source_id": "source:n8n-wait",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/",
+          "locator": "Wait node"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-definition",
+      "statement": "Direct access here means an existing n8n HTTP or MCP node can speak the documented interface. Each route still needs a reachable endpoint and the appropriate credentials. These are documentation-based mappings; no live integrations were tested.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:n8n-http",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/",
+          "locator": "HTTP Request node"
+        },
+        {
+          "source_id": "source:n8n-mcp",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcpclient/",
+          "locator": "MCP Client node"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-issues",
+      "statement": "Multica’s client creates issues with POST /api/issues; n8n can use the same HTTP interface with a workspace token. OpenMausBot accepts messages once the target bot’s Bot API is enabled. Save the thread ID from its reply to continue that conversation.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:multica-auth",
+          "url": "https://multica.ai/docs/auth-tokens",
+          "locator": "Multica API authentication"
+        },
+        {
+          "source_id": "source:multica-client",
+          "url": "https://github.com/multica-ai/multica/blob/main/server/cmd/multica/cmd_issue.go",
+          "locator": "Multica issue client"
+        },
+        {
+          "source_id": "source:maus-api",
+          "url": "https://github.com/milind-soni/OpenMausBot/blob/main/docs/bot-api.md",
+          "locator": "OpenMausBot Bot API"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-routing",
+      "statement": "Magpie accepts model requests through a compatible HTTP gateway. Mira also exposes a local model gateway. In both cases the caller reaches a model; to send work to a specific Mira assistant session, use the session controls described below.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:magpie-start",
+          "url": "https://usemagpie.ai/docs/start",
+          "locator": "Get started with Magpie"
+        },
+        {
+          "source_id": "source:mira-gateway",
+          "url": "https://mira.pro/docs/team",
+          "locator": "Mira shared model gateway"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-threads",
+      "statement": "T3 Code exposes an OAuth-protected MCP endpoint for launching and messaging threads. Connect n8n’s MCP Client to the environment’s /mcp URL. Cindy offers another, narrower route: an HTTP request can trigger a configured webhook automation. Its internal worker dispatcher is a separate mechanism.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:t3-external",
+          "url": "https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md",
+          "locator": "T3 Code external MCP clients"
+        },
+        {
+          "source_id": "source:n8n-mcp",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcpclient/",
+          "locator": "MCP Client node"
+        },
+        {
+          "source_id": "source:cindy-readme",
+          "url": "https://github.com/makecindy/cindy",
+          "locator": "Cindy"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-cli",
+      "statement": "A runner on the tool’s host can invoke Codeg’s CLI and return JSON, use Orca’s CLI to orchestrate worktrees, or use Herdr’s CLI to inspect and control terminal panes. For Mira, the ui-cli can prompt an agent and return session information. Keep the tool’s session or workspace ID with each task.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:codeg-cli",
+          "url": "https://docs.codeg.app/guide/",
+          "locator": "Codeg command-line guide"
+        },
+        {
+          "source_id": "source:orca-cli",
+          "url": "https://orca.dev/docs/cli/orchestration",
+          "locator": "Orca orchestration CLI"
+        },
+        {
+          "source_id": "source:herdr-cli",
+          "url": "https://herdr.dev/tui/docs/cli-reference/",
+          "locator": "Herdr CLI reference"
+        },
+        {
+          "source_id": "source:mira-cli",
+          "url": "https://mira.pro/docs/cli",
+          "locator": "Mira CLI and session control"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-aion",
+      "statement": "AionUi’s desktop adapter calls HTTP routes for conversations and teams. These are implementation-level routes: verify the installed version, authentication and network access before wiring them into n8n. Its internal team mailbox does not by itself expose an external MCP server.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:aion-bridge",
+          "url": "https://github.com/iOfficeAI/AionUi/blob/main/packages/desktop/src/common/adapter/ipcBridge.ts",
+          "locator": "AionUi desktop HTTP adapter"
+        },
+        {
+          "source_id": "source:aionui-readme",
+          "url": "https://github.com/iOfficeAI/AionUi",
+          "locator": "AionUi"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-github",
+      "statement": "DeepSeek’s SuperAgent prototype listens to GitHub. An n8n GitHub node can submit a request through that channel if the configured repository and sender are authorized. The prototype owns ticket creation, executor sessions and retries.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:deepseek-dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+          "locator": "dsh-superagent research prototype"
+        },
+        {
+          "source_id": "source:n8n-gh",
+          "url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.github/",
+          "locator": "GitHub node"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-frameworks",
+      "statement": "MetaGPT can run inside a Python service that n8n calls. OpenManus also needs a compatible runner or bridge: its cited MCP server entry point accepts stdio. A remote MCP URL for the whole agent does not follow from that entry point.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:metagpt-readme",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/README.md",
+          "locator": "MetaGPT README"
+        },
+        {
+          "source_id": "source:manus-server",
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/main/app/mcp/server.py",
+          "locator": "OpenManus MCP server transports"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-patterns",
+      "statement": "For Antigravity Swarm, reproduce the coordinator, workers and verifier with sub-workflows and explicit review routing. The Antigravity CLI documents headless tasks; that alone does not establish external control of Swarm’s board or verifier. For PigBun Partner, model the workstream as a task record and pause for human decisions. For Atoms, pass a research brief to a product role and then an engineering role. The cited guides describe these patterns without documenting an external call that drives those specific teams or workstreams.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:google-antigravity-swarm",
+          "url": "https://antigravity.google/docs/swarm",
+          "locator": "Swarm (/swarm)"
+        },
+        {
+          "source_id": "source:agy-cli",
+          "url": "https://antigravity.google/docs/cli/headless/",
+          "locator": "Antigravity headless mode"
+        },
+        {
+          "source_id": "source:pigbun-partner-readme",
+          "url": "https://github.com/PigBun-AI/pigbun-partner-community",
+          "locator": "PigBun Partner"
+        },
+        {
+          "source_id": "source:atoms-roles",
+          "url": "https://atoms.dev/ai-agents",
+          "locator": "Atoms AI agent team"
+        },
+        {
+          "source_id": "source:n8n-sub",
+          "url": "https://docs.n8n.io/flow-logic/subworkflows/",
+          "locator": "Sub-workflows"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-example",
+      "statement": "For a wiki intake workflow, give source checking and duplicate checking the same submission ID. Review after both results arrive. If a date lacks evidence, return only that claim to the source checker, keep the duplicate check, and stop for a human decision after a configured number of revisions.",
+      "kind": "editorial_advice",
+      "status": "verified",
+      "reviewer": "Codex (documentation and interface review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:n8n-20261211",
+      "evidence": [
+        {
+          "source_id": "source:n8n-sub",
+          "url": "https://docs.n8n.io/flow-logic/subworkflows/",
+          "locator": "Sub-workflows"
+        },
+        {
+          "source_id": "source:n8n-wait",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/",
+          "locator": "Wait node"
+        }
+      ]
     }
   ],
   "sources": [
@@ -4226,6 +4655,120 @@
       "title": "Atoms AI agent team",
       "url": "https://atoms.dev/ai-agents",
       "publisher": "Atoms"
+    },
+    {
+      "id": "source:n8n",
+      "title": "n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "publisher": "n8n-io"
+    },
+    {
+      "id": "source:n8n-order",
+      "title": "Execution order",
+      "url": "https://docs.n8n.io/flow-logic/execution-order/",
+      "publisher": "docs.n8n.io"
+    },
+    {
+      "id": "source:n8n-sub",
+      "title": "Sub-workflows",
+      "url": "https://docs.n8n.io/flow-logic/subworkflows/",
+      "publisher": "docs.n8n.io"
+    },
+    {
+      "id": "source:n8n-wait",
+      "title": "Wait node",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/",
+      "publisher": "docs.n8n.io"
+    },
+    {
+      "id": "source:n8n-http",
+      "title": "HTTP Request node",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/",
+      "publisher": "docs.n8n.io"
+    },
+    {
+      "id": "source:n8n-mcp",
+      "title": "MCP Client node",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcpclient/",
+      "publisher": "docs.n8n.io"
+    },
+    {
+      "id": "source:n8n-gh",
+      "title": "GitHub node",
+      "url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.github/",
+      "publisher": "docs.n8n.io"
+    },
+    {
+      "id": "source:multica-auth",
+      "title": "Multica API authentication",
+      "url": "https://multica.ai/docs/auth-tokens",
+      "publisher": "multica.ai"
+    },
+    {
+      "id": "source:multica-client",
+      "title": "Multica issue client",
+      "url": "https://github.com/multica-ai/multica/blob/main/server/cmd/multica/cmd_issue.go",
+      "publisher": "multica-ai"
+    },
+    {
+      "id": "source:maus-api",
+      "title": "OpenMausBot Bot API",
+      "url": "https://github.com/milind-soni/OpenMausBot/blob/main/docs/bot-api.md",
+      "publisher": "milind-soni"
+    },
+    {
+      "id": "source:t3-external",
+      "title": "T3 Code external MCP clients",
+      "url": "https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md",
+      "publisher": "pingdotgg"
+    },
+    {
+      "id": "source:mira-cli",
+      "title": "Mira CLI and session control",
+      "url": "https://mira.pro/docs/cli",
+      "publisher": "mira.pro"
+    },
+    {
+      "id": "source:codeg-cli",
+      "title": "Codeg command-line guide",
+      "url": "https://docs.codeg.app/guide/",
+      "publisher": "docs.codeg.app"
+    },
+    {
+      "id": "source:orca-cli",
+      "title": "Orca orchestration CLI",
+      "url": "https://orca.dev/docs/cli/orchestration",
+      "publisher": "orca.dev"
+    },
+    {
+      "id": "source:herdr-cli",
+      "title": "Herdr CLI reference",
+      "url": "https://herdr.dev/tui/docs/cli-reference/",
+      "publisher": "herdr.dev"
+    },
+    {
+      "id": "source:manus-server",
+      "title": "OpenManus MCP server transports",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/main/app/mcp/server.py",
+      "publisher": "FoundationAgents"
+    },
+    {
+      "id": "source:aion-bridge",
+      "title": "AionUi desktop HTTP adapter",
+      "url": "https://github.com/iOfficeAI/AionUi/blob/main/packages/desktop/src/common/adapter/ipcBridge.ts",
+      "publisher": "iOfficeAI"
+    },
+    {
+      "id": "source:agy-cli",
+      "title": "Antigravity headless mode",
+      "url": "https://antigravity.google/docs/cli/headless/",
+      "publisher": "antigravity.google"
+    },
+    {
+      "id": "source:mira-gateway",
+      "title": "Mira shared model gateway",
+      "url": "https://mira.pro/docs/team",
+      "publisher": "mira.pro"
     }
   ],
   "edges": [
