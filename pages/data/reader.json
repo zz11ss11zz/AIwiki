@@ -808,7 +808,7 @@
       "title": "Agent Collaboration Architectures",
       "summary": "An execution graph represents steps and the rules that determine what can run next. A communication graph represents who exchanges messages. A feedback loop uses the result of a check to decide whether to revise, repeat, or stop.",
       "status": "published",
-      "revision_id": "revision:agent-collaboration-superagent-20261205",
+      "revision_id": "revision:agent-collaboration-mira-20261211",
       "related_tool_ids": [
         "tool:multica",
         "tool:antigravity-swarm",
@@ -820,7 +820,8 @@
         "tool:orca",
         "tool:herdr",
         "tool:magpie",
-        "tool:dsh-superagent"
+        "tool:dsh-superagent",
+        "tool:mira-workspace"
       ],
       "sections": [
         {
@@ -879,6 +880,12 @@
               "text": "DeepSeek’s prototype opens a ticket for accepted work. Each ticket has an executor session and directory; worker slots limit concurrent launches. The executor handles follow-ups in the ticket’s own thread. It hands out-of-scope requests back for assessment by the main session. A ready report with an open PR puts the ticket into review. Retrying a blocked or failed ticket starts a new assignment in the same session, directory and branch, retaining any PR.",
               "claim_ids": [
                 "claim:collaboration-dsh-superagent"
+              ]
+            },
+            {
+              "text": "Mira Bot splits a request among assistants. Each runs in its own session; a configured concurrency limit queues excess sessions. Mentioning a session enables messaging between the two sessions. Each task also has a discussion thread where its results appear. A reply in the task thread goes to that task’s session. A person can compare two versions and ask the chosen assistant for a revision.",
+              "claim_ids": [
+                "claim:collaboration-mira-workspace"
               ]
             }
           ]
@@ -1621,6 +1628,52 @@
       "related_article_ids": [
         "model:seed-audio-1-5",
         "model:omnihuman"
+      ]
+    },
+    {
+      "id": "tool:mira-workspace",
+      "title": "Mira Agent Workspace",
+      "field_id": "field:tools",
+      "locale": "en",
+      "status": "published",
+      "revision_id": "revision:mira-workspace-20261211",
+      "aliases": [
+        "Mira",
+        "Mira Bot",
+        "mirasim"
+      ],
+      "summary": "Mira Agent Workspace brings coding agents such as Claude Code, Codex and OpenCode into one workspace. Each session has its own agent process, conversation history and queue.",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": "Overview",
+          "paragraphs": [
+            {
+              "text": "Mira Agent Workspace brings coding agents such as Claude Code, Codex and OpenCode into one workspace. Each session has its own agent process, conversation history and queue.",
+              "claim_ids": [
+                "claim:mira-workspace-sessions"
+              ]
+            },
+            {
+              "text": "Mira Bot splits a request among assistants. Each runs in its own session; a configured concurrency limit queues excess sessions. Mentioning a session enables messaging between the two sessions. Each task also has a discussion thread where its results appear. A reply in the task thread goes to that task’s session. A person can compare two versions and ask the chosen assistant for a revision.",
+              "claim_ids": [
+                "claim:collaboration-mira-workspace"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reading-prompt",
+          "heading": "Reading prompt",
+          "paragraphs": [
+            {
+              "text": "Give Claude Code and Codex the same settings-page brief in separate sessions. Compare how each version explains an invalid entry, then reply in the preferred version’s thread with one specific change. This is a suggested exercise.",
+              "claim_ids": [
+                "claim:mira-workspace-compare"
+              ]
+            }
+          ]
+        }
       ]
     }
   ],
@@ -3214,6 +3267,79 @@
           "locator": "src/app/http.ts#L193"
         }
       ]
+    },
+    {
+      "id": "claim:mira-workspace-sessions",
+      "statement": "Mira Agent Workspace brings coding agents such as Claude Code, Codex and OpenCode into one workspace. Each session has its own agent process, conversation history and queue.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (official documentation review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:mira-workspace-20261211",
+      "evidence": [
+        {
+          "source_id": "source:mira-models",
+          "url": "https://mira.pro/docs/zh/models",
+          "locator": "Choosing an agent"
+        },
+        {
+          "source_id": "source:mira-sessions",
+          "url": "https://mira.pro/docs/zh/sessions",
+          "locator": "Running multiple agents"
+        }
+      ]
+    },
+    {
+      "id": "claim:collaboration-mira-workspace",
+      "statement": "Mira Bot splits a request among assistants. Each runs in its own session; a configured concurrency limit queues excess sessions. Mentioning a session enables messaging between the two sessions. Each task also has a discussion thread where its results appear. A reply in the task thread goes to that task’s session. A person can compare two versions and ask the chosen assistant for a revision.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (official documentation review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:mira-workspace-20261211",
+      "evidence": [
+        {
+          "source_id": "source:mira-sessions",
+          "url": "https://mira.pro/docs/zh/sessions",
+          "locator": "Running multiple agents"
+        },
+        {
+          "source_id": "source:mira-messaging",
+          "url": "https://mira.pro/docs/zh/messaging",
+          "locator": "Enabling communication between sessions"
+        },
+        {
+          "source_id": "source:mira-team",
+          "url": "https://mira.pro/docs/zh/team",
+          "locator": "Assigning work in group chat"
+        },
+        {
+          "source_id": "source:mira-quickstart",
+          "url": "https://mira.pro/docs/zh/quickstart",
+          "locator": "Comparing versions side by side"
+        }
+      ]
+    },
+    {
+      "id": "claim:mira-workspace-compare",
+      "statement": "Give Claude Code and Codex the same settings-page brief in separate sessions. Compare how each version explains an invalid entry, then reply in the preferred version’s thread with one specific change. This is a suggested exercise.",
+      "kind": "editorial_advice",
+      "status": "verified",
+      "reviewer": "Codex (official documentation review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:mira-workspace-20261211",
+      "evidence": [
+        {
+          "source_id": "source:mira-team",
+          "url": "https://mira.pro/docs/zh/team",
+          "locator": "Assigning work in group chat"
+        },
+        {
+          "source_id": "source:mira-quickstart",
+          "url": "https://mira.pro/docs/zh/quickstart",
+          "locator": "Comparing versions side by side"
+        }
+      ]
     }
   ],
   "sources": [
@@ -3600,6 +3726,36 @@
       "title": "Herdr terminal workspace guides",
       "url": "https://herdr.dev/tui/docs/",
       "publisher": "Herdr"
+    },
+    {
+      "id": "source:mira-models",
+      "title": "Mira · Agents and models",
+      "url": "https://mira.pro/docs/zh/models",
+      "publisher": "Mira"
+    },
+    {
+      "id": "source:mira-sessions",
+      "title": "Mira · Parallel sessions",
+      "url": "https://mira.pro/docs/zh/sessions",
+      "publisher": "Mira"
+    },
+    {
+      "id": "source:mira-messaging",
+      "title": "Mira · Session messaging",
+      "url": "https://mira.pro/docs/zh/messaging",
+      "publisher": "Mira"
+    },
+    {
+      "id": "source:mira-team",
+      "title": "Mira · Team collaboration",
+      "url": "https://mira.pro/docs/zh/team",
+      "publisher": "Mira"
+    },
+    {
+      "id": "source:mira-quickstart",
+      "title": "Mira · Getting started",
+      "url": "https://mira.pro/docs/zh/quickstart",
+      "publisher": "Mira"
     }
   ],
   "edges": [

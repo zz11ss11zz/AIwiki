@@ -48,7 +48,7 @@ const TOOL_GROUPS = [
   ['agent-collaboration', 'Agent collaboration and orchestration', 'Agent 协作与编排',
     ['aionui', 'antigravity-swarm', 'codeg', 'dsh-superagent', 'multica', 'pigbun-partner']],
   ['development-workspaces', 'Development workspaces and clients', '开发工作台与客户端',
-    ['cindy', 'google-antigravity', 'herdr', 'orca', 't3-code']],
+    ['cindy', 'google-antigravity', 'mira-workspace', 'herdr', 'orca', 't3-code']],
   ['agent-skills', 'Agent skills and instructions', 'Agent 技能与工作规范', ['andrej-karpathy-skills']],
   ['skill-monetization', 'Agent skill distribution and monetization', '智能体技能分发与变现',
     ['skillpay', 'youmind-skills', 'alipay-skillpay', 'tencent-skillhub-skillpay',
@@ -333,6 +333,9 @@ function renderBrowserMediaGuide(locale) {
 }
 
 const ARCHITECTURE_COMPARISON = [
+  [["mira-workspace"], "mira-workspace",
+    ["Mira Bot splits a request among assistants. Each runs in its own session; a configured concurrency limit queues excess sessions.","Mentioning a session enables messaging between the two sessions. Each task also has a discussion thread where its results appear.","A reply in the task thread goes to that task’s session. A person can compare two versions and ask the chosen assistant for a revision."],
+    ["Mira Bot 把请求拆给不同助手，各自在独立会话中执行。设有并发上限时，多出的会话排队等候。","在指令中点名另一个会话可启用两者之间的消息互通。每项任务也有自己的讨论话题，结果会回到那里。","在任务话题里回复，意见会送回对应会话。用户可以并排比较两版结果，再让选中的助手修改。"]],
   [["dsh-superagent"], "dsh-superagent",
     ["DeepSeek’s prototype opens a ticket for accepted work. Each ticket has an executor session and directory; worker slots limit concurrent launches.","The executor handles follow-ups in the ticket’s own thread. It hands out-of-scope requests back for assessment by the main session.","A ready report with an open PR puts the ticket into review. Retrying a blocked or failed ticket starts a new assignment in the same session, directory and branch, retaining any PR."],
     ["DeepSeek 的公开原型为接下的任务建立工单。每张工单有独立的执行会话和目录，同时能启动多少个执行者受并发名额限制。","工单所属讨论串里的追问先交给执行者。范围内由它处理，超出范围的请求交回主会话评估。","执行者报告就绪且 PR 仍开放时，工单进入待审。对阻塞或失败的工单发起重试，会在原会话、目录和分支中建立新指派，沿用已有 PR。"]],
