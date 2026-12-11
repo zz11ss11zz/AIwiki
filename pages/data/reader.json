@@ -1675,6 +1675,206 @@
           ]
         }
       ]
+    },
+    {
+      "id": "tool:openmausbot",
+      "title": "OpenMausBot",
+      "field_id": "field:tools",
+      "locale": "en",
+      "status": "published",
+      "revision_id": "revision:openmausbot-20261211",
+      "aliases": [
+        "MausBot",
+        "OpenGrokBot"
+      ],
+      "summary": "OpenMausBot is a multi-agent desktop application. Its sidebar lists bots like contacts. Each can have its own role, model and connected apps.",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": "Overview",
+          "paragraphs": [
+            {
+              "text": "OpenMausBot is a multi-agent desktop application. Its sidebar lists bots like contacts. Each can have its own role, model and connected apps.",
+              "claim_ids": [
+                "claim:openmausbot-overview"
+              ]
+            },
+            {
+              "text": "A bot can run Claude or Codex locally. Open a conversation to assign a task, follow its progress and approve actions that need your decision. The project previously used the name OpenGrokBot.",
+              "claim_ids": [
+                "claim:openmausbot-usage"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "comparison",
+          "heading": "How the projects differ",
+          "paragraphs": [
+            {
+              "text": "OpenMausBot gives a person a chat interface for directing several agents. OpenManus gives a developer Python components for building an agent and choosing which tools it can use.",
+              "claim_ids": [
+                "claim:openmausbot-openmanus-distinction"
+              ]
+            }
+          ]
+        }
+      ],
+      "related_article_ids": [
+        "tool:openmanus"
+      ]
+    },
+    {
+      "id": "tool:openmanus",
+      "title": "OpenManus",
+      "field_id": "field:tools",
+      "locale": "en",
+      "status": "published",
+      "revision_id": "revision:openmanus-20261211",
+      "aliases": [],
+      "summary": "OpenManus is a Python framework for building general-purpose agents. Configure a language model and enter a task in the terminal. The agent can use tools such as a browser to carry it out.",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": "Overview",
+          "paragraphs": [
+            {
+              "text": "OpenManus is a Python framework for building general-purpose agents. Configure a language model and enter a task in the terminal. The agent can use tools such as a browser to carry it out.",
+              "claim_ids": [
+                "claim:openmanus-overview"
+              ]
+            },
+            {
+              "text": "The standard entry point starts a general-purpose agent. A separate experimental workflow can also include a data analysis agent. The maintainers describe this multi-agent mode as unstable.",
+              "claim_ids": [
+                "claim:openmanus-usage"
+              ]
+            },
+            {
+              "text": "OpenManus identifies its core authors as MetaGPT contributors. Their separate MetaGPT framework models a software team: product managers, architects and engineers follow a defined workflow to turn a requirement into specifications, designs and code.",
+              "claim_ids": [
+                "claim:openmanus-origins"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "comparison",
+          "heading": "How the projects differ",
+          "paragraphs": [
+            {
+              "text": "OpenMausBot gives a person a chat interface for directing several agents. OpenManus gives a developer Python components for building an agent and choosing which tools it can use.",
+              "claim_ids": [
+                "claim:openmausbot-openmanus-distinction"
+              ]
+            }
+          ]
+        }
+      ],
+      "related_article_ids": [
+        "tool:openmausbot",
+        "tool:metagpt"
+      ]
+    },
+    {
+      "id": "tool:metagpt",
+      "title": "MetaGPT",
+      "field_id": "field:tools",
+      "locale": "en",
+      "status": "published",
+      "revision_id": "revision:metagpt-20261211",
+      "aliases": [],
+      "summary": "MetaGPT is an open-source Python framework for organizing AI agents into a software team. Developers define roles and the work each role passes to the next.",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": "Overview",
+          "paragraphs": [
+            {
+              "text": "MetaGPT is an open-source Python framework for organizing AI agents into a software team. Developers define roles and the work each role passes to the next.",
+              "claim_ids": [
+                "claim:metagpt-workflow"
+              ]
+            },
+            {
+              "text": "Given a brief such as “build a 2048 game,” a product manager can turn the request into requirements, an architect can design data structures and interfaces, and engineers can implement the design. The documents and code connect the steps in the workflow.",
+              "claim_ids": [
+                "claim:metagpt-handoff"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "heading": "From framework to product",
+          "paragraphs": [
+            {
+              "text": "The team traces the open-source framework to 2023 and the start of work on MetaGPT X to 2024. On February 19, 2025, it announced MetaGPT X (MGX), a product that let users direct an AI development team in natural language.",
+              "claim_ids": [
+                "claim:metagpt-origins"
+              ]
+            },
+            {
+              "text": "By January 2026 the commercial platform launched as MetaGPT X (MGX) was operating under the name Atoms. The new brand extended its focus from software development to market research, launch and customer acquisition. MetaGPT remains the name of the open-source framework.",
+              "claim_ids": [
+                "claim:atoms-brand"
+              ]
+            }
+          ]
+        }
+      ],
+      "related_article_ids": [
+        "tool:atoms",
+        "tool:openmanus"
+      ]
+    },
+    {
+      "id": "tool:atoms",
+      "title": "Atoms",
+      "field_id": "field:tools",
+      "locale": "en",
+      "status": "published",
+      "revision_id": "revision:atoms-20261211",
+      "aliases": [
+        "MetaGPT X",
+        "MGX"
+      ],
+      "summary": "Atoms is a commercial platform for building and launching applications with a team of AI agents. It offers free and paid plans. Users describe a product they want to build, and the platform provides the agent roles and development environment.",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": "Overview",
+          "paragraphs": [
+            {
+              "text": "Atoms is a commercial platform for building and launching applications with a team of AI agents. It offers free and paid plans. Users describe a product they want to build, and the platform provides the agent roles and development environment.",
+              "claim_ids": [
+                "claim:atoms-platform"
+              ]
+            },
+            {
+              "text": "For example, Iris can investigate demand, Emma can turn the findings into a product specification, and Alex can build the application. After launch, Sarah can help with search visibility and Adrian with Google Ads campaigns.",
+              "claim_ids": [
+                "claim:atoms-team"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "heading": "From framework to product",
+          "paragraphs": [
+            {
+              "text": "By January 2026 the commercial platform launched as MetaGPT X (MGX) was operating under the name Atoms. The new brand extended its focus from software development to market research, launch and customer acquisition. MetaGPT remains the name of the open-source framework.",
+              "claim_ids": [
+                "claim:atoms-brand"
+              ]
+            }
+          ]
+        }
+      ],
+      "related_article_ids": [
+        "tool:metagpt"
+      ]
     }
   ],
   "claims": [
@@ -3340,6 +3540,228 @@
           "locator": "Comparing versions side by side"
         }
       ]
+    },
+    {
+      "id": "claim:openmausbot-overview",
+      "statement": "OpenMausBot is a multi-agent desktop application. Its sidebar lists bots like contacts. Each can have its own role, model and connected apps.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (upstream README review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:openmausbot-20261211",
+      "evidence": [
+        {
+          "source_id": "source:openmausbot-readme",
+          "url": "https://github.com/milind-soni/OpenMausBot/blob/22f1e2dd7142b85a106d6d2aa34b5201e9df6953/README.md",
+          "locator": "Introduction and desktop downloads"
+        }
+      ]
+    },
+    {
+      "id": "claim:openmausbot-usage",
+      "statement": "A bot can run Claude or Codex locally. Open a conversation to assign a task, follow its progress and approve actions that need your decision. The project previously used the name OpenGrokBot.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (upstream README review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:openmausbot-20261211",
+      "evidence": [
+        {
+          "source_id": "source:openmausbot-readme",
+          "url": "https://github.com/milind-soni/OpenMausBot/blob/22f1e2dd7142b85a106d6d2aa34b5201e9df6953/README.md",
+          "locator": "Introduction and desktop downloads"
+        }
+      ]
+    },
+    {
+      "id": "claim:openmausbot-openmanus-distinction",
+      "statement": "OpenMausBot gives a person a chat interface for directing several agents. OpenManus gives a developer Python components for building an agent and choosing which tools it can use.",
+      "kind": "inference",
+      "status": "verified",
+      "reviewer": "Codex (upstream README review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:openmausbot-20261211",
+      "evidence": [
+        {
+          "source_id": "source:openmausbot-readme",
+          "url": "https://github.com/milind-soni/OpenMausBot/blob/22f1e2dd7142b85a106d6d2aa34b5201e9df6953/README.md",
+          "locator": "Introduction and desktop downloads"
+        },
+        {
+          "source_id": "source:openmanus-readme",
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/README.md",
+          "locator": "Introduction, Quick Start and Acknowledgement"
+        }
+      ]
+    },
+    {
+      "id": "claim:openmanus-overview",
+      "statement": "OpenManus is a Python framework for building general-purpose agents. Configure a language model and enter a task in the terminal. The agent can use tools such as a browser to carry it out.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (upstream README review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:openmanus-20261211",
+      "evidence": [
+        {
+          "source_id": "source:openmanus-readme",
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/README.md",
+          "locator": "Introduction, Quick Start and Acknowledgement"
+        }
+      ]
+    },
+    {
+      "id": "claim:openmanus-usage",
+      "statement": "The standard entry point starts a general-purpose agent. A separate experimental workflow can also include a data analysis agent. The maintainers describe this multi-agent mode as unstable.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (upstream README review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:openmanus-20261211",
+      "evidence": [
+        {
+          "source_id": "source:openmanus-readme",
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/README.md",
+          "locator": "Introduction, Quick Start and Acknowledgement"
+        }
+      ]
+    },
+    {
+      "id": "claim:openmanus-origins",
+      "statement": "OpenManus identifies its core authors as MetaGPT contributors. Their separate MetaGPT framework models a software team: product managers, architects and engineers follow a defined workflow to turn a requirement into specifications, designs and code.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (upstream README review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:openmanus-20261211",
+      "evidence": [
+        {
+          "source_id": "source:openmanus-readme",
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/README.md",
+          "locator": "Introduction, Quick Start and Acknowledgement"
+        },
+        {
+          "source_id": "source:metagpt-readme",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/README.md",
+          "locator": "Software Company as Multi-Agent System"
+        }
+      ]
+    },
+    {
+      "id": "claim:metagpt-workflow",
+      "statement": "MetaGPT is an open-source Python framework for organizing AI agents into a software team. Developers define roles and the work each role passes to the next.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (official documentation review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:metagpt-20261211",
+      "evidence": [
+        {
+          "source_id": "source:metagpt-readme",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/README.md",
+          "locator": "Software Company as Multi-Agent System"
+        }
+      ]
+    },
+    {
+      "id": "claim:metagpt-handoff",
+      "statement": "Given a brief such as “build a 2048 game,” a product manager can turn the request into requirements, an architect can design data structures and interfaces, and engineers can implement the design. The documents and code connect the steps in the workflow.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (official documentation review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:metagpt-20261211",
+      "evidence": [
+        {
+          "source_id": "source:metagpt-readme",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/README.md",
+          "locator": "Software Company as Multi-Agent System; Usage"
+        }
+      ]
+    },
+    {
+      "id": "claim:metagpt-origins",
+      "statement": "The team traces the open-source framework to 2023 and the start of work on MetaGPT X to 2024. On February 19, 2025, it announced MetaGPT X (MGX), a product that let users direct an AI development team in natural language.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (official documentation review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:metagpt-20261211",
+      "evidence": [
+        {
+          "source_id": "source:atoms-history",
+          "url": "https://atoms.dev/metagpt",
+          "locator": "MetaGPT and MGX timeline"
+        },
+        {
+          "source_id": "source:metagpt-readme",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/README.md",
+          "locator": "News, February 19, 2025"
+        }
+      ]
+    },
+    {
+      "id": "claim:atoms-brand",
+      "statement": "By January 2026 the commercial platform launched as MetaGPT X (MGX) was operating under the name Atoms. The new brand extended its focus from software development to market research, launch and customer acquisition. MetaGPT remains the name of the open-source framework.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (official documentation review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:atoms-20261211",
+      "evidence": [
+        {
+          "source_id": "source:atoms-rename",
+          "url": "https://atoms.dev/mgx-is-now-atoms",
+          "locator": "From MGX to Atoms"
+        },
+        {
+          "source_id": "source:atoms-about",
+          "url": "https://atoms.dev/about",
+          "locator": "Press coverage, January 15, 2026"
+        },
+        {
+          "source_id": "source:metagpt-readme",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/README.md",
+          "locator": "MetaGPT: The Multi-Agent Framework"
+        }
+      ]
+    },
+    {
+      "id": "claim:atoms-platform",
+      "statement": "Atoms is a commercial platform for building and launching applications with a team of AI agents. It offers free and paid plans. Users describe a product they want to build, and the platform provides the agent roles and development environment.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (official documentation review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:atoms-20261211",
+      "evidence": [
+        {
+          "source_id": "source:atoms-about",
+          "url": "https://atoms.dev/about",
+          "locator": "Atoms turns ideas into products"
+        },
+        {
+          "source_id": "source:atoms-pricing",
+          "url": "https://atoms.dev/pricing",
+          "locator": "Free, Pro and Max"
+        }
+      ]
+    },
+    {
+      "id": "claim:atoms-team",
+      "statement": "For example, Iris can investigate demand, Emma can turn the findings into a product specification, and Alex can build the application. After launch, Sarah can help with search visibility and Adrian with Google Ads campaigns.",
+      "kind": "author_claim",
+      "status": "verified",
+      "reviewer": "Codex (official documentation review)",
+      "verified_at": "2026-12-11",
+      "revision_id": "revision:atoms-20261211",
+      "evidence": [
+        {
+          "source_id": "source:atoms-roles",
+          "url": "https://atoms.dev/ai-agents",
+          "locator": "Meet the Atoms agents"
+        }
+      ]
     }
   ],
   "sources": [
@@ -3756,6 +4178,54 @@
       "title": "Mira · Getting started",
       "url": "https://mira.pro/docs/zh/quickstart",
       "publisher": "Mira"
+    },
+    {
+      "id": "source:openmausbot-readme",
+      "title": "OpenMausBot README",
+      "url": "https://github.com/milind-soni/OpenMausBot/blob/22f1e2dd7142b85a106d6d2aa34b5201e9df6953/README.md",
+      "publisher": "milind-soni"
+    },
+    {
+      "id": "source:openmanus-readme",
+      "title": "OpenManus README",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/README.md",
+      "publisher": "FoundationAgents"
+    },
+    {
+      "id": "source:metagpt-readme",
+      "title": "MetaGPT README",
+      "url": "https://github.com/FoundationAgents/MetaGPT/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/README.md",
+      "publisher": "FoundationAgents"
+    },
+    {
+      "id": "source:atoms-history",
+      "title": "From MetaGPT to MetaGPT X and Atoms",
+      "url": "https://atoms.dev/metagpt",
+      "publisher": "Atoms"
+    },
+    {
+      "id": "source:atoms-rename",
+      "title": "From MGX to Atoms",
+      "url": "https://atoms.dev/mgx-is-now-atoms",
+      "publisher": "Atoms"
+    },
+    {
+      "id": "source:atoms-about",
+      "title": "About Atoms",
+      "url": "https://atoms.dev/about",
+      "publisher": "Atoms"
+    },
+    {
+      "id": "source:atoms-pricing",
+      "title": "Atoms plans",
+      "url": "https://atoms.dev/pricing",
+      "publisher": "Atoms"
+    },
+    {
+      "id": "source:atoms-roles",
+      "title": "Atoms AI agent team",
+      "url": "https://atoms.dev/ai-agents",
+      "publisher": "Atoms"
     }
   ],
   "edges": [
