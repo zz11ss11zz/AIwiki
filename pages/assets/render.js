@@ -1,10 +1,10 @@
 import { coordinationRows } from './coordination-patterns.js';
 // Pure HTML renderers. Every dataset string goes through esc(); URLs through safeUrl().
 import {
-  articlesInField, relatedTopics, citationOrder, search,
+  articlesInField, relatedTopics, canonicalArticleId, citationOrder, search,
   CLAIM_KINDS, STATUSES, MAX_QUERY,
 } from './data.js';
-import { ARTICLE_FIGURES, TOOL_COMPARISON } from './article-figures.js';
+import { ARTICLE_FIGURES, TOOL_COMPARISON, workbenchFigure } from './article-figures.js';
 import { COMPARISON_INTRO, GUIDE_SOURCE_LABELS, TOOL_GUIDES } from './tool-guides.js';
 import { BROWSER_MEDIA_GUIDE, BROWSER_MEDIA_GUIDE_ID } from './browser-media-guide.js';
 
@@ -45,7 +45,7 @@ export function syntheticBanner(ds) {
 }
 
 const TOOL_GROUPS = [
-  ['workflow-automation', 'Workflow automation', '工作流自动化', ['n8n']],
+  ['workflow-automation', 'Workflow automation', '工作流自动化', ['autoloop', 'n8n']],
   ['multi-agent-desktop', 'Multi-agent desktop applications', '多智能体桌面应用', ['openmausbot']],
   ['agent-frameworks', 'General-purpose agent development frameworks', '通用智能体开发框架', ['openmanus']],
   ['multi-agent-frameworks', 'Multi-agent development frameworks', '多智能体开发框架', ['metagpt']],
@@ -53,7 +53,7 @@ const TOOL_GROUPS = [
   ['agent-collaboration', 'Agent collaboration and orchestration', 'Agent 协作与编排',
     ['aionui', 'antigravity-swarm', 'codeg', 'dsh-superagent', 'multica', 'pigbun-partner']],
   ['development-workspaces', 'Development workspaces and clients', '开发工作台与客户端',
-    ['cindy', 'google-antigravity', 'mira-workspace', 'herdr', 'orca', 't3-code']],
+    ['antumi', 'cindy', 'google-antigravity', 'mira-workspace', 'herdr', 'orca', 't3-code']],
   ['agent-skills', 'Agent skills and instructions', 'Agent 技能与工作规范', ['andrej-karpathy-skills']],
   ['skill-monetization', 'Agent skill distribution and monetization', '智能体技能分发与变现',
     ['skillpay', 'youmind-skills', 'alipay-skillpay', 'tencent-skillhub-skillpay',
@@ -338,6 +338,9 @@ function renderBrowserMediaGuide(locale) {
 }
 
 const ARCHITECTURE_COMPARISON = [
+  [["antumi"], 'antumi',
+    ["Delegate a review from the main conversation.","The reviewer returns findings to that conversation.","The coordinator can review branch changes. Users answer interactive prompts."],
+    ["从主会话委派审查任务。","审查意见回到主会话。","协调者可验收分支改动，交互授权由用户确认。"]],
   [["n8n"], "n8n",
     ["Connected nodes define the steps. Under the default v1 execution order, one branch finishes before the next begins.","The parent passes data to a sub-workflow; when it waits for completion, it receives the output of the last node.","Wait can resume on a form submission or webhook. Route the review result to acceptance or revision and set a stopping condition."],
     ["节点连线定义步骤。默认的 v1 执行顺序是走完一条分支，再走下一条。","父流程把数据交给子流程；若选择等待完成，父流程会收到子流程末端节点的输出。","Wait 节点可在收到表单或 Webhook 后恢复。流程作者决定审核通过后如何结束、驳回后退回哪一步，以及何时停止返工。"]],
@@ -583,11 +586,13 @@ export function renderArticle(ds, articleId) {
   };
 
   const sections = a.sections.map(s => {
-    const paras = s.paragraphs.map((p) => `<p>${esc(p.text)}${p.claim_ids.map(cite).join('')}</p>`).join('');
+    const paras = s.paragraphs.map((p) => `<p>${esc(p.text)}${p.claim_ids.map(cite).join('')}</p>`
+      + (ds.synthetic ? '' : workbenchFigure(p.claim_ids[0], 'en', cite))).join('');
     return `<section aria-labelledby="${anchor('sec', s.id)}"><h2 id="${anchor('sec', s.id)}">${esc(s.heading)}</h2>${paras}</section>`;
   });
   const extras = articleExtras(ds, a.id, 'en', undefined, cid => num.has(cid) ? cite(cid) : '');
-  if (sections.length) sections.splice(1, 0, ...extras.map(extra => extra.html));
+  const extraIndex = a.id === 'guide:autoloop-orca-n8n' ? sections.length : 1;
+  if (sections.length) sections.splice(extraIndex, 0, ...extras.map(extra => extra.html));
 
   const related = relatedTopics(ds, a.id);
   const relatedHtml = related.length
@@ -601,7 +606,7 @@ export function renderArticle(ds, articleId) {
     : '<p class="empty">This article has no citations yet. Its text is unverified.</p>';
 
   const tocItems = a.sections.map((s) => `<li><a href="#${anchor('sec', s.id)}">${esc(s.heading)}</a></li>`);
-  tocItems.splice(1, 0, ...extras.map(({ id, title }) => `<li><a href="#${id}">${esc(title)}</a></li>`));
+  tocItems.splice(extraIndex, 0, ...extras.map(({ id, title }) => `<li><a href="#${id}">${esc(title)}</a></li>`));
   if (related.length) tocItems.push('<li><a href="#related-heading">Related topics</a></li>');
   tocItems.push('<li><a href="#references-heading">References</a></li>');
 
@@ -667,7 +672,10 @@ export function renderUnavailable(reason) {
 
 // Route from URLSearchParams to a page renderer.
 export function route(ds, params) {
-  if (params.has('article')) return { page: renderArticle(ds, params.get('article')), current: { articleId: params.get('article') } };
+  if (params.has('article')) {
+    const articleId = canonicalArticleId(params.get('article'));
+    return { page: renderArticle(ds, articleId), current: { articleId } };
+  }
   if (params.has('field')) return { page: renderField(ds, params.get('field')), current: { fieldId: params.get('field') } };
   if (params.has('q')) return { page: renderSearch(ds, params.get('q')), current: {} };
   return { page: renderHome(ds), current: {} };

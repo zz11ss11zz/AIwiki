@@ -72,16 +72,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Trace one output token in Figure 1. Where does the decoder receive information about the input sequence?",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -111,16 +101,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Compare the two inputs to encoder–decoder attention in Figure 1. Which supplies the queries, and which supplies the keys and values?",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -148,16 +128,6 @@
               "claim_ids": [
                 "claim:aionui-team-state"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "For a project where research, writing, and review keep exchanging updates, sketch which roles should stay on the team and what each should record on the shared task board. Compare that with a single review request sent to a Codeg worker.",
-              "claim_ids": []
             }
           ]
         }
@@ -195,16 +165,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "For an implementation that needs an independent review, give the worker the goal, files or diff, constraints, and expected findings. Choose this scoped handoff when the lead can package the context and combine the answer. Compare it with keeping several roles coordinated on an AionUi team board.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -232,16 +192,6 @@
               "claim_ids": [
                 "claim:t3-code-subagent-threads"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Pick a coding task with a focused review step. Decide whether to continue the main T3 Code thread with a different provider or delegate the review and inspect it beside the main thread. Compare the delegated option with Codeg's fresh worker session, and consider when AionUi's shared task board would help several roles stay coordinated.",
-              "claim_ids": []
             }
           ]
         }
@@ -285,16 +235,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "In a test repository, use /swarm to assign date and currency tests to separate workers, then ask a verifier to run the suite. Open the shared board in the app or use /swarm board in the CLI to follow the handoffs and test results.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -330,16 +270,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "For a media workflow, ask the browser agent to open the relevant site, identify the generation controls, and stop before submitting anything. Check the page and the account yourself before deciding whether to run a sample.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -367,16 +297,6 @@
               "claim_ids": [
                 "claim:google-flow-video-variants"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "In a practice project, draft one shot of a paper boat drifting under a bridge. In Video settings, choose two outputs to compare the same shot in two versions. Check the displayed credit cost before generating.",
-              "claim_ids": []
             }
           ]
         }
@@ -408,16 +328,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Try two reference images with permission to use them, such as a crate and a stool on plain backgrounds. In Tripo Studio choose Batch in the 3D workspace, review the inputs, then preview the mesh for each item before deciding what to export.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -439,16 +349,6 @@
               "claim_ids": [
                 "claim:batch-generation-units"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Before submitting a batch, record an ID for each input, the desired number of outputs, and how you will check success. Try a small sample first so a wrong setting does not turn into a whole collection of wrong results.",
-              "claim_ids": []
             }
           ]
         }
@@ -478,16 +378,6 @@
               "claim_ids": [
                 "claim:karpathy-skills-verification"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "For a small bug fix, ask the coding agent to state its assumptions and identify the smallest change. Write down a failing case first, then check whether the final diff stays within scope and the test passes.",
-              "claim_ids": []
             }
           ]
         }
@@ -526,16 +416,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Give an agent one documentation issue with a clear outcome. Follow its comments and execution log, then inspect the result on the same issue before approving it.",
-              "claim_ids": []
-            }
-          ]
         }
       ],
       "aliases": []
@@ -570,16 +450,6 @@
               "claim_ids": [
                 "claim:pigbun-alpha"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Sketch the same multi-day research task as a PigBun workstream and as a Multica issue. Compare where each tool surfaces progress and when the user would need to step in.",
-              "claim_ids": []
             }
           ]
         }
@@ -617,16 +487,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Compare the same small documentation task in a Cindy session and a Multica issue. Keep the model, agent, machine, and input fixed where possible. Record time to first useful output, time to an accepted result, and time spent on setup or review.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -648,16 +508,6 @@
               "claim_ids": [
                 "claim:browser-batch-media-controls"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Try the setup with a practice project and no submission. Can you show the exact controls, inputs and output count you would review before pressing Generate?",
-              "claim_ids": []
             }
           ]
         }
@@ -683,16 +533,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Run two small tasks in separate terminal panes. Detach and reconnect, then check which agent needs input without opening every pane.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -716,16 +556,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Choose a model from a provider whose API you are authorized to use. Start a new conversation in your usual client and confirm in Magpie which provider received the request.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -736,7 +566,7 @@
       "title": "Orca",
       "summary": "Orca can launch coding agents in separate Git worktrees from the same repository. Each attempt has its own checkout, so you can review the diffs independently before choosing what to keep.",
       "status": "candidate",
-      "revision_id": "revision:herdr-magpie-orca-010",
+      "revision_id": "revision:workflow-guide-022",
       "sections": [
         {
           "id": "overview",
@@ -747,16 +577,18 @@
               "claim_ids": [
                 "claim:orca-worktree-review"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
+            },
             {
-              "text": "In a practice repository, try two approaches to the same small improvement in separate Git worktrees. Compare the diffs and test results before choosing which change to keep.",
-              "claim_ids": []
+              "text": "Orca v1.4.297 documents scheduled bots and group conversations. A bot can retain notes in MEMORY.md even when a running chat ends. On Windows and remote hosts, closing Orca ends the chat process.",
+              "claim_ids": [
+                "claim:orca-bots"
+              ]
+            },
+            {
+              "text": "Orca v1.4.316 documents experimental task orchestration. A coordinator assigns work and receives reports. Dependencies control which tasks are ready. A decision gate blocks a task until a decision is recorded. The CLI guide flags the panel and switch as temporarily unavailable.",
+              "claim_ids": [
+                "claim:orca-dag"
+              ]
             }
           ]
         }
@@ -788,16 +620,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Imagine filming a cup of coffee being poured. What would you describe in the prompt, and what would you supply as a reference image or sound?",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -808,7 +630,7 @@
       "title": "Agent Collaboration Architectures",
       "summary": "An execution graph represents steps and the rules that determine what can run next. A communication graph represents who exchanges messages. A feedback loop uses the result of a check to decide whether to revise, repeat, or stop.",
       "status": "published",
-      "revision_id": "revision:agent-collaboration-n8n-20261211",
+      "revision_id": "revision:workflow-guide-022",
       "related_tool_ids": [
         "tool:multica",
         "tool:antigravity-swarm",
@@ -822,7 +644,8 @@
         "tool:magpie",
         "tool:dsh-superagent",
         "tool:mira-workspace",
-        "tool:n8n"
+        "tool:n8n",
+        "tool:antumi"
       ],
       "sections": [
         {
@@ -894,16 +717,12 @@
               "claim_ids": [
                 "claim:collaboration-n8n"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
+            },
             {
-              "text": "Take one run with two workers and a reviewer. Find the rule or condition that makes review wait, one recorded message with a sender and recipient, and the check that would trigger revision. For each, name the evidence you would inspect and what you would report if it were missing.",
-              "claim_ids": []
+              "text": "For a code review, decide what you want back. To get comments on one patch in the original conversation, try delegation in Antumi. To choose between competing fixes, follow the Orca tutorial and give each worktree the same failing test. Compare the diffs and test results before merging.",
+              "claim_ids": [
+                "claim:collaboration-antumi"
+              ]
             }
           ]
         }
@@ -947,16 +766,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Suppose you want an agent to use a paid report-writing skill. Compare what each provider describes as the billable event and what the buyer receives. Start by checking the provider and domain on the listing.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -998,16 +807,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Try a free writing-review skill. Open its examples, install it, and run it on a short draft inside a YouMind Board. Check whether the review catches a vague lead and an unsupported claim. Compare the installation price with the credit usage shown for the task.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -1037,16 +836,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Suppose you find a paid report-writing skill in a supported agent. Check the price and whether the listing offers a ZIP file or access for a fixed period before you confirm payment.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -1074,16 +863,6 @@
               "claim_ids": [
                 "claim:tencent-skillpay-call"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Suppose a paid video-generation service is available inside your agent. Check what counts as one invocation and how many calls your request could make before authorizing it.",
-              "claim_ids": []
             }
           ]
         }
@@ -1121,16 +900,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Use a small writing-review skill as a sample. Compare the published package, the installed files and the buyer’s licence. Then check which seller tier the quoted split applies to.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -1166,16 +935,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Compare a one-time writing skill with a subscription listing. Check what the agent retrieves, what happens when the creator updates it, and whether any tools inside the skill have separate usage charges.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -1205,16 +964,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Take a one-file editing skill and compare its marketplace listing with its creator referral link. Then check whether the skill still fits the format once you add reference materials.",
-              "claim_ids": []
-            }
-          ]
         }
       ]
     },
@@ -1242,16 +991,6 @@
               "claim_ids": [
                 "claim:mcp-market-1"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Compare downloading a skill with syncing it via Hub. Check which route keeps the copy up to date and what the licence permits when sharing within a team.",
-              "claim_ids": []
             }
           ]
         }
@@ -1287,16 +1026,6 @@
               "claim_ids": [
                 "claim:gumroad-2"
               ]
-            }
-          ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Picture a ZIP with a SKILL.md file and two sample inputs. Compare what a buyer would receive through your direct product link and compare the fee if the same sale came through Discover.",
-              "claim_ids": []
             }
           ]
         }
@@ -1668,18 +1397,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "reading-prompt",
-          "heading": "Reading prompt",
-          "paragraphs": [
-            {
-              "text": "Give Claude Code and Codex the same settings-page brief in separate sessions. Compare how each version explains an invalid entry, then reply in the preferred version’s thread with one specific change. This is a suggested exercise.",
-              "claim_ids": [
-                "claim:mira-workspace-compare"
-              ]
-            }
-          ]
         }
       ]
     },
@@ -1889,7 +1606,7 @@
       "field_id": "field:tools",
       "locale": "en",
       "status": "published",
-      "revision_id": "revision:n8n-20261211",
+      "revision_id": "revision:workflow-guide-022",
       "aliases": [
         "n8n workflows"
       ],
@@ -1996,6 +1713,36 @@
               ]
             }
           ]
+        },
+        {
+          "id": "hosting",
+          "heading": "Execution and hosting",
+          "paragraphs": [
+            {
+              "text": "With the default v1 execution order, n8n finishes one branch before starting the next. Merge in Append mode waits for all connected inputs and outputs their items in sequence.",
+              "claim_ids": [
+                "claim:n8n-branches"
+              ]
+            },
+            {
+              "text": "A Wait node can pause a workflow until a form is submitted. n8n saves execution data in its database and reloads it on resumption. An IF node can route the answer to different next steps.",
+              "claim_ids": [
+                "claim:n8n-resume"
+              ]
+            },
+            {
+              "text": "The self-hosted Community edition has no expiry or software fee for personal use or internal business workflows. Its license restricts redistribution and offering the software to others. Running a paid hosting service requires separate licensing. Budget separately for infrastructure and paid APIs.",
+              "claim_ids": [
+                "claim:n8n-cost"
+              ]
+            },
+            {
+              "text": "n8n Cloud offers a 14-day trial with up to 1,000 executions. Continued managed use requires a paid plan. On self-hosted installations, features such as single sign-on and external secrets require paid plans.",
+              "claim_ids": [
+                "claim:n8n-hosting"
+              ]
+            }
+          ]
         }
       ],
       "related_article_ids": [
@@ -2016,6 +1763,282 @@
         "tool:openmanus",
         "tool:metagpt",
         "tool:atoms"
+      ]
+    },
+    {
+      "id": "guide:autoloop-orca-n8n",
+      "field_id": "field:handbook",
+      "locale": "en",
+      "title": "Comparing AutoLoop, Orca, n8n and Antumi orchestration",
+      "summary": "Two museum notices disagree on the opening date. AutoLoop assigns an investigation, Orca coordinates two checks, n8n routes a form response and Antumi brings a second opinion back to the editor’s chat. These four designs use the same fictional case.",
+      "status": "candidate",
+      "revision_id": "revision:workflow-guide-022",
+      "related_tool_ids": [
+        "tool:autoloop",
+        "tool:orca",
+        "tool:n8n",
+        "tool:antumi"
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "heading": "Overview",
+          "paragraphs": [
+            {
+              "text": "Two museum notices disagree on the opening date. AutoLoop assigns an investigation, Orca coordinates two checks, n8n routes a form response and Antumi brings a second opinion back to the editor’s chat. These four designs use the same fictional case.",
+              "claim_ids": [
+                "claim:three-flow"
+              ]
+            },
+            {
+              "text": "AutoLoop · A rule assigns an agent to compare the notices. It may discover a distinction between a preview and the public opening. When the editor answers, a compatible agent can resume its conversation and check that distinction before drafting a correction.",
+              "claim_ids": [
+                "claim:three-agent"
+              ]
+            },
+            {
+              "text": "Orca · Give one worker each notice. The correction task depends on both reports and a decision gate. If one report is missing, recording the editor’s choice alone cannot satisfy the dependency. Orca v1.4.316 describes orchestration as experimental and flags the panel and switch as temporarily unavailable.",
+              "claim_ids": [
+                "claim:three-tasks"
+              ]
+            },
+            {
+              "text": "n8n · The workflow keeps both dates and their source IDs. Wait reloads execution data when the form arrives. IF sends a valid choice to the draft and an explicit “unsure” back for review. No reply leaves this flow paused. n8n can also request approval before an AI tool call.",
+              "claim_ids": [
+                "claim:three-data"
+              ]
+            },
+            {
+              "text": "Antumi · The editor already has a draft. In the main chat, delegate one question with @: which notice describes the public opening? The reviewer sends the source and reasoning back to the same conversation. The editor can revise the draft or request another check.",
+              "claim_ids": [
+                "claim:notice-delegation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scenarios",
+          "heading": "Choosing by scenario",
+          "paragraphs": [
+            {
+              "text": "Recurring alerts with an uncertain cause · Try AutoLoop when an alert starts an investigation and the next step depends on the evidence. Keep the unresolved question with the task so the reply can restart work.",
+              "claim_ids": [
+                "claim:scenario-autoloop"
+              ]
+            },
+            {
+              "text": "Competing code fixes · Try Orca when two agents need separate checkouts for the same bug. Compare diffs and test results before selecting a fix. Check whether experimental orchestration is available before relying on automatic gates.",
+              "claim_ids": [
+                "claim:scenario-orca"
+              ]
+            },
+            {
+              "text": "Standard approval forms · Try n8n when the input fields and outcomes are stable. Collect a review decision with Wait and use IF to route approved records to the next step and incomplete records back for correction.",
+              "claim_ids": [
+                "claim:scenario-n8n"
+              ]
+            },
+            {
+              "text": "Reviewing one draft · Try Antumi when the author wants comments in the conversation where the draft was written. Delegate a citation check, use group chat to compare interpretations, or assign a team when the work splits into several parts.",
+              "claim_ids": [
+                "claim:scenario-antumi"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decisions",
+          "heading": "Waiting for a decision",
+          "paragraphs": [
+            {
+              "text": "With AutoLoop, a rule assigns the discrepancy to a researcher. The researcher compares the notices, asks which source to trust and can exit while waiting. A compatible agent resumes the conversation, checks the chosen source and drafts a correction. If the evidence is still unclear, it should flag the date for review.",
+              "claim_ids": [
+                "claim:resume-agent"
+              ]
+            },
+            {
+              "text": "In n8n, pass the two dates and source references into Wait. The editor submits a choice. IF checks for a valid source selection. A valid choice fills the draft date. An unresolved answer sends the item back for review. A missing reply leaves this example waiting.",
+              "claim_ids": [
+                "claim:resume-nodes"
+              ]
+            },
+            {
+              "text": "Choose a rule and an agent when the next investigation depends on what the evidence reveals. Choose explicit nodes when the inputs and allowed outcomes are known in advance. n8n can also require human approval before an AI agent uses a tool. In either design, permission to edit a draft is separate from permission to publish.",
+              "claim_ids": [
+                "claim:resume-selection"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "heading": "Checking a draft before review",
+          "paragraphs": [
+            {
+              "text": "A draft needs two checks before review. Use Orca to assign responsibility for checking facts and links. Use n8n when the checks already exist as services and the next step needs their output records. The diagrams show alternative designs for the same task.",
+              "claim_ids": [
+                "claim:orchestration-choice"
+              ]
+            },
+            {
+              "text": "Orca tracks a directed acyclic graph (DAG) of tasks. In this example, two workers can start independently. Review depends on both reports. If a citation is disputed, the coordinator can block review at a decision gate. A worker exiting without a report does not prove success.",
+              "claim_ids": [
+                "claim:orchestration-workers"
+              ]
+            },
+            {
+              "text": "n8n passes data along connections. With v1 defaults the upper branch runs first. Merge → Append collects both reports, even if one reports a bad link. Use Aggregate (All Item Data) to collect the items into one list. In IF, require one passing report from each check for this draft. Route missing or failed checks to revision.",
+              "claim_ids": [
+                "claim:orchestration-nodes"
+              ]
+            },
+            {
+              "text": "The Orca v1.4.316 CLI guide describes experimental orchestration and warns that its panel and switch are temporarily unavailable. These examples do not establish support for importing n8n workflow JSON into Orca or a tested connection between the products.",
+              "claim_ids": [
+                "claim:orchestration-limits"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "workspace",
+          "heading": "Delegation, parallel work and usage limits",
+          "paragraphs": [
+            {
+              "text": "In a December 2026 Feishu comparison, Daxiang suggests trying Antumi first for a writing team sharing an Obsidian vault, and Orca for parallel software changes or desktop automation. The ten ratings reflect the author’s preferences. The author did not measure reliability or resource use.",
+              "claim_ids": [
+                "claim:workbench-choice"
+              ]
+            },
+            {
+              "text": "Antumi v0.23.0 offers group discussion to settle a plan, delegation for a specific question and teams for divided work. It can answer project questions in Feishu. Orca’s tutorial gives several agents the same task in separate Git worktrees. Its desktop control CLI was in beta and required accessibility access plus screen recording on macOS.",
+              "claim_ids": [
+                "claim:workbench-modes"
+              ]
+            },
+            {
+              "text": "Both tools documented ways to resume after a usage limit. Antumi v0.23.0 could switch accounts, wait for a reset or hand the task to another agent. Orca v1.4.294 introduced beta account switching. With switching enabled, v1.4.297 could also continue a chat when the limit reset.",
+              "claim_ids": [
+                "claim:workbench-quota"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checks",
+          "heading": "Six practical checks",
+          "paragraphs": [
+            {
+              "text": "Run these six checks on copies in an isolated folder. Record the version, permissions and evidence for each result. Keep a separate Markdown copy of decisions and procedures. Reopen it in a second editor before assuming you can migrate the workflow.",
+              "claim_ids": [
+                "claim:workbench-checks"
+              ]
+            },
+            {
+              "text": "1. Draft a short article. Trace one disputed fact from research through writing, fact checking and final review.",
+              "claim_ids": [
+                "claim:workbench-test-1"
+              ]
+            },
+            {
+              "text": "2. At a usage interruption, compare resuming with handing off. Check the last saved step for missing or repeated work.",
+              "claim_ids": [
+                "claim:workbench-test-2"
+              ]
+            },
+            {
+              "text": "3. Have two agents edit a copy of one vault note. Inspect the conflict and recover both edits.",
+              "claim_ids": [
+                "claim:workbench-test-3"
+              ]
+            },
+            {
+              "text": "4. Give a bot a role rule. Test recall in a new chat and again after restart. Check task survival separately.",
+              "claim_ids": [
+                "claim:workbench-test-4"
+              ]
+            },
+            {
+              "text": "5. Send a harmless task from a phone. Disconnect, reconnect and verify the approval and returned result.",
+              "claim_ids": [
+                "claim:workbench-test-5"
+              ]
+            },
+            {
+              "text": "6. Run three agents together on identical hardware. Log CPU, memory, failed tasks and recovery time.",
+              "claim_ids": [
+                "claim:workbench-test-6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tool:autoloop",
+      "field_id": "field:tools",
+      "locale": "en",
+      "title": "AutoLoop",
+      "summary": "Agent Autoloop routes an event to an agent using a rule. The rule selects who takes the work. The agent follows its instructions to investigate and can ask a person for a decision.",
+      "status": "candidate",
+      "revision_id": "revision:workflow-guide-022",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": "Overview",
+          "paragraphs": [
+            {
+              "text": "Agent Autoloop routes an event to an agent using a rule. The rule selects who takes the work. The agent follows its instructions to investigate and can ask a person for a decision.",
+              "claim_ids": [
+                "claim:autoloop-route"
+              ]
+            },
+            {
+              "text": "While a question is pending, the agent process can exit. AutoLoop keeps the pending state in a database. With an adapter that supports session resumption, the agent can continue the conversation after the reply.",
+              "claim_ids": [
+                "claim:autoloop-resume"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tool:antumi",
+      "field_id": "field:tools",
+      "locale": "en",
+      "title": "Antumi",
+      "summary": "In Antumi, type @ to delegate a subtask to another agent. The result returns to the main conversation. A lead set to coordinate only can assign board tasks and review each member’s branch. In an interactive delegation, the user answers permission prompts.",
+      "status": "candidate",
+      "revision_id": "revision:workflow-guide-022",
+      "related_tool_ids": [
+        "tool:orca"
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "heading": "Overview",
+          "paragraphs": [
+            {
+              "text": "In Antumi, type @ to delegate a subtask to another agent. The result returns to the main conversation. A lead set to coordinate only can assign board tasks and review each member’s branch. In an interactive delegation, the user answers permission prompts.",
+              "claim_ids": [
+                "claim:antumi-delegation"
+              ]
+            },
+            {
+              "text": "Antumi stores tasks, conversations and settings in ~/.antumi/. Agents can also write notes to a Markdown or Obsidian vault. Local storage alone tells you little about what a connected model receives. Check the model connection before using private material.",
+              "claim_ids": [
+                "claim:antumi-notes"
+              ]
+            },
+            {
+              "text": "Antumi v0.23.0 automatically approved actions in unattended runs of scheduled tasks and conversations, routines and tasks created by issue automation. Check the installed version’s settings before scheduling work.",
+              "claim_ids": [
+                "claim:antumi-unattended"
+              ]
+            }
+          ]
+        }
       ]
     }
   ],
@@ -4191,6 +4214,750 @@
           "locator": "Wait node"
         }
       ]
+    },
+    {
+      "id": "claim:three-flow",
+      "statement": "Two museum notices disagree on the opening date. AutoLoop assigns an investigation, Orca coordinates two checks, n8n routes a form response and Antumi brings a second opinion back to the editor’s chat. These four designs use the same fictional case.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:autoloop-readme",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/6a5f63808eb12079beeda0fd822335da386b9df2/README.md",
+          "locator": "How a task runs, steps 1–5 / Four core mechanisms"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Core model / Preferred supervised loop"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Decision gates"
+        },
+        {
+          "source_id": "source:n8n-wait",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/",
+          "locator": "Wait / On Form Submitted"
+        },
+        {
+          "source_id": "source:n8n-if",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+          "locator": "Conditions"
+        },
+        {
+          "source_id": "source:antumi-023",
+          "url": "https://github.com/flyhero/antumi/blob/v0.23.0/README.en.md",
+          "locator": "What it does / Delegation, teams or group chat?"
+        }
+      ]
+    },
+    {
+      "id": "claim:three-agent",
+      "statement": "AutoLoop · A rule assigns an agent to compare the notices. It may discover a distinction between a preview and the public opening. When the editor answers, a compatible agent can resume its conversation and check that distinction before drafting a correction.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:autoloop-readme",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/6a5f63808eb12079beeda0fd822335da386b9df2/README.md",
+          "locator": "How a task runs, steps 1–5 / Four core mechanisms"
+        }
+      ]
+    },
+    {
+      "id": "claim:three-tasks",
+      "statement": "Orca · Give one worker each notice. The correction task depends on both reports and a decision gate. If one report is missing, recording the editor’s choice alone cannot satisfy the dependency. Orca v1.4.316 describes orchestration as experimental and flags the panel and switch as temporarily unavailable.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Core model / Preferred supervised loop"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Decision gates"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Experimental"
+        }
+      ]
+    },
+    {
+      "id": "claim:three-data",
+      "statement": "n8n · The workflow keeps both dates and their source IDs. Wait reloads execution data when the form arrives. IF sends a valid choice to the draft and an explicit “unsure” back for review. No reply leaves this flow paused. n8n can also request approval before an AI tool call.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:n8n-wait",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/",
+          "locator": "Wait / On Form Submitted"
+        },
+        {
+          "source_id": "source:n8n-if",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+          "locator": "Conditions"
+        },
+        {
+          "source_id": "source:n8n-human-review",
+          "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+          "locator": "Human approval before tool execution"
+        }
+      ]
+    },
+    {
+      "id": "claim:notice-delegation",
+      "statement": "Antumi · The editor already has a draft. In the main chat, delegate one question with @: which notice describes the public opening? The reviewer sends the source and reasoning back to the same conversation. The editor can revise the draft or request another check.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:antumi-023",
+          "url": "https://github.com/flyhero/antumi/blob/v0.23.0/README.en.md",
+          "locator": "What it does / Delegation, teams or group chat?"
+        }
+      ]
+    },
+    {
+      "id": "claim:scenario-autoloop",
+      "statement": "Recurring alerts with an uncertain cause · Try AutoLoop when an alert starts an investigation and the next step depends on the evidence. Keep the unresolved question with the task so the reply can restart work.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:autoloop-readme",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/6a5f63808eb12079beeda0fd822335da386b9df2/README.md",
+          "locator": "How a task runs, steps 1–5 / Four core mechanisms"
+        }
+      ]
+    },
+    {
+      "id": "claim:scenario-orca",
+      "statement": "Competing code fixes · Try Orca when two agents need separate checkouts for the same bug. Compare diffs and test results before selecting a fix. Check whether experimental orchestration is available before relying on automatic gates.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:orca-first-session",
+          "url": "https://github.com/stablyai/orca/blob/main/docs/site/content/docs/first-session.mdx#2-create-a-worktree",
+          "locator": "Create a worktree"
+        },
+        {
+          "source_id": "source:orca-first-session",
+          "url": "https://github.com/stablyai/orca/blob/main/docs/site/content/docs/first-session.mdx#6-pick-a-winner-review-the-diff-ship-it",
+          "locator": "Pick a winner, review the diff, ship it"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Core model / Preferred supervised loop"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Decision gates"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Experimental"
+        }
+      ]
+    },
+    {
+      "id": "claim:scenario-n8n",
+      "statement": "Standard approval forms · Try n8n when the input fields and outcomes are stable. Collect a review decision with Wait and use IF to route approved records to the next step and incomplete records back for correction.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:n8n-wait",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/",
+          "locator": "Wait / On Form Submitted"
+        },
+        {
+          "source_id": "source:n8n-if",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+          "locator": "Conditions"
+        }
+      ]
+    },
+    {
+      "id": "claim:scenario-antumi",
+      "statement": "Reviewing one draft · Try Antumi when the author wants comments in the conversation where the draft was written. Delegate a citation check, use group chat to compare interpretations, or assign a team when the work splits into several parts.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:antumi-023",
+          "url": "https://github.com/flyhero/antumi/blob/v0.23.0/README.en.md",
+          "locator": "What it does / Delegation, teams or group chat?"
+        }
+      ]
+    },
+    {
+      "id": "claim:autoloop-route",
+      "statement": "Agent Autoloop routes an event to an agent using a rule. The rule selects who takes the work. The agent follows its instructions to investigate and can ask a person for a decision.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:autoloop-readme",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/6a5f63808eb12079beeda0fd822335da386b9df2/README.md",
+          "locator": "How a task runs, steps 1–5"
+        }
+      ]
+    },
+    {
+      "id": "claim:autoloop-resume",
+      "statement": "While a question is pending, the agent process can exit. AutoLoop keeps the pending state in a database. With an adapter that supports session resumption, the agent can continue the conversation after the reply.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:autoloop-readme",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/6a5f63808eb12079beeda0fd822335da386b9df2/README.md",
+          "locator": "How a task runs, steps 1–5"
+        },
+        {
+          "source_id": "source:autoloop-readme",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/6a5f63808eb12079beeda0fd822335da386b9df2/README.md",
+          "locator": "Four core mechanisms / waiting for a decision"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-resume",
+      "statement": "A Wait node can pause a workflow until a form is submitted. n8n saves execution data in its database and reloads it on resumption. An IF node can route the answer to different next steps.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:n8n-wait",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/",
+          "locator": "Wait / On Form Submitted"
+        },
+        {
+          "source_id": "source:n8n-if",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+          "locator": "Conditions"
+        }
+      ]
+    },
+    {
+      "id": "claim:resume-agent",
+      "statement": "With AutoLoop, a rule assigns the discrepancy to a researcher. The researcher compares the notices, asks which source to trust and can exit while waiting. A compatible agent resumes the conversation, checks the chosen source and drafts a correction. If the evidence is still unclear, it should flag the date for review.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:autoloop-readme",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/6a5f63808eb12079beeda0fd822335da386b9df2/README.md",
+          "locator": "How a task runs, steps 1–5"
+        },
+        {
+          "source_id": "source:autoloop-readme",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/6a5f63808eb12079beeda0fd822335da386b9df2/README.md",
+          "locator": "Four core mechanisms / waiting for a decision"
+        }
+      ]
+    },
+    {
+      "id": "claim:resume-nodes",
+      "statement": "In n8n, pass the two dates and source references into Wait. The editor submits a choice. IF checks for a valid source selection. A valid choice fills the draft date. An unresolved answer sends the item back for review. A missing reply leaves this example waiting.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:n8n-wait",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/",
+          "locator": "Wait / On Form Submitted"
+        },
+        {
+          "source_id": "source:n8n-if",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+          "locator": "Conditions"
+        }
+      ]
+    },
+    {
+      "id": "claim:resume-selection",
+      "statement": "Choose a rule and an agent when the next investigation depends on what the evidence reveals. Choose explicit nodes when the inputs and allowed outcomes are known in advance. n8n can also require human approval before an AI agent uses a tool. In either design, permission to edit a draft is separate from permission to publish.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:autoloop-readme",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/6a5f63808eb12079beeda0fd822335da386b9df2/README.md",
+          "locator": "How a task runs, steps 1–5"
+        },
+        {
+          "source_id": "source:n8n-if",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+          "locator": "Conditions"
+        },
+        {
+          "source_id": "source:n8n-human-review",
+          "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+          "locator": "Human approval before tool execution"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-branches",
+      "statement": "With the default v1 execution order, n8n finishes one branch before starting the next. Merge in Append mode waits for all connected inputs and outputs their items in sequence.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:n8n-order",
+          "url": "https://docs.n8n.io/flow-logic/execution-order/",
+          "locator": "Execution order for workflows created from 1.0"
+        },
+        {
+          "source_id": "source:n8n-merge",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge/",
+          "locator": "Append"
+        },
+        {
+          "source_id": "source:n8n-aggregate",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.aggregate/",
+          "locator": "All Item Data"
+        },
+        {
+          "source_id": "source:n8n-if",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+          "locator": "Conditions"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-cost",
+      "statement": "The self-hosted Community edition has no expiry or software fee for personal use or internal business workflows. Its license restricts redistribution and offering the software to others. Running a paid hosting service requires separate licensing. Budget separately for infrastructure and paid APIs.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:n8n-community",
+          "url": "https://docs.n8n.io/hosting/community-edition-features/",
+          "locator": "Community edition"
+        },
+        {
+          "source_id": "source:n8n-license",
+          "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+          "locator": "Limitations"
+        }
+      ]
+    },
+    {
+      "id": "claim:n8n-hosting",
+      "statement": "n8n Cloud offers a 14-day trial with up to 1,000 executions. Continued managed use requires a paid plan. On self-hosted installations, features such as single sign-on and external secrets require paid plans.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:n8n-cloud",
+          "url": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial",
+          "locator": "Start with a free trial / Compare n8n Cloud plans"
+        },
+        {
+          "source_id": "source:n8n-community",
+          "url": "https://docs.n8n.io/hosting/community-edition-features/",
+          "locator": "Business and Enterprise"
+        }
+      ]
+    },
+    {
+      "id": "claim:orca-dag",
+      "statement": "Orca v1.4.316 documents experimental task orchestration. A coordinator assigns work and receives reports. Dependencies control which tasks are ready. A decision gate blocks a task until a decision is recorded. The CLI guide flags the panel and switch as temporarily unavailable.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Core model / Preferred supervised loop"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Decision gates"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Experimental"
+        }
+      ]
+    },
+    {
+      "id": "claim:orchestration-choice",
+      "statement": "A draft needs two checks before review. Use Orca to assign responsibility for checking facts and links. Use n8n when the checks already exist as services and the next step needs their output records. The diagrams show alternative designs for the same task.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Core model / Preferred supervised loop"
+        },
+        {
+          "source_id": "source:n8n",
+          "url": "https://github.com/n8n-io/n8n",
+          "locator": "n8n"
+        },
+        {
+          "source_id": "source:n8n-merge",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge/",
+          "locator": "Append"
+        },
+        {
+          "source_id": "source:n8n-aggregate",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.aggregate/",
+          "locator": "All Item Data"
+        },
+        {
+          "source_id": "source:n8n-if",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+          "locator": "Conditions"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Decision gates"
+        },
+        {
+          "source_id": "source:n8n-order",
+          "url": "https://docs.n8n.io/flow-logic/execution-order/",
+          "locator": "Execution order for workflows created from 1.0"
+        }
+      ]
+    },
+    {
+      "id": "claim:orchestration-workers",
+      "statement": "Orca tracks a directed acyclic graph (DAG) of tasks. In this example, two workers can start independently. Review depends on both reports. If a citation is disputed, the coordinator can block review at a decision gate. A worker exiting without a report does not prove success.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Core model / Preferred supervised loop"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Decision gates"
+        },
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "When a worker ends"
+        }
+      ]
+    },
+    {
+      "id": "claim:orchestration-nodes",
+      "statement": "n8n passes data along connections. With v1 defaults the upper branch runs first. Merge → Append collects both reports, even if one reports a bad link. Use Aggregate (All Item Data) to collect the items into one list. In IF, require one passing report from each check for this draft. Route missing or failed checks to revision.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:n8n-order",
+          "url": "https://docs.n8n.io/flow-logic/execution-order/",
+          "locator": "Execution order for workflows created from 1.0"
+        },
+        {
+          "source_id": "source:n8n-merge",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge/",
+          "locator": "Append"
+        },
+        {
+          "source_id": "source:n8n",
+          "url": "https://github.com/n8n-io/n8n",
+          "locator": "n8n"
+        },
+        {
+          "source_id": "source:n8n-aggregate",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.aggregate/",
+          "locator": "All Item Data"
+        },
+        {
+          "source_id": "source:n8n-if",
+          "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+          "locator": "Conditions"
+        }
+      ]
+    },
+    {
+      "id": "claim:orchestration-limits",
+      "statement": "The Orca v1.4.316 CLI guide describes experimental orchestration and warns that its panel and switch are temporarily unavailable. These examples do not establish support for importing n8n workflow JSON into Orca or a tested connection between the products.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:orca-orchestration",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx",
+          "locator": "Experimental"
+        },
+        {
+          "source_id": "source:n8n",
+          "url": "https://github.com/n8n-io/n8n",
+          "locator": "n8n"
+        }
+      ]
+    },
+    {
+      "id": "claim:antumi-unattended",
+      "statement": "Antumi v0.23.0 automatically approved actions in unattended runs of scheduled tasks and conversations, routines and tasks created by issue automation. Check the installed version’s settings before scheduling work.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:antumi-unattended",
+          "url": "https://github.com/flyhero/antumi/releases/tag/v0.23.0",
+          "locator": "Opening change to unattended permissions"
+        }
+      ]
+    },
+    {
+      "id": "claim:orca-bots",
+      "statement": "Orca v1.4.297 documents scheduled bots and group conversations. A bot can retain notes in MEMORY.md even when a running chat ends. On Windows and remote hosts, closing Orca ends the chat process.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:orca-bots",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.297/docs/site/content/docs/bots/index.mdx",
+          "locator": "Talk to it / Work together in a group / Put it on a schedule / What runs without you asking"
+        }
+      ]
+    },
+    {
+      "id": "claim:workbench-choice",
+      "statement": "In a December 2026 Feishu comparison, Daxiang suggests trying Antumi first for a writing team sharing an Obsidian vault, and Orca for parallel software changes or desktop automation. The ten ratings reflect the author’s preferences. The author did not measure reliability or resource use.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:feishu-workbenches",
+          "url": "https://www.feishu.cn/community/article?id=7720586330681396510",
+          "locator": "Sections 9, 11–13"
+        }
+      ]
+    },
+    {
+      "id": "claim:workbench-modes",
+      "statement": "Antumi v0.23.0 offers group discussion to settle a plan, delegation for a specific question and teams for divided work. It can answer project questions in Feishu. Orca’s tutorial gives several agents the same task in separate Git worktrees. Its desktop control CLI was in beta and required accessibility access plus screen recording on macOS.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:antumi-023",
+          "url": "https://github.com/flyhero/antumi/blob/v0.23.0/README.en.md",
+          "locator": "What it does / Delegation, teams or group chat?"
+        },
+        {
+          "source_id": "source:orca-first-session",
+          "url": "https://github.com/stablyai/orca/blob/main/docs/site/content/docs/first-session.mdx",
+          "locator": "Race three agents on the same task"
+        },
+        {
+          "source_id": "source:orca-desktop",
+          "url": "https://github.com/stablyai/orca/blob/v1.4.297/docs/site/content/docs/cli/computer-use.mdx",
+          "locator": "Beta / First-time setup"
+        }
+      ]
+    },
+    {
+      "id": "claim:workbench-quota",
+      "statement": "Both tools documented ways to resume after a usage limit. Antumi v0.23.0 could switch accounts, wait for a reset or hand the task to another agent. Orca v1.4.294 introduced beta account switching. With switching enabled, v1.4.297 could also continue a chat when the limit reset.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:feishu-workbenches",
+          "url": "https://www.feishu.cn/community/article?id=7720586330681396510",
+          "locator": "Section 6"
+        },
+        {
+          "source_id": "source:antumi-023",
+          "url": "https://github.com/flyhero/antumi/blob/v0.23.0/README.en.md",
+          "locator": "Quota runs out, work keeps going"
+        },
+        {
+          "source_id": "source:orca-294",
+          "url": "https://github.com/stablyai/orca/releases/tag/v1.4.294",
+          "locator": "Auto account switching"
+        },
+        {
+          "source_id": "source:orca-297",
+          "url": "https://github.com/stablyai/orca/releases/tag/v1.4.297",
+          "locator": "Smarter automatic account switching"
+        }
+      ]
+    },
+    {
+      "id": "claim:workbench-checks",
+      "statement": "Run these six checks on copies in an isolated folder. Record the version, permissions and evidence for each result. Keep a separate Markdown copy of decisions and procedures. Reopen it in a second editor before assuming you can migrate the workflow.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:feishu-workbenches",
+          "url": "https://www.feishu.cn/community/article?id=7720586330681396510",
+          "locator": "Sections 7, 11 and 12"
+        },
+        {
+          "source_id": "source:antumi-unattended",
+          "url": "https://github.com/flyhero/antumi/releases/tag/v0.23.0",
+          "locator": "Unattended permissions"
+        }
+      ]
+    },
+    {
+      "id": "claim:workbench-test-1",
+      "statement": "1. Draft a short article. Trace one disputed fact from research through writing, fact checking and final review.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:feishu-workbenches",
+          "url": "https://www.feishu.cn/community/article?id=7720586330681396510",
+          "locator": "Section 12, check 1"
+        }
+      ]
+    },
+    {
+      "id": "claim:workbench-test-2",
+      "statement": "2. At a usage interruption, compare resuming with handing off. Check the last saved step for missing or repeated work.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:feishu-workbenches",
+          "url": "https://www.feishu.cn/community/article?id=7720586330681396510",
+          "locator": "Section 12, check 2"
+        }
+      ]
+    },
+    {
+      "id": "claim:workbench-test-3",
+      "statement": "3. Have two agents edit a copy of one vault note. Inspect the conflict and recover both edits.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:feishu-workbenches",
+          "url": "https://www.feishu.cn/community/article?id=7720586330681396510",
+          "locator": "Section 12, check 3"
+        }
+      ]
+    },
+    {
+      "id": "claim:workbench-test-4",
+      "statement": "4. Give a bot a role rule. Test recall in a new chat and again after restart. Check task survival separately.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:feishu-workbenches",
+          "url": "https://www.feishu.cn/community/article?id=7720586330681396510",
+          "locator": "Section 12, check 4"
+        }
+      ]
+    },
+    {
+      "id": "claim:workbench-test-5",
+      "statement": "5. Send a harmless task from a phone. Disconnect, reconnect and verify the approval and returned result.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:feishu-workbenches",
+          "url": "https://www.feishu.cn/community/article?id=7720586330681396510",
+          "locator": "Section 12, check 5"
+        }
+      ]
+    },
+    {
+      "id": "claim:workbench-test-6",
+      "statement": "6. Run three agents together on identical hardware. Log CPU, memory, failed tasks and recovery time.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:feishu-workbenches",
+          "url": "https://www.feishu.cn/community/article?id=7720586330681396510",
+          "locator": "Section 12, check 6"
+        }
+      ]
+    },
+    {
+      "id": "claim:antumi-delegation",
+      "statement": "In Antumi, type @ to delegate a subtask to another agent. The result returns to the main conversation. A lead set to coordinate only can assign board tasks and review each member’s branch. In an interactive delegation, the user answers permission prompts.",
+      "kind": "author_claim",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:antumi-readme",
+          "url": "https://github.com/flyhero/antumi/blob/856d67f6a6e24d4b92ca5c1bfc4ff9dae044f0ae/README.en.md#agents-bots-that-do-the-work",
+          "locator": "Agents: bots that do the work"
+        },
+        {
+          "source_id": "source:antumi-readme",
+          "url": "https://github.com/flyhero/antumi/blob/856d67f6a6e24d4b92ca5c1bfc4ff9dae044f0ae/README.en.md#what-it-does-for-you",
+          "locator": "What it does for you"
+        }
+      ]
+    },
+    {
+      "id": "claim:antumi-notes",
+      "statement": "Antumi stores tasks, conversations and settings in ~/.antumi/. Agents can also write notes to a Markdown or Obsidian vault. Local storage alone tells you little about what a connected model receives. Check the model connection before using private material.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:antumi-readme",
+          "url": "https://github.com/flyhero/antumi/blob/856d67f6a6e24d4b92ca5c1bfc4ff9dae044f0ae/README.en.md#also-included",
+          "locator": "Also included"
+        },
+        {
+          "source_id": "source:antumi-readme",
+          "url": "https://github.com/flyhero/antumi/blob/856d67f6a6e24d4b92ca5c1bfc4ff9dae044f0ae/README.en.md#where-your-data-lives",
+          "locator": "Where your data lives"
+        }
+      ]
+    },
+    {
+      "id": "claim:collaboration-antumi",
+      "statement": "For a code review, decide what you want back. To get comments on one patch in the original conversation, try delegation in Antumi. To choose between competing fixes, follow the Orca tutorial and give each worktree the same failing test. Compare the diffs and test results before merging.",
+      "kind": "inference",
+      "status": "candidate",
+      "evidence": [
+        {
+          "source_id": "source:antumi-readme",
+          "url": "https://github.com/flyhero/antumi/blob/856d67f6a6e24d4b92ca5c1bfc4ff9dae044f0ae/README.en.md#what-it-does-for-you",
+          "locator": "What it does for you"
+        },
+        {
+          "source_id": "source:orca-first-session",
+          "url": "https://github.com/stablyai/orca/blob/main/docs/site/content/docs/first-session.mdx#4-race-three-agents-on-the-same-task",
+          "locator": "Race three agents on the same task"
+        },
+        {
+          "source_id": "source:orca-first-session",
+          "url": "https://github.com/stablyai/orca/blob/main/docs/site/content/docs/first-session.mdx#6-pick-a-winner-review-the-diff-ship-it",
+          "locator": "Pick a winner, review the diff, ship it"
+        }
+      ]
     }
   ],
   "sources": [
@@ -4769,6 +5536,108 @@
       "title": "Mira shared model gateway",
       "url": "https://mira.pro/docs/team",
       "publisher": "mira.pro"
+    },
+    {
+      "id": "source:n8n-aggregate",
+      "title": "Aggregate node",
+      "publisher": "n8n · 2026-12-21",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.aggregate/"
+    },
+    {
+      "id": "source:n8n-if",
+      "title": "If node",
+      "publisher": "n8n · 2026-12-21",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/"
+    },
+    {
+      "id": "source:autoloop-readme",
+      "title": "Agent Autoloop README (Chinese)",
+      "publisher": "KKKKhazix · 6a5f638",
+      "url": "https://github.com/KKKKhazix/agent-autoloop/blob/6a5f63808eb12079beeda0fd822335da386b9df2/README.md"
+    },
+    {
+      "id": "source:n8n-human-review",
+      "title": "Human review for tool calls",
+      "publisher": "n8n · 2026-12-21",
+      "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+      "id": "source:n8n-merge",
+      "title": "Merge node",
+      "publisher": "n8n · Append",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge/"
+    },
+    {
+      "id": "source:n8n-community",
+      "title": "Self-hosted editions",
+      "publisher": "n8n · 2026-12-21",
+      "url": "https://docs.n8n.io/hosting/community-edition-features/"
+    },
+    {
+      "id": "source:n8n-license",
+      "title": "Sustainable Use License",
+      "publisher": "n8n · Limitations",
+      "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
+    },
+    {
+      "id": "source:n8n-cloud",
+      "title": "Try free then choose a plan",
+      "publisher": "n8n · 2026-12-21",
+      "url": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial"
+    },
+    {
+      "id": "source:orca-orchestration",
+      "title": "Orchestration CLI",
+      "publisher": "Stably AI · v1.4.316",
+      "url": "https://github.com/stablyai/orca/blob/v1.4.316/docs/site/content/docs/cli/orchestration.mdx"
+    },
+    {
+      "id": "source:feishu-workbenches",
+      "title": "Antumi vs Orca (Chinese)",
+      "publisher": "Daxiang, Feishu Community · Comparison as of 2026-12-08",
+      "url": "https://www.feishu.cn/community/article?id=7720586330681396510"
+    },
+    {
+      "id": "source:antumi-023",
+      "title": "Antumi README",
+      "publisher": "flyhero · v0.23.0",
+      "url": "https://github.com/flyhero/antumi/blob/v0.23.0/README.en.md"
+    },
+    {
+      "id": "source:antumi-unattended",
+      "title": "Antumi release notes (Chinese)",
+      "publisher": "flyhero · v0.23.0",
+      "url": "https://github.com/flyhero/antumi/releases/tag/v0.23.0"
+    },
+    {
+      "id": "source:orca-294",
+      "title": "Orca release notes",
+      "publisher": "Stably AI · v1.4.294",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.294"
+    },
+    {
+      "id": "source:orca-297",
+      "title": "Orca release notes",
+      "publisher": "Stably AI · v1.4.297",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.297"
+    },
+    {
+      "id": "source:orca-bots",
+      "title": "Bots",
+      "publisher": "Stably AI · v1.4.297",
+      "url": "https://github.com/stablyai/orca/blob/v1.4.297/docs/site/content/docs/bots/index.mdx"
+    },
+    {
+      "id": "source:orca-desktop",
+      "title": "Computer use",
+      "publisher": "Stably AI · v1.4.297",
+      "url": "https://github.com/stablyai/orca/blob/v1.4.297/docs/site/content/docs/cli/computer-use.mdx"
+    },
+    {
+      "id": "source:antumi-readme",
+      "title": "Antumi",
+      "publisher": "flyhero/antumi · README · 856d67f · 2026-12-21",
+      "url": "https://github.com/flyhero/antumi/blob/856d67f6a6e24d4b92ca5c1bfc4ff9dae044f0ae/README.en.md"
     }
   ],
   "edges": [
@@ -4802,6 +5671,14 @@
       "object_id": "concept:batch-generation",
       "subject_id": "tool:tripo3d",
       "claim_id": "claim:tripo3d-native-batch",
+      "status": "candidate"
+    },
+    {
+      "id": "edge:antumi-supports-collaboration",
+      "predicate": "supports",
+      "object_id": "concept:agent-collaboration-architectures",
+      "subject_id": "tool:antumi",
+      "claim_id": "claim:antumi-delegation",
       "status": "candidate"
     }
   ]

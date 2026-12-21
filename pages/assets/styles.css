@@ -187,3 +187,28 @@ article h2 { border-bottom: 1px solid var(--line); padding-bottom: .2rem; margin
   .discussion-form button[type="submit"], .button-delete { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+.bench-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .85rem; }
+.flow-four .bench-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(18rem, 45%)), 1fr)); }
+.flow-four .bench-autoloop { color: #75419b; }
+@media (prefers-color-scheme: dark) {
+  .flow-four .bench-autoloop { color: #d5acff; }
+}
+.bench-panel {
+  color: #116858; background: color-mix(in srgb, currentColor 6%, var(--bg));
+  border: 1px solid color-mix(in srgb, currentColor 25%, var(--bg)); border-radius: 12px;
+}
+.bench-orca { color: #3653ab; }
+.bench-n8n { color: #a33256; }
+.bench-quota { color: #924718; }
+.bench-panel svg { display: block; width: 100%; max-width: 24rem; height: auto; margin: auto; }
+.bench-panel text { fill: currentColor; font-size: 14px; font-weight: 550; }
+.bench-panel .bench-name { font-size: 18px; font-weight: 750; }
+.bench-inverse { color: var(--bg); }
+.bench-panel p { color: var(--fg); margin: 0; padding: 0 1rem 1rem; font-size: .94rem; }
+@media (prefers-color-scheme: dark) {
+  .bench-antumi { color: #74dfc7; }
+  .bench-orca { color: #a3befd; }
+  .bench-n8n { color: #ff98b4; }
+  .bench-quota { color: #ffc491; }
+}
