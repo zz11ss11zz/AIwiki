@@ -188,9 +188,14 @@ export function search(ds, query) {
     const title = str(a.title).toLowerCase();
     const hay = [title, ...a.aliases.map((x) => x.toLowerCase()), str(a.summary).toLowerCase()].join('\n');
     if (!terms.every((t) => hay.includes(t))) continue;
-    const score = terms.filter((t) => title.includes(t)).length;
+    const score = title === terms.join(' ') ? terms.length + 1 : terms.filter((t) => title.includes(t)).length;
     hits.push({ article: a, score });
   }
   hits.sort((x, y) => y.score - x.score || str(x.article.title).localeCompare(str(y.article.title)));
   return hits.map((h) => h.article);
+}
+
+export function canonicalArticleId(id) {
+  return ['guide:autoloop-n8n', 'guide:orca-n8n', 'guide:antumi-orca'].includes(id)
+    ? 'guide:autoloop-orca-n8n' : id;
 }

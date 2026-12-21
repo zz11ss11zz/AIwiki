@@ -1,3 +1,4 @@
+import { workbenchFigure } from './article-figures.js';
 import { legacyReferenceDestination } from './community-references.js';
 import { TOOL_GUIDES } from './tool-guides.js';
 // Simplified Chinese reader (web/zh/). Dependency-free, no telemetry.
@@ -7,7 +8,7 @@ import { TOOL_GUIDES } from './tool-guides.js';
 // translation is labelled "未翻译" and linked to the English article.
 // Every data-derived string goes through esc(); outbound URLs through safeUrl().
 import {
-  loadDataset, articlesInField, relatedTopics, citationOrder, MAX_QUERY, SCHEMA,
+  loadDataset, articlesInField, relatedTopics, canonicalArticleId, citationOrder, MAX_QUERY, SCHEMA,
 } from './data.js';
 import {
   ARCHITECTURE_DIAGRAM_ID, articleExtras, renderFieldReferences, renderSidebarArticles, renderToolDirectory, renderToolGroups, esc, safeUrl, BRAND,
@@ -230,11 +231,13 @@ function renderArticle(ds, articleId) {
 
   const sectionHeads = new Map(a.sections.map((sec) => [sec.id, headingHtml(sec.heading)]));
   const sections = a.sections.map(sec => {
-    const paras = sec.paragraphs.map((p) => `<p>${prose(p.text)}${p.claim_ids.map(cite).join('')}</p>`).join('');
+    const paras = sec.paragraphs.map((p) => `<p>${prose(p.text)}${p.claim_ids.map(cite).join('')}</p>`
+      + (ds.synthetic ? '' : workbenchFigure(p.claim_ids[0], 'zh', cite))).join('');
     return `<section aria-labelledby="${anchor('sec', sec.id)}"><h2 id="${anchor('sec', sec.id)}">${sectionHeads.get(sec.id)}</h2>${paras}</section>`;
   });
   const extras = articleExtras(ds, a.id, 'zh', articleTitleHtml, cid => num.has(cid) ? cite(cid) : '');
-  if (sections.length) sections.splice(1, 0, ...extras.map(extra => extra.html));
+  const extraIndex = a.id === 'guide:autoloop-orca-n8n' ? sections.length : 1;
+  if (sections.length) sections.splice(extraIndex, 0, ...extras.map(extra => extra.html));
 
   const related = relatedTopics(ds, a.id);
   const relatedHtml = related.length
@@ -263,7 +266,7 @@ function renderArticle(ds, articleId) {
   const summary = zhSummary ? esc(zhSummary) : (a.summary ? missingProse(a.id, '摘要') : '');
 
   const tocItems = a.sections.map((sec) => `<li><a href="#${anchor('sec', sec.id)}">${sectionHeads.get(sec.id)}</a></li>`);
-  tocItems.splice(1, 0, ...extras.map(({ id, title }) => `<li><a href="#${id}">${esc(title)}</a></li>`));
+  tocItems.splice(extraIndex, 0, ...extras.map(({ id, title }) => `<li><a href="#${id}">${esc(title)}</a></li>`));
   if (related.length) tocItems.push('<li><a href="#related-heading">相关主题</a></li>');
   tocItems.push('<li><a href="#references-heading">参考文献</a></li>');
 
@@ -329,7 +332,7 @@ function zhSearch(ds, query) {
     const hay = [...titles, ...L.aliases(a), ...a.aliases, L.prose(a.summary), a.summary]
       .filter((x) => typeof x === 'string' && x).map((x) => x.toLowerCase()).join('\n');
     if (!terms.every((t) => hay.includes(t))) continue;
-    const score = terms.filter((t) => titles.some((x) => x.includes(t))).length;
+    const score = titles.includes(terms.join(' ')) ? terms.length + 1 : terms.filter((t) => titles.some((x) => x.includes(t))).length;
     hits.push({ article: a, score });
   }
   hits.sort((x, y) => y.score - x.score || byZhTitle(x.article, y.article));
@@ -366,7 +369,10 @@ function renderUnavailable(reason) {
 }
 
 function route(ds, params) {
-  if (params.has('article')) return { page: renderArticle(ds, params.get('article')), current: { articleId: params.get('article') } };
+  if (params.has('article')) {
+    const articleId = canonicalArticleId(params.get('article'));
+    return { page: renderArticle(ds, articleId), current: { articleId } };
+  }
   if (params.has('field')) return { page: renderField(ds, params.get('field')), current: { fieldId: params.get('field') } };
   if (params.has('q')) return { page: renderSearch(ds, params.get('q')), current: {} };
   return { page: renderHome(ds), current: {} };
