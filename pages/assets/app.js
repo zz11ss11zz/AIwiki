@@ -1,3 +1,4 @@
+import { loadTranslations } from './localizer.js';
 import { legacyReferenceDestination } from './community-references.js';
 import { TOOL_GUIDES } from './tool-guides.js';
 // Browser entry: fetch the dataset, render the current page, wire the nav toggle.
@@ -69,7 +70,8 @@ async function main() {
   let page;
   if (result.ok) {
     if (result.warnings.length) console.warn('AIwiki dataset warnings:', result.warnings);
-    const r = route(result.ds, params);
+    const translations = params.has('q') ? await loadTranslations() : undefined;
+    const r = route(result.ds, params, translations);
     page = r.page;
     nav.innerHTML = renderSidebar(result.ds, r.current);
   } else {

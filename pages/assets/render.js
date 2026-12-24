@@ -1,7 +1,7 @@
 import { coordinationRows } from './coordination-patterns.js';
 // Pure HTML renderers. Every dataset string goes through esc(); URLs through safeUrl().
 import {
-  articlesInField, relatedTopics, canonicalArticleId, citationOrder, search,
+  articlesInField, relatedTopics, canonicalArticleId, citationOrder, searchResults, localGraph, PREDICATES,
   CLAIM_KINDS, STATUSES, MAX_QUERY,
 } from './data.js';
 import { ARTICLE_FIGURES, TOOL_COMPARISON, workbenchFigure } from './article-figures.js';
@@ -598,6 +598,7 @@ export function renderArticle(ds, articleId) {
   const relatedHtml = related.length
     ? `<section aria-labelledby="related-heading"><h2 id="related-heading">Related topics</h2>
 <p class="hint">Only relationships recorded in the knowledge graph are listed; each label states how the topic relates to <em>${esc(a.title)}</em>.</p>
+${renderLocalGraph(localGraph(ds, a.id))}
 <ul class="related">${related.map((r) => `<li><span class="rel-label">${esc(r.label)}</span> <a href="${esc(articleHref(r.other.id))}">${esc(r.other.title)}</a> ${statusBadge(r.edge.status)}${r.edge.claim_id ? cite(r.edge.claim_id) : ''}${r.edge.rationale ? `<p>${esc(r.edge.rationale)}</p>` : ''}${r.edge.claim_id ? '' : '<p class="hint">No supporting citation recorded for this relationship.</p>'}</li>`).join('')}</ul></section>`
     : '';
 
@@ -642,13 +643,15 @@ function refItem(ds, claim, n, backrefIds) {
   return `<li id="cite-${n}"><span class="backrefs">${back}</span> ${esc(claim.statement)} ${badge(claim.kind, CLAIM_KINDS[claim.kind] ?? 'Unclassified claim')} ${statusBadge(claim.status)}${claim.as_of ? ` <span class="hint">as of ${esc(claim.as_of)}</span>` : ''}${evidence}</li>`;
 }
 
-export function renderSearch(ds, query) {
+export function renderSearch(ds, query, translations) {
   const text = String(query ?? '').slice(0, MAX_QUERY);
-  const hits = search(ds, text);
+  const hits = searchResults(ds, text, translations);
   let body;
-  if (!text.trim()) body = '<p class="empty">Enter a term to search article titles, aliases and summaries.</p>';
+  if (!text.trim()) body = '<p class="empty">Search titles, aliases and summaries in English or Simplified Chinese.</p>';
   else if (!hits.length) body = `<p class="empty" role="status">No results for “${esc(text)}” in the loaded dataset.</p>`;
-  else body = `<p role="status">${hits.length} result${hits.length > 1 ? 's' : ''} for “${esc(text)}”.</p><ul class="result-list">${hits.map(resultItem).join('')}</ul>`;
+  else body = `<p role="status">${hits.length} result${hits.length > 1 ? 's' : ''} for “${esc(text)}”.</p><ul class="result-list">${hits.map(({article, chineseOnly}) => chineseOnly
+    ? `<li><a href="zh/${esc(articleHref(article.id))}" hreflang="zh-Hans"><span lang="zh-Hans">${esc(translations.article(article) || '简体中文')}</span> · ${esc(article.title)}</a><p>${esc(article.summary)}</p></li>`
+    : resultItem(article)).join('')}</ul>`;
   return {
     title: `Search${text ? `: ${text}` : ''} — ${BRAND}`,
     html: `${breadcrumb([['Search']])}${syntheticBanner(ds)}<h1>Search</h1>${body}`,
@@ -671,12 +674,69 @@ export function renderUnavailable(reason) {
 }
 
 // Route from URLSearchParams to a page renderer.
-export function route(ds, params) {
+export function route(ds, params, translations) {
   if (params.has('article')) {
     const articleId = canonicalArticleId(params.get('article'));
     return { page: renderArticle(ds, articleId), current: { articleId } };
   }
   if (params.has('field')) return { page: renderField(ds, params.get('field')), current: { fieldId: params.get('field') } };
-  if (params.has('q')) return { page: renderSearch(ds, params.get('q')), current: {} };
+  if (params.has('q')) return { page: renderSearch(ds, params.get('q'), translations), current: {} };
   return { page: renderHome(ds), current: {} };
+}
+
+function graphCaption(zh, unverified, hidden) {
+  const direction = zh ? '箭头从关系主体指向客体。' : 'Arrows point from subject to object. ';
+  const status = unverified ? (zh ? '虚线表示尚未核实的关系。' : 'Dashed lines mark unverified relationships. ') : '';
+  const more = hidden ? (zh ? '其余相邻主题见下方列表。' : 'See the list below for the remaining topics.') : '';
+  return direction + status + more;
+}
+
+// CJK glyphs are about twice as wide as Latin ones, so labels containing them get half the length.
+const clip = (t, n = 24) => {
+  const s = String(t ?? '');
+  const max = /[\u3000-\u9fff\uff00-\uffef]/.test(s) ? Math.ceil(n / 2) : n;
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+};
+const fx = (v) => v.toFixed(1);
+
+// Bounded one-hop graph drawn as static inline SVG (no library; CSP-safe: no inline
+// styles or scripts). The SVG is a visual aid only: it is aria-hidden and its links
+// are out of the tab order. The "Related topics" list that follows is the
+// accessible, keyboard-reachable version of the same edges, with citations.
+export function renderLocalGraph(graph, { predicates = PREDICATES, titleOf = (a) => a.title, zh = false } = {}) {
+  if (!graph || !graph.neighbours.length) return '';
+  const W = 480; const H = 320; const cx = W / 2; const cy = H / 2 - 10; const R = 115;
+  const rc = 10; const rn = 7;
+  const n = graph.neighbours.length;
+  const showEdgeLabels = n <= 6;
+  const unverified = graph.neighbours.some((nb) => nb.links.some((l) => l.status !== 'verified'));
+  const labelOf = (l) => predicates[l.predicate][l.outgoing ? 0 : 1];
+  const edges = []; const nodes = [];
+  graph.neighbours.forEach((nb, i) => {
+    const title = titleOf(nb.article);
+    const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
+    const x = cx + R * Math.cos(ang); const y = cy + R * Math.sin(ang);
+    const dx = x - cx; const dy = y - cy; const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len; const uy = dy / len;
+    const labels = nb.links.map(labelOf).join('; ');
+    nb.links.forEach((l, k) => {
+      // Arrow points from subject to object; offset parallel edges so both stay visible.
+      const off = (k - (nb.links.length - 1) / 2) * 6;
+      const ox = -uy * off; const oy = ux * off;
+      const [x1, y1, x2, y2] = l.outgoing
+        ? [cx + ux * rc, cy + uy * rc, x - ux * (rn + 3), y - uy * (rn + 3)]
+        : [x - ux * rn, y - uy * rn, cx + ux * (rc + 3), cy + uy * (rc + 3)];
+      edges.push(`<line class="edge${l.status === 'verified' ? '' : ' edge-unverified'}" x1="${fx(x1 + ox)}" y1="${fx(y1 + oy)}" x2="${fx(x2 + ox)}" y2="${fx(y2 + oy)}" marker-end="url(#graph-arrow)"><title>${esc(labelOf(l))}: ${esc(title)}</title></line>`);
+    });
+    if (showEdgeLabels) {
+      edges.push(`<text class="edge-label" x="${fx((cx + x) / 2)}" y="${fx((cy + y) / 2 - 4)}" text-anchor="middle">${esc(clip(labels, 22))}</text>`);
+    }
+    const below = y >= cy - 1;
+    nodes.push(`<a href="${esc(articleHref(nb.article.id))}" tabindex="-1"><title>${esc(labels)}: ${esc(title)}</title><circle class="node" cx="${fx(x)}" cy="${fx(y)}" r="${rn}"/><text class="node-label" x="${fx(x)}" y="${fx(below ? y + rn + 14 : y - rn - 6)}" text-anchor="middle">${esc(clip(title))}</text></a>`);
+  });
+  const centre = `<circle class="node node-center" cx="${fx(cx)}" cy="${fx(cy)}" r="${rc}"/><text class="node-label node-center-label" x="${fx(cx)}" y="${fx(cy + rc + 16)}" text-anchor="middle">${esc(clip(titleOf(graph.center)))}</text>`;
+  return `<figure class="local-graph">
+<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><defs><marker id="graph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker></defs>${edges.join('')}${centre}${nodes.join('')}</svg>
+<figcaption class="hint">${graphCaption(zh, unverified, graph.hidden)}</figcaption>
+</figure>`;
 }

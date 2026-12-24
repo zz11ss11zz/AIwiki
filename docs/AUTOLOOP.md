@@ -60,3 +60,9 @@ Inspect user-reported sources and existing issues; prioritize correctness/privac
 - Screenshots or reproducible walkthrough for UX.
 - API contract and compatibility, migration/rollback, security/privacy tests.
 - Clearly label what is implemented, planned, unavailable, or not verified.
+
+## Reader handoff for issue #1
+
+Use the deployed `pages/` structure for both languages. Start from current upstream main and compare pending work with the existing routes, search, translation map, article extras, diagrams and tests. Keep the old prototype read-only. Never copy a prototype directory over this site. Preserve stable IDs, old links, citations, original content and locale paths. Keep the complete related-topic list accessible even when the diagram is bounded.
+
+This increment adds a localized one-hop graph and shared English/Chinese search with full-width input normalization. Translation lookup retains the source-title check. Run `node scripts/check_reader.mjs` and `node scripts/check_orchestration.mjs` on Node 24 and test both locales in a browser. Local verification covered 43 articles, 11 fields, 25 Python tests and 61 browser cases. Deployment requires separate authorization. Check the remaining roadmap work against the current site before selecting another increment.
