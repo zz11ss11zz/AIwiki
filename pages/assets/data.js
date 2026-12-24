@@ -178,21 +178,51 @@ export function citationOrder(ds, article) {
   return order;
 }
 
+export const MAX_GRAPH_NODES = 12;
+
+export function localGraph(ds, articleId, maxNodes = MAX_GRAPH_NODES) {
+  const center = ds.articles.get(articleId);
+  if (!center) return null;
+  const byNode = new Map();
+  for (const r of relatedTopics(ds, articleId)) {
+    if (r.other.id === articleId) continue; // self-loops have no drawable neighbour
+    if (!byNode.has(r.other.id)) byNode.set(r.other.id, { article: r.other, links: [] });
+    byNode.get(r.other.id).links.push({
+      predicate: r.edge.predicate,
+      outgoing: r.edge.subject_id === articleId,
+      status: str(r.edge.status),
+    });
+  }
+  const all = [...byNode.values()].sort((x, y) => str(x.article.title).localeCompare(str(y.article.title)));
+  const limit = Math.max(0, Math.floor(maxNodes));
+  return { center, neighbours: all.slice(0, limit), hidden: Math.max(0, all.length - limit) };
+}
+
 export const MAX_QUERY = 200;
 
+const fold = value => str(value).normalize('NFKC').toLowerCase();
+
+// Preserve the English API. The readers can also request localized destinations.
 export function search(ds, query) {
-  const terms = str(query).slice(0, MAX_QUERY).toLowerCase().split(/\s+/).filter(Boolean);
+  return searchResults(ds, query).map(hit => hit.article);
+}
+
+export function searchResults(ds, query, translations, compare) {
+  const terms = fold(str(query).slice(0, MAX_QUERY)).split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
   const hits = [];
-  for (const a of ds.articles.values()) {
-    const title = str(a.title).toLowerCase();
-    const hay = [title, ...a.aliases.map((x) => x.toLowerCase()), str(a.summary).toLowerCase()].join('\n');
-    if (!terms.every((t) => hay.includes(t))) continue;
-    const score = title === terms.join(' ') ? terms.length + 1 : terms.filter((t) => title.includes(t)).length;
-    hits.push({ article: a, score });
+  for (const article of ds.articles.values()) {
+    const title = fold(article.title);
+    const english = [title, ...article.aliases.map(fold), fold(article.summary)].join('\n');
+    const zh = translations?.article(article);
+    const chinese = translations ? [zh, ...translations.aliases(article), translations.prose(article.summary)].map(fold).join('\n') : '';
+    if (!terms.every(t => english.includes(t) || chinese.includes(t))) continue;
+    const titles = [title, fold(zh)];
+    const score = titles.includes(terms.join(' ')) ? terms.length + 1 : terms.filter(t => titles.some(x => x.includes(t))).length;
+    hits.push({ article, score, chineseOnly: !terms.every(t => english.includes(t)) });
   }
-  hits.sort((x, y) => y.score - x.score || str(x.article.title).localeCompare(str(y.article.title)));
-  return hits.map((h) => h.article);
+  const order = compare ?? ((a, b) => a.title.localeCompare(b.title));
+  return hits.sort((a, b) => b.score - a.score || order(a.article, b.article));
 }
 
 export function canonicalArticleId(id) {

@@ -1,17 +1,18 @@
+import { makeLocalizer, loadTranslations } from './localizer.js';
 import { workbenchFigure } from './article-figures.js';
 import { legacyReferenceDestination } from './community-references.js';
 import { TOOL_GUIDES } from './tool-guides.js';
-// Simplified Chinese reader (web/zh/). Dependency-free, no telemetry.
+// Simplified Chinese reader (pages/zh/). Dependency-free, no telemetry.
 // The canonical English dataset is fetched from ../data/reader.json and
 // validated by the shared data.js adapter; Chinese presentation strings from
 // zh-content.js are merged on top at render time. Anything without a matching
 // translation is labelled "未翻译" and linked to the English article.
 // Every data-derived string goes through esc(); outbound URLs through safeUrl().
 import {
-  loadDataset, articlesInField, relatedTopics, canonicalArticleId, citationOrder, MAX_QUERY, SCHEMA,
+  localGraph, searchResults, loadDataset, articlesInField, relatedTopics, canonicalArticleId, citationOrder, MAX_QUERY, SCHEMA,
 } from './data.js';
 import {
-  ARCHITECTURE_DIAGRAM_ID, articleExtras, renderFieldReferences, renderSidebarArticles, renderToolDirectory, renderToolGroups, esc, safeUrl, BRAND,
+  renderLocalGraph, ARCHITECTURE_DIAGRAM_ID, articleExtras, renderFieldReferences, renderSidebarArticles, renderToolDirectory, renderToolGroups, esc, safeUrl, BRAND,
 } from './render.js';
 
 const TAGLINE = '减少信息噪声，深化知识理解，让知识持续复利。';
@@ -56,40 +57,6 @@ const PREDICATE_ZH = {
 };
 
 // ---------------------------------------------------------------- localizer
-
-function makeLocalizer(content) {
-  const c = content && typeof content === 'object' ? content : {};
-  const pairs = (list) => new Map((Array.isArray(list) ? list : [])
-    .filter((p) => Array.isArray(p) && typeof p[0] === 'string' && typeof p[1] === 'string' && p[1]));
-  const byId = (obj) => {
-    const m = new Map();
-    if (obj && typeof obj === 'object') {
-      for (const [id, v] of Object.entries(obj)) {
-        if (v && typeof v.en === 'string' && typeof v.zh === 'string' && v.zh) m.set(id, v);
-      }
-    }
-    return m;
-  };
-  const prose = pairs(c.prose);
-  const headings = pairs(c.headings);
-  const fields = byId(c.fields);
-  const articles = byId(c.articles);
-  const pinned = (map, item) => {
-    const e = item ? map.get(item.id) : null;
-    return e && e.en === item.title ? e : null;
-  };
-  return {
-    loaded: Boolean(content),
-    prose: (en) => (typeof en === 'string' && prose.has(en) ? prose.get(en) : null),
-    heading: (en) => (typeof en === 'string' && headings.has(en) ? headings.get(en) : null),
-    field: (f) => pinned(fields, f)?.zh ?? null,
-    article: (a) => pinned(articles, a)?.zh ?? null,
-    aliases: (a) => {
-      const e = pinned(articles, a);
-      return e && Array.isArray(e.aliases) ? e.aliases.filter((s) => typeof s === 'string' && s) : [];
-    },
-  };
-}
 
 let L = makeLocalizer(null);
 
@@ -243,6 +210,7 @@ function renderArticle(ds, articleId) {
   const relatedHtml = related.length
     ? `<section aria-labelledby="related-heading"><h2 id="related-heading">相关主题</h2>
 <p class="hint">仅列出知识图谱中记录的关系；每个标签说明该主题与<em>${articleTitleHtml(a)}</em>的关系。</p>
+${renderLocalGraph(localGraph(ds, a.id), { zh: true, predicates: PREDICATE_ZH, titleOf: item => L.article(item) || item.title })}
 <ul class="related">${related.map((r) => {
     const dir = r.edge.subject_id === a.id ? 0 : 1;
     const label = PREDICATE_ZH[r.edge.predicate]?.[dir] ?? r.label;
@@ -323,25 +291,9 @@ function refItem(ds, claim, zhStatement, articleId, n, backrefIds) {
 
 // Matches Chinese titles/aliases/summaries plus the original English title,
 // aliases and summary, so English names keep working as search terms.
-function zhSearch(ds, query) {
-  const terms = s(query).slice(0, MAX_QUERY).toLowerCase().split(/\s+/).filter(Boolean);
-  if (!terms.length) return [];
-  const hits = [];
-  for (const a of ds.articles.values()) {
-    const titles = [L.article(a), a.title].filter((x) => typeof x === 'string' && x).map((x) => x.toLowerCase());
-    const hay = [...titles, ...L.aliases(a), ...a.aliases, L.prose(a.summary), a.summary]
-      .filter((x) => typeof x === 'string' && x).map((x) => x.toLowerCase()).join('\n');
-    if (!terms.every((t) => hay.includes(t))) continue;
-    const score = titles.includes(terms.join(' ')) ? terms.length + 1 : terms.filter((t) => titles.some((x) => x.includes(t))).length;
-    hits.push({ article: a, score });
-  }
-  hits.sort((x, y) => y.score - x.score || byZhTitle(x.article, y.article));
-  return hits.map((h) => h.article);
-}
-
 function renderSearch(ds, query) {
   const text = s(query).slice(0, MAX_QUERY);
-  const hits = zhSearch(ds, text);
+  const hits = searchResults(ds, text, L, byZhTitle).map(hit => hit.article);
   let body;
   if (!text.trim()) body = '<p class="empty">请输入关键词，以搜索条目标题（含英文原名）、别名和摘要。</p>';
   else if (!hits.length) body = `<p class="empty" role="status">在已加载的数据集中未找到与“${esc(text)}”相关的结果。</p>`;
@@ -397,15 +349,6 @@ async function fetchDataset() {
     return result.ok ? result : { ok: false, reason: zhReason(result.reason) };
   } catch {
     return { ok: false, reason: '无法加载数据集，或数据集不是有效的 JSON。' };
-  }
-}
-
-async function loadTranslations() {
-  try {
-    const mod = await import('./zh-content.js');
-    return makeLocalizer(mod.ZH_CONTENT);
-  } catch {
-    return makeLocalizer(null);
   }
 }
 

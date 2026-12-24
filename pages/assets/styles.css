@@ -212,3 +212,17 @@ article h2 { border-bottom: 1px solid var(--line); padding-bottom: .2rem; margin
   .bench-n8n { color: #ff98b4; }
   .bench-quota { color: #ffc491; }
 }
+
+.local-graph { margin: .75rem 0 1rem; padding: .5rem; border: 1px solid var(--line); background: var(--panel); }
+.local-graph svg { display: block; width: 100%; height: auto; max-height: 22rem; }
+.local-graph figcaption { margin-top: .25rem; }
+.local-graph .edge { stroke: var(--muted); stroke-width: 1.5; }
+.local-graph .edge-unverified { stroke-dasharray: 5 4; }
+.local-graph .arrow { fill: var(--muted); }
+.local-graph .node { fill: var(--bg); stroke: var(--link); stroke-width: 2; }
+.local-graph .node-center { fill: var(--link); }
+.local-graph text { fill: var(--fg); font-size: 13px; font-family: inherit; }
+.local-graph .edge-label { fill: var(--muted); font-size: 11px; }
+.local-graph .node-center-label { font-weight: 700; }
+.local-graph a:hover .node { stroke-width: 3; }
+.local-graph a:hover .node-label { text-decoration: underline; }

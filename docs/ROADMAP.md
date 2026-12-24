@@ -31,3 +31,7 @@ Status: bootstrap only. Do not mark planned items complete without evidence. See
 
 ## First implementation cycle
 Open or reuse tracking issue for P0/P1; record baseline and tests. Prefer a thin vertical slice: canonical article and evidence-backed local graph, real source submission, private evidence-backed proposal, review. Prioritize this over visual feature breadth. Each cycle reports changed files, evidence, blockers and next task. Keep roadmap and handoff in sync.
+
+## Reader progress for issue #1
+
+The local Pages branch includes bounded one-hop graphs and bilingual search. See [reader handoff](AUTOLOOP.md#reader-handoff-for-issue-1). Timeline and revision views remain separate work.
