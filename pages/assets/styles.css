@@ -226,3 +226,11 @@ article h2 { border-bottom: 1px solid var(--line); padding-bottom: .2rem; margin
 .local-graph .node-center-label { font-weight: 700; }
 .local-graph a:hover .node { stroke-width: 3; }
 .local-graph a:hover .node-label { text-decoration: underline; }
+
+.evidence-record { margin: .45rem 0 .9rem; overflow-wrap: anywhere; }
+.evidence-record summary { cursor: pointer; color: var(--link); font-size: .93rem; }
+.evidence-record[open] { padding: .75rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); }
+.evidence-record dl { margin: .5rem 0; }
+.evidence-record dt { font-weight: 600; }
+.evidence-record dd { margin: 0 0 .4rem; font-family: monospace; }
+.selected-evidence { outline: 2px solid var(--link); outline-offset: .25rem; }
