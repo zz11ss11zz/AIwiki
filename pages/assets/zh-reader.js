@@ -1,3 +1,4 @@
+import { showEvidence } from './evidence.js';
 import { makeLocalizer, loadTranslations } from './localizer.js';
 import { workbenchFigure } from './article-figures.js';
 import { legacyReferenceDestination } from './community-references.js';
@@ -421,6 +422,9 @@ async function main() {
   document.title = page.title;
   mainEl.innerHTML = page.html;
   setupNavToggle();
+  if (result.ok && mainEl.querySelector("article")) {
+    showEvidence(mainEl, result.ds, params, englishLink, true);
+  }
   const comparison = mainEl.querySelector('section[aria-labelledby="compare-tools"] .tool-comparison');
   const practice = TOOL_GUIDES.get(params.get('article'))?.example?.zh?.comparisonLabel
     ? mainEl.querySelector('#practice')

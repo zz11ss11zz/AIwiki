@@ -11,3 +11,7 @@ To verify deployment, check the workflow's deployment job and open the English r
 ## Orchestration handbook
 
 The four-tool comparison uses one stable article ID, `guide:autoloop-orca-n8n`. Its six sections cover the shared example, scenario selection, pending decisions, review, workspaces and practical checks. Earlier two-tool URLs resolve to this article in both locales without adding directory entries. Run `node --experimental-default-type=module scripts/check_orchestration.mjs` with Node 20+ to check routes, citations, figures and translations. Workflow examples are illustrative. They do not establish interoperability.
+
+## Evidence links
+
+Expand **Evidence details** under a reference to get a link scoped to the public article, revision and claim. Each locale resolves the same identifiers against the current public dataset. A revision mismatch shows a warning. An unknown claim is never mapped to another citation. The static site has no access to private submissions, review queues or archived drafts. Run `node scripts/check_evidence.mjs` with Node 24 to check all public citation targets.

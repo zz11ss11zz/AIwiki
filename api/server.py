@@ -6,11 +6,16 @@ import os
 import re
 import sqlite3
 import uuid
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+
+if __package__:
+    from .job_migrations import migrate_jobs
+else:  # Also allow running api/server.py directly.
+    from job_migrations import migrate_jobs
 
 MAX_BODY = 128 * 1024
 OPENAPI = Path(__file__).with_name('openapi.json')
@@ -19,22 +24,19 @@ def utcnow():
     return datetime.now(timezone.utc).isoformat()
 
 @contextmanager
-def connect(path):
-    db = sqlite3.connect(path, timeout=5)
-    db.row_factory = sqlite3.Row
-    try:
-        with db:
-            yield db
-    finally:
-        db.close()
+def job_transaction(path, *, uri=False):
+    # The inner context commits or rolls back. The outer context releases the file.
+    with closing(sqlite3.connect(path, timeout=5, uri=uri)) as db, db:
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys = ON")
+        yield db
+
+connect = job_transaction
 
 def init_db(path):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    with connect(path) as db:
-        db.execute('''CREATE TABLE IF NOT EXISTS jobs (
-            job_id TEXT PRIMARY KEY, status TEXT NOT NULL, visibility TEXT NOT NULL,
-            created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
-            payload TEXT NOT NULL, fingerprint TEXT NOT NULL, idem_key TEXT UNIQUE)''')
+    with job_transaction(path) as db:
+        migrate_jobs(db)
         db.execute('''CREATE TABLE IF NOT EXISTS job_processing (
             job_id TEXT PRIMARY KEY REFERENCES jobs(job_id), attempts INTEGER NOT NULL,
             lease_token TEXT, eligible_at REAL NOT NULL, result TEXT)''')
@@ -42,6 +44,22 @@ def init_db(path):
 
 def job_public(row):
     return {key: row[key] for key in ('job_id', 'status', 'visibility', 'created_at', 'updated_at')}
+
+def queue_job(path, payload, idem):
+    fp = hashlib.sha256(payload.encode('utf-8')).hexdigest()
+    with job_transaction(path) as db:
+        db.execute('BEGIN IMMEDIATE')
+        if idem:
+            old = db.execute('SELECT * FROM jobs WHERE idem_key=?', (idem,)).fetchone()
+            if old:
+                if old['fingerprint'] != fp:
+                    return 409, {'error': 'idempotency key conflicts with previous payload'}
+                return 200, job_public(old)
+        job_id, now = uuid.uuid4().hex, utcnow()
+        db.execute('INSERT INTO jobs VALUES (?,?,?,?,?,?,?,?)',
+                   (job_id, 'queued', 'private', now, now, payload, fp, idem))
+        row = db.execute('SELECT * FROM jobs WHERE job_id=?', (job_id,)).fetchone()
+        return 202, job_public(row)
 
 def validate(data):
     if not isinstance(data, dict) or set(data) - {'url','text','note'}:
@@ -144,19 +162,7 @@ class Handler(BaseHTTPRequestHandler):
             payload = validate(json.loads(self.rfile.read(size).decode('utf-8')))
         except (ValueError, UnicodeError, RecursionError):
             return self.reply(400,{'error':'invalid source payload'})
-        fp = hashlib.sha256(payload.encode('utf-8')).hexdigest()
-        with connect(self.server.db_path) as db:
-            db.execute('BEGIN IMMEDIATE')
-            if idem:
-                old = db.execute('SELECT * FROM jobs WHERE idem_key=?',(idem,)).fetchone()
-                if old:
-                    if old['fingerprint'] != fp:
-                        return self.reply(409,{'error':'idempotency key conflicts with previous payload'})
-                    return self.reply(200,job_public(old))
-            job_id, now = uuid.uuid4().hex, utcnow()
-            db.execute('INSERT INTO jobs VALUES (?,?,?,?,?,?,?,?)',(job_id,'queued','private',now,now,payload,fp,idem))
-            row = db.execute('SELECT * FROM jobs WHERE job_id=?',(job_id,)).fetchone()
-        return self.reply(202,job_public(row))
+        return self.reply(*queue_job(self.server.db_path, payload, idem))
 
 def main():
     os.umask(0o077)
