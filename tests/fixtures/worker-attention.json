@@ -1,0 +1,33 @@
+{
+  "source": {
+    "url": "https://example.invalid/attention-worksheet",
+    "paragraphs": [
+      "Synthetic worksheet for testing a private attention proposal.",
+      "练习 🧪：The worksheet combines two values using weights from a query."
+    ]
+  },
+  "public_context": [
+    {"entity_id": "concept:attention", "description": "Attention in the reader draft."}
+  ],
+  "responses": {
+    "source_extraction": {
+      "claims": [{
+        "statement": "In the worksheet, a query supplies the weights for combining two values.",
+        "paragraph": 2,
+        "quote": "combines two values using weights from a query"
+      }],
+      "concepts": ["attention"],
+      "versions": [],
+      "gaps": []
+    },
+    "knowledge_synthesis": {
+      "summary": "The worksheet illustrates a weighted combination of two values.",
+      "significance": "A reader can trace the contribution of each value in the example.",
+      "claim_ids": ["claim-1"],
+      "entity_ids": ["concept:attention"],
+      "relations": [],
+      "uncertainties": ["The worksheet describes only its own example."],
+      "next_step": null
+    }
+  }
+}

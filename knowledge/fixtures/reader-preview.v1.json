@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "revision_id": "revision:transformer-attention-001",
+  "review_status": "needs_review",
+  "locale": "en",
+  "articles": {
+    "architecture:transformer": {
+      "title": "Transformer",
+      "claim_ids": ["claim:transformer-encoder-decoder"],
+      "reading_prompt": "Trace one output token in Figure 1. Where does the decoder receive information about the input sequence?"
+    },
+    "concept:attention": {
+      "title": "Attention",
+      "claim_ids": ["claim:attention-weighted-values", "claim:attention-in-transformer"],
+      "reading_prompt": "Compare the two inputs to encoder–decoder attention in Figure 1. Which supplies the queries, and which supplies the keys and values?"
+    }
+  },
+  "claims": {
+    "claim:transformer-encoder-decoder": {
+      "subject_id": "architecture:transformer",
+      "kind": "author_claim",
+      "statement": "In the 2017 Transformer, the encoder represents the input sequence. The decoder uses that representation and earlier outputs to generate the next symbol.",
+      "evidence": [
+        {"source_id": "source:vaswani-nips-2017", "section": "3", "pdf_page": 2}
+      ]
+    },
+    "claim:attention-weighted-values": {
+      "subject_id": "concept:attention",
+      "kind": "author_claim",
+      "statement": "In the paper’s definition of attention, each key is paired with a value. The match between a query and each key determines how much its value contributes to the weighted sum.",
+      "evidence": [
+        {"source_id": "source:vaswani-nips-2017", "section": "3.2", "pdf_page": 3}
+      ]
+    },
+    "claim:attention-in-transformer": {
+      "subject_id": "concept:attention",
+      "kind": "author_claim",
+      "statement": "Attention is a component of the 2017 Transformer. In encoder self-attention, each input position can draw on every position in the layer’s input. In encoder–decoder attention, decoder queries draw on keys and values from the encoder output.",
+      "relation": {"id": "edge:attention-part-of-transformer", "predicate": "part_of", "object_id": "architecture:transformer"},
+      "evidence": [
+        {"source_id": "source:vaswani-nips-2017", "section": "3.2.3", "pdf_page": 5}
+      ]
+    }
+  },
+  "sources": {
+    "source:vaswani-nips-2017": {
+      "title": "Attention Is All You Need",
+      "attribution": "Ashish Vaswani et al.",
+      "edition": "Advances in Neural Information Processing Systems 30 (NIPS 2017), conference paper",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf"
+    }
+  }
+}

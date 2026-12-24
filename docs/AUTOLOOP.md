@@ -66,3 +66,11 @@ Inspect user-reported sources and existing issues; prioritize correctness/privac
 Use the deployed `pages/` structure for both languages. Start from current upstream main and compare pending work with the existing routes, search, translation map, article extras, diagrams and tests. Keep the old prototype read-only. Never copy a prototype directory over this site. Preserve stable IDs, old links, citations, original content and locale paths. Keep the complete related-topic list accessible even when the diagram is bounded.
 
 This increment adds a localized one-hop graph and shared English/Chinese search with full-width input normalization. Translation lookup retains the source-title check. Run `node scripts/check_reader.mjs` and `node scripts/check_orchestration.mjs` on Node 24 and test both locales in a browser. Local verification covered 43 articles, 11 fields, 25 Python tests and 61 browser cases. Deployment requires separate authorization. Check the remaining roadmap work against the current site before selecting another increment.
+
+## Core and source intake handoff for issue #1
+
+Core and intake share one local branch based on [main at the migration](https://github.com/zz11ss11zz/AIwiki/commit/3a31d21d888ff7e9c697c30c01554e90cb9eaf76). Check the current upstream tip before new work. Keep the reader in its own checkout. Use the active intake rule's working directory for staging and keep the same relative IDs and revision paths. The old checkout is historical only.
+
+Retain the gateway result contract, offline worker and model pipeline. The local additions include inbox schema v14, revision and evidence lookup, private proposal review, corrections, reflection links and experiment records. See [API notes](AGENT_API.md) and [roadmap](ROADMAP.md). Validate the existing implementation before selecting a new task. Verify intake routing with a dry run, without sending a real submission.
+
+All 123 tests passed with the worker exported from upstream main, including authenticated job results, pending jobs, privacy and migrations. No live inbox migration or publication was performed.
