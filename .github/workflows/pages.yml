@@ -3,10 +3,10 @@ name: Deploy AIwiki Pages
 on:
   pull_request:
     branches: [main]
-    paths: ['pages/**', '.github/workflows/pages.yml']
+    paths: ['pages/**', 'scripts/pages_sitemap.py', '.github/workflows/pages.yml']
   push:
     branches: [main]
-    paths: ['pages/**', '.github/workflows/pages.yml']
+    paths: ['pages/**', 'scripts/pages_sitemap.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,7 @@ jobs:
           test -s pages/zh/references.html
           test -s pages/community-public.html
           test -s pages/discussions.html
+          python scripts/pages_sitemap.py
           python -m json.tool pages/data/reader.json > /dev/null
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main'
