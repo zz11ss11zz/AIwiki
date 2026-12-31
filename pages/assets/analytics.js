@@ -66,15 +66,16 @@ export function startAnalytics(dataset) {
     function gtag() { queue.push(arguments); }
     window.gtag = gtag;
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-    gtag('js', new Date());
     let origin = '';
     try { origin = new URL(document.referrer).origin; } catch {}
-    gtag('config', MEASUREMENT, {
+    // Set safe defaults before the tag can read the raw URL or referrer.
+    gtag('set', {
       page_location: page, page_title: document.title, page_referrer: origin,
-      send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+      allow_google_signals: false, allow_ad_personalization_signals: false,
       cookie_domain: 'none', cookie_path: '/AIwiki/', cookie_prefix: 'aiwiki'
     });
-    gtag('event', 'page_view', { send_to: MEASUREMENT });
+    gtag('js', new Date());
+    gtag('config', MEASUREMENT, { send_page_view: true });
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
