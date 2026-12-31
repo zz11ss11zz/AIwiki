@@ -82,6 +82,7 @@ async function main() {
   document.title = page.title;
   mainEl.innerHTML = page.html;
   setupNavToggle();
+  if (result.ok) import('./analytics.js').then(m => m.startAnalytics(result.ds)).catch(() => {});
   if (result.ok && mainEl.querySelector("article")) {
     showEvidence(mainEl, result.ds, params, chineseLink, false);
   }

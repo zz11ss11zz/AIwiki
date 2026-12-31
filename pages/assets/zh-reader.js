@@ -3,7 +3,7 @@ import { makeLocalizer, loadTranslations } from './localizer.js';
 import { workbenchFigure } from './article-figures.js';
 import { legacyReferenceDestination } from './community-references.js';
 import { TOOL_GUIDES } from './tool-guides.js';
-// Simplified Chinese reader (pages/zh/). Dependency-free, no telemetry.
+// Simplified Chinese reader (pages/zh/). Optional visit statistics load separately.
 // The canonical English dataset is fetched from ../data/reader.json and
 // validated by the shared data.js adapter; Chinese presentation strings from
 // zh-content.js are merged on top at render time. Anything without a matching
@@ -422,6 +422,7 @@ async function main() {
   document.title = page.title;
   mainEl.innerHTML = page.html;
   setupNavToggle();
+  if (result.ok) import('./analytics.js').then(m => m.startAnalytics(result.ds)).catch(() => {});
   if (result.ok && mainEl.querySelector("article")) {
     showEvidence(mainEl, result.ds, params, englishLink, true);
   }

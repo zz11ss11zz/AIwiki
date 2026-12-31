@@ -234,3 +234,8 @@ article h2 { border-bottom: 1px solid var(--line); padding-bottom: .2rem; margin
 .evidence-record dt { font-weight: 600; }
 .evidence-record dd { margin: 0 0 .4rem; font-family: monospace; }
 .selected-evidence { outline: 2px solid var(--link); outline-offset: .25rem; }
+
+.analytics-choice { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .65rem; padding: .7rem 1rem; font-size: .88rem; background: var(--panel); }
+.analytics-choice:has(span) { position: sticky; bottom: 0; border-top: 1px solid var(--line); z-index: 5; }
+.analytics-choice button { font: inherit; color: var(--link); border: 1px solid var(--line); border-radius: .4rem; background: var(--bg); padding: .45rem .8rem; cursor: pointer; }
+.analytics-choice button:hover { text-decoration: underline; }

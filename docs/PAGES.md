@@ -15,3 +15,9 @@ The four-tool comparison uses one stable article ID, `guide:autoloop-orca-n8n`. 
 ## Evidence links
 
 Expand **Evidence details** under a reference to get a link scoped to the public article, revision and claim. Each locale resolves the same identifiers against the current public dataset. A revision mismatch shows a warning. An unknown claim is never mapped to another citation. The static site has no access to private submissions, review queues or archived drafts. Run `node scripts/check_evidence.mjs` with Node 24 to check all public citation targets.
+
+## Audience measurement
+
+Public pages offer an optional Google Analytics 4 visit count on the production origin. The reader waits for a choice before loading Google's script. Use the visit statistics control at the bottom to change that choice. The site skips search results, local discussions, unknown articles, previews and browsers with Global Privacy Control or Do Not Track enabled. Only published article or field IDs are retained in the reported URL. Referrers are reduced to their origin. Enhanced measurement is disabled on the web stream. Visitor counts reflect consent and browser blocking.
+
+The Pages workflow regenerates `sitemap.xml` from public routes with `python scripts/pages_sitemap.py`. Run `node scripts/check_analytics.mjs` with Node 24 to check URL filtering.
